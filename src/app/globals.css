@@ -3,8 +3,15 @@
 @tailwind utilities;
 
 .hero-bg-position {
-    background-position-y: -100px;
+  background-position-y: -100px;
 }
+
+
+
+
+
+        /* ANT DESIGN */
+/* ------------------------------------------------------------------------------ */
 
 /* make the background in the dropdown menu orange on active and hover */
 .ant-dropdown-menu-submenu-active,
@@ -50,4 +57,13 @@
 }
 .ant-dropdown-menu-sub {
   margin-left: 12px !important ;
+}
+
+
+/* ----------------------------------------------------------------------------------- */
+
+
+
+.linearGradientBackground {
+    background: linear-gradient(to right, #F8F8F8, #F5F5F5); /* Apply gradient */
 }

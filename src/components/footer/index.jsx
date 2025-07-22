@@ -181,7 +181,7 @@ export default function Footer() {
                 </div> */}
       </div>
 
-      <div className="py-[30px] px-0 border-t border-slate-800">
+      <div className="py-[30px] px-0 border-t-[0.7px] border-white">
         <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] relative text-center">
           <div className="flex justify-between items-center">
             <div className="md:text-start text-center">
