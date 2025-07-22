@@ -75,45 +75,41 @@ export default function Footer() {
   return (
     <footer className="footer bg-primary relative text-white">
       <div className=" relative">
- 
-     
-            <div className="py-[60px] md:px-[100px] lg:px-[150px] 2xl:px-[320px]">
-              <div className="">
-                <div className="">
-                  <div
-                    className={`${playFair.className} text-white flex flex-col items-start gap-2`}
-                  >
-                    <p className="uppercase text-3xl font-medium">CUFFINO</p>
-                    <p className="italic text-xs font-normal">
-                      Custom Fit for Now
-                    </p>
-                  </div>
-                  <p className="mt-6">
-                    Upgrade your style with our curated sets.<br/> Choose confidence,
-                    embrace your unique look.
-                  </p>
-                  <ul className="list-none mt-6 space-x-2">
-                    {footerSocial.map((item, index) => {
-                      let Icon = item.icon;
-                      return (
-                        <li className="inline" key={index}>
-                          <Link
-                            href={item.link}
-                            target="_blank"
-                            className="size-8 inline-flex items-center justify-center tracking-wide align-middle text-base border  rounded-md hover:text-orange-500"
-                          >
-                            <Icon
-                              className="h-4 w-4 align-middle"
-                              title="Buy Now"
-                            ></Icon>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
+        <div className="py-[60px] md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
+          <div className="">
+            <div className="">
+              <div
+                className={`${playFair.className} text-white flex flex-col items-start gap-2`}
+              >
+                <p className="uppercase text-3xl font-medium">CUFFINO</p>
+                <p className="italic text-xs font-normal">Custom Fit for Now</p>
+              </div>
+              <p className="mt-6">
+                Upgrade your style with our curated sets.
+                <br /> Choose confidence, embrace your unique look.
+              </p>
+              <ul className="list-none mt-6 space-x-2">
+                {footerSocial.map((item, index) => {
+                  let Icon = item.icon;
+                  return (
+                    <li className="inline" key={index}>
+                      <Link
+                        href={item.link}
+                        target="_blank"
+                        className="size-8 inline-flex items-center justify-center tracking-wide align-middle text-base border  rounded-md hover:text-orange-500"
+                      >
+                        <Icon
+                          className="h-4 w-4 align-middle"
+                          title="Buy Now"
+                        ></Icon>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
 
-                {/* <div className="lg:col-span-6 md:col-span-12">
+            {/* <div className="lg:col-span-6 md:col-span-12">
                                     <h5 className="tracking-[1px] text-gray-100 font-semibold">Shopping & Clothes</h5>
 
                                     <div className="grid md:grid-cols-12 grid-cols-1">
@@ -149,7 +145,7 @@ export default function Footer() {
                                     </div>
                                 </div> */}
 
-                {/* <div className="lg:col-span-3 md:col-span-4">
+            {/* <div className="lg:col-span-3 md:col-span-4">
                                     <h5 className="tracking-[1px] text-gray-100 font-semibold">Newsletter</h5>
                                     <p className="mt-6">Sign up and receive the latest tips via email.</p>
                                     <form>
@@ -166,10 +162,8 @@ export default function Footer() {
                                         </div>
                                     </form>
                                 </div> */}
-              </div>
-            </div>
-     
-    
+          </div>
+        </div>
 
         {/* <div className="grid grid-cols-1">
                     <div className="py-[30px] px-0 border-t border-slate-800">
@@ -188,8 +182,8 @@ export default function Footer() {
       </div>
 
       <div className="py-[30px] px-0 border-t border-slate-800">
-        <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] container relative text-center">
-          <div className="grid md:grid-cols-2 items-center">
+        <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] relative text-center">
+          <div className="flex justify-between items-center">
             <div className="md:text-start text-center">
               <p className="mb-0">
                 © {new Date().getFullYear()} Cufino. Design & Develop with{" "}
@@ -205,7 +199,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <ul className="list-none md:text-end text-center mt-6 md:mt-0 space-x-1">
+            <ul className="list-none  text-center mt-6 md:mt-0 space-x-1">
               {paymentCart.map((item, index) => {
                 return (
                   <li className="inline" key={index}>

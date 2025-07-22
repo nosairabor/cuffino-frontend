@@ -133,7 +133,7 @@ const productQualities = [
 export default function Home() {
   return (
     <div className="">
-      <div className="hero-bg-position relative md:px-[100px] lg:px-[150px] 2xl:px-[320px] bg-hero-mobile  md:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
+      <div className="hero-bg-position relative md:px-[100px] lg:px-[150px] 2xl:px-[200px] bg-hero-mobile  md:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
         <DesktopNavbar />
 
         {/* hero */}
@@ -157,7 +157,7 @@ export default function Home() {
       </div>
 
       {/* shop cuffino */}
-      <div className="-translate-y-12 md:px-[100px] lg:px-[150px] 2xl:px-[320px]">
+      <div className="-translate-y-12 md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
         <div className=" flex flex-col justify-center items-center">
           <h3 className="text-primary text-3xl font-semibold">Shop Cuffino</h3>
           <p className="text-lg pt-6">
@@ -186,7 +186,7 @@ export default function Home() {
       </div>
 
       {/* Our Products */}
-      <div className="pt-7 md:px-[100px] lg:px-[150px] 2xl:px-[320px]">
+      <div className="pt-7 md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
         <div className=" flex flex-col justify-center items-center gap-y-6">
           <h3 className="text-primary text-3xl font-semibold">Our Products</h3>
           <p className="text-lg">
@@ -252,7 +252,7 @@ export default function Home() {
       </div>
 
       {/* Product qualities pictures */}
-      <div className="py-[80px] md:px-[100px] lg:px-[150px] 2xl:px-[320px]">
+      <div className="py-[80px] md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
         <div className="flex justify-center gap-x-5">
           {productQualities.map((item) => (
             <div className="" key={item.id}>
@@ -268,7 +268,7 @@ export default function Home() {
         </div>
       </div>
 
-      <Footer/>
+      <Footer />
     </div>
   );
 }
