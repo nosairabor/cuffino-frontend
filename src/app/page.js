@@ -5,6 +5,7 @@ import { Playfair_Display } from "next/font/google";
 import Button from "@/components/button";
 import { FaArrowRight } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
+import Link from "next/link";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -192,15 +193,23 @@ export default function Home() {
           </p>
           <div className="grid grid-cols-4 gap-5 pt-6">
             {ourProducts.map((item) => (
-              <div className="" key={item.id}>
-                <div className="">
+              <div className="group" key={item.id}>
+                <div className="relative overflow-hidden duration-500">
                   <Image
                     height={0}
                     width={0}
                     src={`${item?.imageUrl}`}
-                    className="w-auto h-full"
+                    className="w-auto h-full duration-500 group-hover:rounded-lg"
                     alt=""
                   />
+                  <div className="absolute -bottom-20 group-hover:bottom-3 start-3 end-3 duration-500">
+                    <Link
+                      href="/shop-cart"
+                      className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center bg-[#3A2D28] text-white w-full rounded-md"
+                    >
+                      Add to Cart
+                    </Link>
+                  </div>
                 </div>
                 <div className="flex flex-col  pt-3">
                   <p className="text-lg font-semibold">{item.title}</p>
@@ -242,7 +251,7 @@ export default function Home() {
       </div>
 
       {/* Product qualities pictures */}
-      <div className="pt-7 md:px-[100px] lg:px-[150px] 2xl:px-[320px]">
+      <div className="py-12 md:px-[100px] lg:px-[150px] 2xl:px-[320px]">
         <div className="flex justify-center gap-x-5">
           {productQualities.map((item) => (
             <div className="" key={item.id}>
