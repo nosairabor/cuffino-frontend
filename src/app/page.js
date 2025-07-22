@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import styles from "./page.module.css";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
@@ -7,6 +8,7 @@ import { FaArrowRight } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
 import Link from "next/link";
 import Footer from "@/components/footer";
+import ProductCard from "@/components/reusables/ProductCard";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -145,13 +147,15 @@ export default function Home() {
             <h2 className="uppercase">Just for you</h2>
           </div>
           <div className="flex justify-center">
-            <button
-              type="button"
-              className="bg-white text-[#A86746] flex items-center px-4 py-2 text-lg rounded-lg gap-2"
-            >
-              <p>Shop Now</p>
-              <FaArrowRight className="text-base" />
-            </button>
+            <Link href="/products">
+              <button
+                type="button"
+                className="bg-white text-[#A86746] flex items-center px-4 py-2 text-lg rounded-lg gap-2"
+              >
+                <p>Shop Now</p>
+                <FaArrowRight className="text-base" />
+              </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -164,7 +168,7 @@ export default function Home() {
             At Cuffino, we offer you authentic African prints sewn just for you
           </p>
         </div>
-        <div className="flex justify-between pt-12 gap-x-8">
+        <div className="flex flex-wrap md:flex-nowrap items-center justify-center md:justify-evenly space-y-8  pt-12 gap-x-8">
           {shopCuffino.map((item) => (
             <div
               className="cursor-pointer flex flex-col justify-center items-center"
@@ -192,31 +196,9 @@ export default function Home() {
           <p className="text-lg">
             At Cuffino, we offer you authentic African prints sewn just for you
           </p>
-          <div className="grid grid-cols-4 gap-5 pt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 pt-6">
             {ourProducts.map((item) => (
-              <div className="group" key={item.id}>
-                <div className="relative overflow-hidden duration-500">
-                  <Image
-                    height={0}
-                    width={0}
-                    src={`${item?.imageUrl}`}
-                    className="w-auto h-full duration-500 group-hover:rounded-lg"
-                    alt=""
-                  />
-                  <div className="absolute -bottom-20 group-hover:bottom-3 start-3 end-3 duration-500">
-                    <Link
-                      href="/shop-cart"
-                      className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center bg-[#3A2D28] text-white w-full rounded-md"
-                    >
-                      Add to Cart
-                    </Link>
-                  </div>
-                </div>
-                <div className="flex flex-col  pt-3">
-                  <p className="text-lg font-semibold">{item.title}</p>
-                  <p className="text-sm font-medium">{item.price}</p>
-                </div>
-              </div>
+              <ProductCard key={item.id} product={item} />
             ))}
           </div>
         </div>

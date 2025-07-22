@@ -6,6 +6,8 @@ import Link from "next/link";
 import { Playfair_Display } from "next/font/google";
 import CustomDropdown from "../customDropdown";
 import { useRouter } from "next/navigation";
+import { FiShoppingCart } from "react-icons/fi";
+import useCart from "@/core/zustand/cart.store";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -15,6 +17,7 @@ const playFair = Playfair_Display({
 
 const DesktopNavbar = () => {
   const router = useRouter();
+  const { getCartItemCount } = useCart();
 
   const collectionItems = [
     {
@@ -109,13 +112,21 @@ const DesktopNavbar = () => {
           <p className="uppercase text-3xl font-medium">CUFFINO</p>
           <p className="italic text-xs font-normal">Custom Fit for Now</p>
         </div>
-        <div className="ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
+        <div className="ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin items-center">
           <CustomDropdown items={collectionItems} heading={`Collection`}/>
-          <CustomDropdown items={collectionItems} heading={`Shop`}/>
+          <div className="text-white font-normal text-lg"><Link href="/products">Shop</Link></div>
           <CustomDropdown items={collectionItems} heading={`Products`}/>
           <div className="text-white font-normal text-lg"><Link href="">Sales</Link></div>
           <CustomDropdown heading={`Pages`} items={collectionItems}/>
           <div className="text-white font-normal text-lg"><Link href="">Contact Us</Link></div>
+          <Link href="/cart" className="text-white relative">
+            <FiShoppingCart size={24} />
+            {getCartItemCount() > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                {getCartItemCount()}
+              </span>
+            )}
+          </Link>
         </div>
       </div>
     </div>
