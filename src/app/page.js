@@ -6,6 +6,7 @@ import Button from "@/components/button";
 import { FaArrowRight } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
 import Link from "next/link";
+import Footer from "@/components/footer";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -222,7 +223,7 @@ export default function Home() {
       </div>
 
       {/* Signup for new collections */}
-      <div className="bg-primary w-screen mt-[70px] py-[55px]">
+      <div className="bg-primary w-screen mt-[70px] py-[75px]">
         <div className="flex flex-col justify-center items-center">
           <p className="text-white font-medium text-[22px]">
             Sign up and be on our list for new collections and exclusive offers
@@ -251,7 +252,7 @@ export default function Home() {
       </div>
 
       {/* Product qualities pictures */}
-      <div className="py-12 md:px-[100px] lg:px-[150px] 2xl:px-[320px]">
+      <div className="py-[80px] md:px-[100px] lg:px-[150px] 2xl:px-[320px]">
         <div className="flex justify-center gap-x-5">
           {productQualities.map((item) => (
             <div className="" key={item.id}>
@@ -266,6 +267,8 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      <Footer/>
     </div>
   );
 }
