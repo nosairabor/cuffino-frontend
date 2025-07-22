@@ -1,5 +1,4 @@
 import Image from "next/image";
-import styles from "./page.module.css";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import { Playfair_Display } from "next/font/google";
 import Button from "@/components/button";
