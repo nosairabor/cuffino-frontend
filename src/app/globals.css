@@ -2,3 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+.hero-bg-position {
+    background-position-y: -100px;
+}
+
+/* make the background in the dropdown menu orange on active and hover */
+.ant-dropdown-menu-submenu-active,
+.ant-dropdown-menu-submenu-open {
+  background-color: #A86746 !important;
+}
+
+/* make the text in the dropdown menu white on active and hover */
+.ant-dropdown-menu-submenu-title:hover .ant-dropdown-menu-title-content,
+.ant-dropdown-menu-submenu-active .ant-dropdown-menu-title-content  {
+  color: white !important;
+}
+
+/* make the arrow in the dropdown menu white on active and hover */
+.ant-dropdown-menu-submenu-title:hover .ant-dropdown-menu-submenu-arrow-icon,
+.ant-dropdown-menu-submenu-active .ant-dropdown-menu-submenu-arrow-icon {
+  color: white !important;
+}
+
+/* removing the right arrow icons totally */
+/* .ant-dropdown-menu-submenu .ant-dropdown-menu-submenu-arrow {
+  display: none !important;
+} */
+
+/* make the background in the dropdown SUBMENU orange on active and hover */
+.ant-dropdown-menu-item-active {
+     background-color: #A86746 !important;
+}
+
+/* make the text in the dropdown SUBMENU white on active and hover */
+.ant-dropdown-menu-item-active, .ant-dropdown-menu-title-content:hover {
+    color: white !important;
+}
+
+/* add width to the dropdown menu */
+.ant-dropdown-menu {
+    width: 200px;
+}
+
+/* add padding to the dropdown menu targeting the li tags */
+.ant-dropdown-menu .ant-dropdown-menu-submenu{
+    padding: 5px;
+}
+.ant-dropdown-menu-sub {
+  margin-left: 12px !important ;
+}
