@@ -6,6 +6,7 @@ import { Playfair_Display } from "next/font/google";
 import { FiArrowLeft } from "react-icons/fi";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
+import { IoChevronBack } from "react-icons/io5";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -33,15 +34,26 @@ const SizeChartPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-      <div className="bg-black relative md:px-[100px] lg:px-[150px] 2xl:px-[200px] w-screen">
-        <DesktopNavbar />
+      <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+        <DesktopNavbar textColor={`!text-black`} />
+        <div className=" pt-[70px]">
+          <h3 className="text-primary text-[33px]">Size / Measurement Chart</h3>
+          <Link
+          href=""
+          className="flex gap-x-1 items-center"
+        >
+          <IoChevronBack className="font-black" />
+          <p>Back</p>
+        </Link>
+        </div>
+        
       </div>
 
       {/* Main Content */}
-      <div className="bg-gray-50 min-h-screen">
+      <div className=" min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:px-[100px] 2xl:px-[200px]">
           {/* Header Section */}
-          <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+          {/* <div className="bg-white rounded-lg shadow-sm py-6 mb-8">
             <h1 className={`${playFair.className} text-4xl font-semibold text-gray-900 mb-4`}>
               Size/ Measurement Chart
             </h1>
@@ -52,10 +64,10 @@ const SizeChartPage = () => {
               <FiArrowLeft className="mr-2" size={16} />
               Back
             </Link>
-          </div>
+          </div> */}
 
           {/* Women's Size Chart */}
-          <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+          <div className="bg-white rounded-lg shadow-sm py-6 mb-8">
             <h2 className={`${playFair.className} text-3xl font-semibold text-gray-900 mb-8`}>
               Women's Size Chart
             </h2>
@@ -86,7 +98,7 @@ const SizeChartPage = () => {
           </div>
 
           {/* Men's Size Chart */}
-          <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+          <div className="bg-white rounded-lg shadow-sm py-6 mb-8">
             <h2 className={`${playFair.className} text-3xl font-semibold text-gray-900 mb-8`}>
               Men's Size Chart
             </h2>
@@ -117,7 +129,7 @@ const SizeChartPage = () => {
           </div>
 
           {/* Measurement Guide */}
-          <div className="bg-white rounded-lg shadow-sm p-8">
+          <div className="bg-white rounded-lg shadow-sm py-8">
             <h2 className={`${playFair.className} text-3xl font-semibold text-gray-900 mb-6`}>
               MEASUREMENT GUIDE
             </h2>

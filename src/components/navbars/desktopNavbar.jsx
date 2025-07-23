@@ -139,7 +139,7 @@ const DesktopNavbar = ({ textColor }) => {
             <Link href="/contact">Contact Us</Link>
           </div>
 
-          <Link href="/cart" className="text-white relative">
+          <Link href="/cart" className=" relative">
             <FiShoppingCart size={24} />
             {getCartItemCount() > 0 && (
               <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">

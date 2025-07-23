@@ -44,7 +44,7 @@ export const axiosInstance = (auth = true) => {
             // useAuth.getState().logout(); // Clear Zustand state
   
             // Redirect user to the login page
-            window.location.href = "/auth/login";
+            window.location.href = "/login";
           }
         }
       
