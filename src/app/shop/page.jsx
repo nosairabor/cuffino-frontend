@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import Footer from "@/components/footer";
 import Image from "next/image";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
-import { IoChevronBack } from "react-icons/io5";
+import { IoChevronBack, IoChevronForward } from "react-icons/io5";
 import CustomSelect from "@/components/select";
+import { useState } from "react";
 
 const filterCategories = [
   { label: "Popular", value: "popular" },
@@ -86,7 +89,16 @@ const ourProducts = [
 ];
 
 const Shop = () => {
-   
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalProducts = 40; // As shown in the image
+  const productsPerPage = 16;
+  const totalPages = Math.ceil(totalProducts / productsPerPage);
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+  };
+
   return (
     <div className="">
       <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
@@ -148,11 +160,43 @@ const Shop = () => {
         </div>
       </div>
 
-      {/* footer */}
-      <div className="pt-[100px]">
-        <Footer/>
+      {/* Pagination */}
+      <div className="flex justify-center items-center space-x-2 pt-[90px]">
+        <button
+          onClick={() => handlePageChange(currentPage - 1)}
+          disabled={currentPage === 1}
+          className="p-2 rounded-md border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <IoChevronBack className="w-4 h-4" />
+        </button>
+
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+          <button
+            key={page}
+            onClick={() => handlePageChange(page)}
+            className={`px-3 py-2 rounded-md text-sm font-medium ${
+              currentPage === page
+                ? "bg-[#F9E6D0] text-primary"
+                : "border border-gray-300 text-gray-600 hover:bg-gray-50"
+            }`}
+          >
+            {page}
+          </button>
+        ))}
+
+        <button
+          onClick={() => handlePageChange(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          className="p-2 rounded-md border border-gray-300 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <IoChevronForward className="w-4 h-4" />
+        </button>
       </div>
-      
+
+      {/* footer */}
+      <div className="pt-[80px]">
+        <Footer />
+      </div>
     </div>
   );
 };

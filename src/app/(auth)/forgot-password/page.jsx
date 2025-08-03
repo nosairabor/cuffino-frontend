@@ -2,8 +2,8 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import BackToHome from "../../../components/back-to-home";
-import Switcher from "../../../components/switcher";
+// import BackToHome from "../../../components/back-to-home";
+// import Switcher from "../../../components/switcher";
 
 export default function ForgotPassword() {
   return (
@@ -105,8 +105,8 @@ export default function ForgotPassword() {
           </div>
         </div>
       </section>
-      <BackToHome />
-      <Switcher />
+      {/* <BackToHome />
+      <Switcher /> */}
     </>
   );
 }

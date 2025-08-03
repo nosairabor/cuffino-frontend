@@ -8,6 +8,7 @@ import { Playfair_Display } from "next/font/google";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
 import useCart from "@/core/zustand/cart.store";
+import { IoChevronBack } from "react-icons/io5";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -59,9 +60,16 @@ const CartPage = () => {
   if (items.length === 0) {
     return (
       <div className="">
-        <div className="bg-black relative md:px-[100px] lg:px-[150px] 2xl:px-[200px] w-screen">
-          <DesktopNavbar />
-        </div>
+       <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+        <DesktopNavbar textColor={`!text-black`} />
+        <Link
+          href=""
+          className="text-[33px] text-primary flex gap-x-1 items-center pt-[70px]"
+        >
+          <IoChevronBack className="font-black" />
+          <p>Shop</p>
+        </Link>
+      </div>
         <div className="bg-gray-50 min-h-screen flex items-center justify-center">
           <div className="text-center">
             <div className="mb-6">
@@ -89,14 +97,9 @@ const CartPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-      <div className="bg-black relative md:px-[100px] lg:px-[150px] 2xl:px-[200px] w-screen">
-        <DesktopNavbar />
-      </div>
-
-      {/* Cart Content */}
-      <div className="bg-gray-50 min-h-screen md:px-[100px] lg:px-[150px] 2xl:px-[200px] py-12">
-        {/* Cart Header */}
-        <div className="flex justify-between items-center mb-8">
+    <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] linearGradientBackground pb-12">
+        <DesktopNavbar textColor={`!text-black`} />
+        <div className="flex justify-between items-center mt-10">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Cart</h1>
             <Link href="/products" className="text-primary hover:underline">
@@ -110,6 +113,26 @@ const CartPage = () => {
             Continue shopping
           </Link>
         </div>
+
+      </div>
+
+      {/* Cart Content */}
+      <div className="bg-gray-50 min-h-screen md:px-[100px] lg:px-[150px] 2xl:px-[200px] py-12">
+        {/* Cart Header */}
+        {/* <div className="flex justify-between items-center mb-8">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Cart</h1>
+            <Link href="/products" className="text-primary hover:underline">
+              ← Product
+            </Link>
+          </div>
+          <Link 
+            href="/products" 
+            className="text-primary hover:underline font-medium"
+          >
+            Continue shopping
+          </Link>
+        </div> */}
 
         {/* Warning Message */}
         <div className="border-2 border-red-500 bg-red-50 p-4 mb-8 rounded-md">

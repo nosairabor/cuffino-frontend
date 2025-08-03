@@ -3,7 +3,7 @@ import Image from "next/image"
 import localFont from "next/font/local"
 import Link from "next/link"
 import { useState } from "react";
-import SideBar from "./sideBar";
+
 
 
 const socials = [
@@ -62,7 +62,7 @@ const MobileNavbar = () => {
 
     return (
         <>
-            <SideBar isOpen={isOpen} setIsOpen={setIsOpen}/>
+            {/* <SideBar isOpen={isOpen} setIsOpen={setIsOpen}/> */}
             <div className="pt-6  flex items-center px-6 md:px-0 justify-between xl:hidden">
                 <div className="">
                     <Image

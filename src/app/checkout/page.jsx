@@ -123,7 +123,7 @@ const CheckoutPage = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 px-4 md:px-8 lg:px-16 xl:px-24 2xl:px-32 py-8">
+      <div className="flex-1 px-4 md:px-8 lg:px-16 xl:px-[150px] 2xl:px-32 py-8">
         {/* Back Navigation */}
         {/* <div className="mb-6">
                     <button
@@ -136,7 +136,7 @@ const CheckoutPage = () => {
                 </div> */}
 
         {/* Checkout Form */}
-        <div className="max-w-4xl mx-auto">
+        <div className=" mx-auto">
           <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 lg:p-12">
             <Formik
               initialValues={initialValues}
