@@ -10,7 +10,7 @@ import { Form, Formik } from "formik";
 import FormikControl from "@/components/formik/formikControl";
 import { TextError } from "@/components/utils";
 import { AuthServices } from "@/services/auth";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import * as Yup from "yup";
 import Button from "@/components/button";
 import { useRouter } from "next/navigation";
@@ -40,27 +40,25 @@ export default function Login() {
     // ),
   });
 
-  const mutation = useMutation(
-    async (values) => {
+  const mutation = useMutation({
+    mutationFn: async (values) => {
       return AuthServices.login_user({
         username: values.username,
         password: values.password,
       });
     },
-    {
-      onSuccess: (data) => {
-        localStorage.setItem("token", data?.data?.token);
-        useAuth.getState().setUser(data?.data?.user);
+    onSuccess: (data) => {
+      localStorage.setItem("token", data?.data?.token);
+      useAuth.getState().setUser(data?.data?.user);
 
-        const from = searchParams.get("from") || "/";
-        router.push(from); //check if there's a query parameter
-      },
-      onError: (error) => {
-        console.error("Login failed", error);
-        setErrorMessage(error?.data?.message ?? "An unexpected error occured");
-      },
-    }
-  );
+      const from = searchParams.get("from") || "/";
+      router.push(from);
+    },
+    onError: (error) => {
+      console.error("Login failed", error);
+      setErrorMessage(error?.data?.message ?? "An unexpected error occurred");
+    },
+  });
 
   // useEffect(() => {
   //   if (user) {
@@ -87,7 +85,7 @@ export default function Login() {
                     alt=""
                   />
                 </div>
-                
+
                 <div className="p-8 lg:px-20">
                   {/* logo */}
                   <div className="flex justify-center translate-y-9">

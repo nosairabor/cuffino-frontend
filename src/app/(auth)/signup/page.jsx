@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 
 import BackToHome from "@/components/helpers/back-to-home";
 // import Switcher from "../../../components/switcher";
@@ -50,24 +50,22 @@ export default function Signup() {
     // ),
   });
 
-  const mutation = useMutation(
-    async (values) => {
+  const mutation = useMutation({
+    mutationFn: async (values) => {
       return AuthServices.register_user({ ...values, role: "customer" });
     },
-    {
-      onSuccess: (data) => {
-        setRegisterEmail(data?.data?.data?.email);
-        toast.success("Verification code sent to your email");
-        router.push("/auth/verify");
-      },
-      onError: (error) => {
-        console.error("Registration failed", error);
-        setErrorMessage(
-          error.response?.data?.message ?? "An unexpected error occurred"
-        );
-      },
-    }
-  );
+    onSuccess: (data) => {
+      setRegisterEmail(data?.data?.data?.email);
+      toast.success("Verification code sent to your email");
+      router.push("/auth/verify");
+    },
+    onError: (error) => {
+      console.error("Registration failed", error);
+      setErrorMessage(
+        error.response?.data?.message ?? "An unexpected error occurred"
+      );
+    },
+  });
 
   return (
     <>

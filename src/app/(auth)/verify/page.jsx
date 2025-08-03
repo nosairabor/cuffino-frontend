@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import BackToHome from "@/components/helpers/back-to-home";
 // import Switcher from "../../../components/switcher";
 import FormikControl from "@/components/formik/formikControl";
@@ -28,28 +28,25 @@ export default function VerifyUser() {
 
   const isOtpEmpty = otp.trim().length !== 6;
 
-  const mutation = useMutation(
-    async () => {
+  const mutation = useMutation({
+    mutationFn: async () => {
       return AuthServices.verify_user({ email: registerEmail, code: otp });
     },
-    {
-      onSuccess: (data) => {
-        setIsWrongOtp(false);
-        toast.success("Verification Success, Please login");
-        router.push("/auth/login");
-        // Handle successful registration (e.g., redirect to login)
-      },
-      onError: (error) => {
-        setIsWrongOtp(true);
-        setErrorMessage(
-          error.response?.data?.message ?? "An unexpected error occurred"
-        );
-        toast.error(
-          error.response?.data?.message ?? "An unexpected error occurred"
-        );
-      },
-    }
-  );
+    onSuccess: (data) => {
+      setIsWrongOtp(false);
+      toast.success("Verification Success, Please login");
+      router.push("/auth/login");
+    },
+    onError: (error) => {
+      setIsWrongOtp(true);
+      setErrorMessage(
+        error.response?.data?.message ?? "An unexpected error occurred"
+      );
+      toast.error(
+        error.response?.data?.message ?? "An unexpected error occurred"
+      );
+    },
+  });
 
   return (
     <>
@@ -119,7 +116,6 @@ export default function VerifyUser() {
                           Resend OTP
                         </span>
                       </p>
-                      
                     </div>
                   </div>
                   <div className="mb-3">
