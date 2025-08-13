@@ -1,109 +1,77 @@
-"use client"
-import Image from "next/image"
-import localFont from "next/font/local"
-import Link from "next/link"
-import { useState } from "react";
+"use client";
+import Image from "next/image";
+import localFont from "next/font/local";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { RxHamburgerMenu } from "react-icons/rx";
+import { IoMdClose } from "react-icons/io";
+import { Playfair_Display } from "next/font/google";
+import { FiShoppingCart } from "react-icons/fi";
+import useCart from "@/core/zustand/cart.store";
 
-
-
-const socials = [
-    {
-        id: 1,
-        src: '/icons/socials/discord.svg'
-    },
-    {
-        id: 2,
-        src: '/icons/socials/instagram.svg'
-    },
-    {
-        id: 3,
-        src: '/icons/socials/wallet.svg'
-    }
-];
-
-const links = [
-    {
-        id:1,
-        text:"Home",
-        link:""
-    },
-    {
-        id:2,
-        text:"Collection",
-        link:""
-    },
-    {
-        id: 3,
-        text:"Choose",
-        link:""
-    },
-    {
-        id: 4,
-        text:"About",
-        link:""
-    },
-    {
-        id: 5,
-        text:"Roadmap",
-        link:""
-    },
-    {
-        id: 6,
-        text:"Blog",
-        link:""
-    }
-];
-
-
+const playFair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair_display",
+});
 
 const MobileNavbar = () => {
+  const { getCartItemCount } = useCart();
+  const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-    const [isOpen, setIsOpen] = useState(false);
+  const count = mounted ? getCartItemCount() : 0;
 
-    return (
-        <>
-            {/* <SideBar isOpen={isOpen} setIsOpen={setIsOpen}/> */}
-            <div className="pt-6  flex items-center px-6 md:px-0 justify-between xl:hidden">
-                <div className="">
-                    <Image
-                        width={0}
-                        height={0}
-                        sizes="100vw"
-                        src='/images/NFTHub.svg'
-                        alt=""
-                        className="w-auto h-[21px]"
-                    />
-                </div>
-                <div className="flex space-x-8">
-                    <div className="flex items-center  space-x-3">
-                        {socials.map((items) => (
-                            <div className="" key={items.id}>
-                                <Image
-                                    width={0}
-                                    height={0}
-                                    sizes="100vw"
-                                    src={items.src}
-                                    alt=""
-                                    className="w-auto h-[17px]"
-                                />
-                            </div>
-                        ))}
-                    </div>
-                    <div className="" onClick={() => setIsOpen(!isOpen)}>
-                        <Image
-                            width={0}
-                            height={0}
-                            sizes="100vw"
-                            src="/icons/hamburger.svg"
-                            alt=""
-                            className="w-auto h-[28px]"
-                        />
-                    </div>
-                </div>
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  return (
+    <>
+      {/* <SideBar isOpen={isOpen} setIsOpen={setIsOpen}/> */}
+      <div className="pt-6  flex items-center px-6 md:px-0 justify-between xl:hidden">
+        <div className="">
+          <Link href={`/`}>
+            <div
+              className={`${playFair.className} leading-[5px]  flex flex-col items-start `}
+            >
+              <p className="uppercase text-xl font-medium">CUFFINO</p>
+              <p className="italic text-[9px] font-normal">
+                Custom Fit for Now
+              </p>
             </div>
-        </>
-        
-    )
-}
+          </Link>
+        </div>
 
-export default MobileNavbar
+        <div className="flex gap-x-4">
+          <Link href="/cart" className=" relative">
+            <FiShoppingCart className="text-xl" />
+             {count > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+          </Link>
+          <div className="">
+            {!isOpen ? (
+              <div
+                className={`${!isOpen ? "block" : "hidden"}`}
+                onClick={() => setIsOpen(!isOpen)}
+              >
+                <RxHamburgerMenu className="text-xl" />
+              </div>
+            ) : (
+              <div
+                className={`${isOpen ? "block" : "hidden"}`}
+                onClick={() => setIsOpen(!isOpen)}
+              >
+                <IoMdClose className="text-xl" />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default MobileNavbar;

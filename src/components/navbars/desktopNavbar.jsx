@@ -8,6 +8,7 @@ import CustomDropdown from "../customDropdown";
 import { FiShoppingCart } from "react-icons/fi";
 import useCart from "@/core/zustand/cart.store";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -15,10 +16,14 @@ const playFair = Playfair_Display({
 });
 
 const DesktopNavbar = ({ textColor }) => {
+  const [mounted, setMounted] = useState(false);
+
   const router = useRouter();
   const { getCartItemCount } = useCart();
   const pathname = usePathname(); // e.g., "/shop"
   const page = pathname.replace("/", "").toLowerCase();
+
+  const count = mounted ? getCartItemCount() : 0;
 
   const isActive = (slug) =>
     page.includes(slug.toLowerCase()) ? "text-[#A86746]" : "";
@@ -105,6 +110,10 @@ const DesktopNavbar = ({ textColor }) => {
     },
   ];
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <div className="hidden xl:flex justify-center ">
       <div
@@ -140,12 +149,14 @@ const DesktopNavbar = ({ textColor }) => {
           </div>
 
           <Link href="/cart" className=" relative">
-            <FiShoppingCart size={24} />
-            {getCartItemCount() > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                {getCartItemCount()}
-              </span>
-            )}
+            <div className="">
+              <FiShoppingCart size={24} />
+              {count > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+            </div>
           </Link>
         </div>
       </div>

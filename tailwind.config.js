@@ -9,7 +9,7 @@ module.exports = {
         "primary": "#A86746"
       },
        backgroundImage:{
-        "hero":"url('/assets/images/hero.svg')",
+        "hero":"url('/assets/images/hero-bg.svg')",
         // "hero-mobile":"url('/images/hero-mobile-background.svg')",
         // "minting":"url('/images/minting-bg.svg')",
       },

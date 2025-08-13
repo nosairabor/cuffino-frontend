@@ -4,7 +4,7 @@ import Link from "next/link";
 import useCart from "@/core/zustand/cart.store";
 import { toast } from "sonner";
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, utilityClassName }) => {
   const { id, title, price, imageUrl } = product;
   const { addToCart } = useCart();
 
@@ -15,21 +15,21 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <div className="group" key={id}>
+    <div className={`group ` }key={id}>
       <div className="relative overflow-hidden duration-500">
         <Link href={`/products/${id}`}>
           <Image
             height={0}
             width={0}
             src={`${imageUrl}`}
-            className="w-auto h-full duration-500 group-hover:rounded-lg"
+            className={`${utilityClassName} w-auto h-full duration-500 group-hover:rounded-lg`}
             alt=""
           />
         </Link>
         <div className="absolute -bottom-20 group-hover:bottom-3 start-3 end-3 duration-500">
           <button
             onClick={handleAddToCart}
-            className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center bg-[#3A2D28] text-white w-full rounded-md hover:bg-opacity-90"
+            className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center linearGradientBackground text-primary w-full rounded-md hover:bg-opacity-90"
           >
             Add to Cart
           </button>
