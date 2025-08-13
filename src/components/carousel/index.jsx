@@ -19,7 +19,7 @@ const CarouselField = () => {
     },
     tablet: {
       breakpoint: { max: 1024, min: 464 },
-      items: 2,
+      items: 2.5,
     },
     mobile: {
       breakpoint: { max: 464, min: 0 },
@@ -103,7 +103,7 @@ const CarouselField = () => {
   ];
 
   return (
-    <div className="  lg:hidden pl-6 pt-8">
+    <div className="  lg:hidden pl-6 md:pl-9 pt-8">
       <Carousel
         responsive={responsive}
         className="pb-[60px] w-full  "
@@ -115,7 +115,7 @@ const CarouselField = () => {
         partialVisibilityGutter={70}
       >
         {ourProducts.map((item) => (
-          <ProductCard key={item.id} product={item} utilityClassName="!w-[260px] !h-auto" />
+          <ProductCard key={item.id} product={item} utilityClassName="!w-[260px] md:w-[300px] !h-auto" />
         ))}
       </Carousel>
     </div>

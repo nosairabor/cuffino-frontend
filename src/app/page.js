@@ -178,11 +178,11 @@ export default function Home() {
 
   return (
     <div className="">
-      <div className=" relative lg:px-[100px] lg:px-[150px] 2xl:px-[200px] md:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
+      <div className=" relative lg:px-[100px] lg:px-[150px] 2xl:px-[200px] xl:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
         <DesktopNavbar />
 
         {/* hero */}
-        <div className=" hidden lg:flex flex-col items-center justify-center h-full -translate-y-[100px] gap-y-12">
+        <div className=" hidden xl:flex flex-col items-center justify-center h-full -translate-y-[100px] gap-y-12">
           <div
             className={`${playFair.className} leading-tight font-[500] text-[40px] text-white flex flex-col items-center`}
           >
@@ -205,8 +205,8 @@ export default function Home() {
 
       <MobileNavbar />
       {/* mobile hero */}
-      <div className="px-6 pt-9 lg:hidden">
-        <div className=" lg:hidden bg-hero rounded-md bg-center bg-cover bg-no-repeat w-full h-[260px] ">
+      <div className="px-6 pt-9 xl:hidden">
+        <div className=" xl:hidden bg-hero rounded-md bg-center bg-cover bg-no-repeat w-full h-[260px] ">
           <div className="flex flex-col items-center justify-center h-full gap-y-5">
             <div
               className={`${playFair.className} leading-tight font-[500] text-xl text-white flex flex-col items-center`}
@@ -229,48 +229,18 @@ export default function Home() {
         </div>
       </div>
 
-      {/* mobile shop cuffino */}
-      {/* <div className=" md:px-[100px] px-6 py-[50px]">
-        <div className=" flex flex-col justify-center items-center">
-          <h3 className="text-primary text-xl font-semibold">Shop Cuffino</h3>
-          <p className="text-sm pt-4 flex text-center justify-center items-center">
-            At Cuffino, we offer you authentic African prints sewn just for you
-          </p>
-        </div>
-        <div className="flex flex-wrap md:flex-nowrap items-center justify-center md:justify-evenly space-y-8  pt-12 gap-x-8">
-          {shopCuffino.map((item) => (
-            <div
-              className="cursor-pointer flex flex-col justify-center items-center"
-              key={item.id}
-            >
-              <div className="">
-                <Image
-                  height={0}
-                  width={0}
-                  src={`${item?.imageUrl}`}
-                  className="w-auto h-full"
-                  alt=""
-                />
-              </div>
-              <p className="text-xl pt-4">{item?.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-      */}
-
-      {/* desktop shop cuffino */}
-      <div className=" md:px-[100px] px-6 lg:px-[150px] 2xl:px-[200px] py-[40px] lg:py-[70px]">
+      {/* shop cuffino */}
+      <div className=" md:px-[100px] px-5 lg:px-[150px] 2xl:px-[200px] py-[40px] lg:py-[70px]">
         <div className=" flex flex-col justify-center items-center">
           <h3 className="text-primary text-xl lg:text-3xl font-semibold">
             Shop Cuffino
           </h3>
           <p className="text-sm lg:text-lg pt-4 lg:pt-6 text-center">
             At Cuffino, we offer you authentic African prints
-            <br className="lg:hidden" /> sewn just for you
+            <br className="md:hidden" /> sewn just for you
           </p>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 items-center justify-center md:justify-evenly lg:space-y-8 lg:pt-6 lg:pt-12 gap-x-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 items-center justify-center md:justify-evenly lg:space-y-8 lg:pt-6 lg:pt-12 gap-x-8">
           {shopCuffino.map((item) => (
             <div
               className={`${
@@ -291,7 +261,7 @@ export default function Home() {
                     height={0}
                     width={0}
                     src="/assets/images/homePage/arrows/Arrow1.svg"
-                    className="block lg:hidden w-[70px] h-auto absolute -top-[25px] -left-[45px]"
+                    className="block md:hidden w-[70px] h-auto absolute -top-[25px] -left-[45px]"
                     alt=""
                   />
                 )}
@@ -300,16 +270,16 @@ export default function Home() {
                     height={0}
                     width={0}
                     src="/assets/images/homePage/arrows/Arrow2.svg"
-                    className="block lg:hidden w-[95px] h-auto absolute -top-[65px] -rotate-12 left-[135px]"
+                    className="block md:hidden w-[95px] h-auto absolute -top-[65px] -rotate-12 left-[135px]"
                     alt=""
                   />
                 )}
-                {item?.id === 3 && (
+                {item?.id === 4 && (
                   <Image
                     height={0}
                     width={0}
                     src="/assets/images/homePage/arrows/Arrow3.svg"
-                    className="block lg:hidden w-[67px] h-auto absolute top-[85px]  left-[130px]"
+                    className="block md:hidden w-[65px] h-auto absolute top-[55px]  -left-[60px]"
                     alt=""
                   />
                 )}
@@ -328,7 +298,7 @@ export default function Home() {
               Our Collection
             </h3>
             <div className="flex flex-col text-sm lg:text-lg font-light items-center leading-snug">
-              <p className="text-center">
+              <p className="text-center md:px-6 px-0 lg:px-0" >
                 Explore our curated collections designed to elevate every moment
                 . <br className="hidden lg:block" /> Let Cuffino help you bring
                 your style to life with timeless pieces that celebrate culture,
@@ -344,7 +314,7 @@ export default function Home() {
                     height={0}
                     width={0}
                     src={`${item?.imageUrl}`}
-                    className="w-[260px] h-auto lg:w-auto lg:h-[80%]"
+                    className="w-[260px] md:w-[350px] lg:w-[450px] h-auto xl:w-auto xl:h-[80%]"
                     alt=""
                   />
                 </div>
@@ -366,7 +336,7 @@ export default function Home() {
       </div>
 
       {/* Our Products */}
-      <div className="hidden lg:block pt-[80px] md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
+      <div className="hidden lg:block pt-[80px] md:px-[100px] xl:px-[150px] 2xl:px-[200px]">
         <div className=" flex flex-col justify-center items-center gap-y-6">
           <h3 className="text-primary text-3xl font-semibold">Our Products</h3>
           <p className="text-lg">
@@ -385,7 +355,7 @@ export default function Home() {
           <h3 className="text-primary text-xl font-semibold">Our Products</h3>
           <p className="text-sm text-center">
             At Cuffino, we offer you authentic African styles
-            <br className="lg:hidden" /> sewn just for you
+            <br className="md:hidden" /> sewn just for you
           </p>
         </div>
 
@@ -400,27 +370,27 @@ export default function Home() {
           </p>
           <p className="text-white lg:text-lg text-center lg:text-left">
             Sign up and be on our list for new collections
-            <br className="lg:hidden" /> and exclusive offers
+            <br className="md:hidden" /> and exclusive offers
           </p>
-          <div className="flex flex-col gap-y-9 w-full lg:w-[560px]">
-            <div className="relative pt-8">
+          <div className="relative space-y-9 w-full ">
+            <div className=" pt-8 flex justify-center">
               <input
                 placeholder={
                   placeholder
                 }
-                className="px-3 py-5 lg:px-5 lg:py-5 border border-white lg:border-0 bg-primary lg:bg-white min-w-full lg:w-[560px] placeholder:text-[#EBF0F94D] placeholder:lg:text-[#94A3B8] text-white placeholder:font-light  placeholder:text-base placeholder:pl-0 placeholder:lg:pl-4  rounded-md"
+                className="px-3 py-5 md:px-5 md:py-5 border flex justify-center items-center border-white md:border-0 bg-primary md:bg-white w-full md:max-w-[560px] placeholder:text-[#EBF0F94D] placeholder:md:text-[#94A3B8] text-white placeholder:font-light  placeholder:text-base placeholder:pl-0 placeholder:md:pl-4  rounded-md"
               />
-              <div className="absolute translate-x-3 -translate-y-[41px] text-[#94A3B8]">
+              <div className="absolute -translate-x-[257px] translate-y-[23px] text-[#94A3B8]">
                 <MdOutlineMail className="text-lg hidden lg:block" />
               </div>
             </div>
             <div className="flex justify-center ">
               <button
                 type="button"
-                className="bg-white lg:bg-[#F9E6D0] text-black lg:text-primary flex justify-center items-center w-full lg:max-w-[150px] items-center px-4 py-3 lg:py-2 text-sm lg:text-lg rounded-md gap-2 font-medium lg:font-normal"
+                className="bg-white md:bg-[#F9E6D0] text-black md:text-primary flex justify-center items-center w-full md:max-w-[150px] items-center px-4 py-3 lg:py-2 text-sm lg:text-lg rounded-md gap-2 font-medium lg:font-normal"
               >
                 <p>Subscribe</p>
-                <FaArrowRight className="text-base hidden lg:block" />
+                <FaArrowRight className="text-base hidden md:block" />
               </button>
             </div>
           </div>
@@ -428,8 +398,8 @@ export default function Home() {
       </div>
 
       {/* Product qualities pictures */}
-      <div className="py-[40px] lg:py-[80px] px-6 md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
-        <div className="grid grid-cols-2 lg:grid-cols-4  justify-center gap-x-5">
+      <div className="py-[40px] md:py-[80px] px-6 md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
+        <div className="grid grid-cols-2 md:grid-cols-4  justify-center gap-x-5">
           {productQualities.map((item) => (
             <div className="" key={item.id}>
               <Image

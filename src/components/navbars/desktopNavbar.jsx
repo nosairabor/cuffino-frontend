@@ -128,7 +128,7 @@ const DesktopNavbar = ({ textColor }) => {
           </div>
         </Link>
 
-        <div className="ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
+        <div className=" xl:ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
           <div className={isActive("collection")}>
             <CustomDropdown items={collectionItems} heading="Collection" />
           </div>

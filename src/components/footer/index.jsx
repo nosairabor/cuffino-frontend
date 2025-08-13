@@ -65,8 +65,8 @@ const footerSocial = [
 export default function Footer() {
   return (
     <footer className=" bg-primary relative text-white">
-      <div className="px-6 lg:px-0 relative">
-        <div className="py-[60px] md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
+      <div className="px-6 md:px-9 lg:px-[100px]  xl:px-[150px] relative">
+        <div className="py-[45px] md:py-[60px]   2xl:px-[200px]">
           <div className="">
             <div className="">
               <div
@@ -77,7 +77,7 @@ export default function Footer() {
                 </p>
                 <p className="italic text-xs font-normal">Custom Fit for Now</p>
               </div>
-              <p className="mt-6">
+              <p className="mt-6 text-sm md:text-base">
                 Upgrade your style with our curated sets.
                 <br /> Choose confidence, embrace your unique look.
               </p>
@@ -89,7 +89,7 @@ export default function Footer() {
                       <Link
                         href={item.link}
                         target="_blank"
-                        className="size-8 inline-flex items-center justify-center tracking-wide align-middle text-base border  rounded-md hover:text-orange-500"
+                        className="size-7 md:size-8 inline-flex items-center justify-center tracking-wide align-middle text-sm md:text-base border  rounded-md hover:text-orange-500"
                       >
                         <Icon
                           className="h-4 w-4 align-middle"
@@ -106,9 +106,9 @@ export default function Footer() {
       </div>
 
       <div className="py-[30px] px-0 border-t-[0.7px] border-white">
-        <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] relative md:text-center">
+        <div className="md:px-9 lg:px-[100px] xl:px-[150px] 2xl:px-[200px] relative lg:text-center">
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center px-6 md:px-0">
-            <div className="md:text-start md:text-center">
+            <div className="md:text-start lg:text-center text-sm md:text-base">
               <p className="mb-0">
                 © {new Date().getFullYear()} Cufino. Design & Develop with{" "}
                 <i className="mdi mdi-heart text-red-600"></i> by{" "}
@@ -123,7 +123,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <ul className="list-none  md:text-center mt-6 md:mt-0 space-x-1">
+            <ul className="list-none   mt-6 md:mt-0 space-x-1">
               {paymentCart.map((item, index) => {
                 return (
                   <li className="inline" key={index}>

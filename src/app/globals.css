@@ -60,7 +60,22 @@
 }
 
 
+
+/* REACT MULTI CAROUSEL STYLING */
 /* ----------------------------------------------------------------------------------- */
+
+.react-multi-carousel-dot--active button {
+  background-color: #A86746!important;
+}
+.react-multi-carousel-dot button {
+  border: none !important;
+  outline: none !important;
+  background-color: #EAE1E1;
+}
+
+
+/* ------------------------------------------------------------------------------------- */
+
 
 
 
