@@ -265,12 +265,12 @@ export default function Home() {
                     alt=""
                   />
                 )}
-                {item?.id === 3 && (
+                {item?.id === 2 && (
                   <Image
                     height={0}
                     width={0}
                     src="/assets/images/homePage/arrows/Arrow2.svg"
-                    className="block md:hidden w-[95px] h-auto absolute -top-[65px] -rotate-12 left-[135px]"
+                    className="block md:hidden w-[95px] h-auto absolute top-[140px] -rotate-12 -left-[55px]"
                     alt=""
                   />
                 )}

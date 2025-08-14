@@ -18,8 +18,12 @@ const CarouselField = () => {
       items: 4,
     },
     tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2.5,
+      breakpoint: { max: 1024, min: 650 },
+      items: 2.3,
+    },
+     semiTablet: {
+      breakpoint: { max: 650, min: 464 },
+      items: 1.6,
     },
     mobile: {
       breakpoint: { max: 464, min: 0 },
