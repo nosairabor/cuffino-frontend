@@ -112,11 +112,11 @@ const ProductsPage = () => {
         </Link>
       </div>
 
-      {/* sort by */}
+      {/* Sort by */}
       <div className="pt-[70px] flex justify-between md:px-[100px] lg:px-[100px] 2xl:px-[200px] text-primary">
         <div className="text-xl font-light">Showing 1-16 of 40 products</div>
         <div className="flex items-center gap-x-2">
-          <p className="text-lg font-light">Sort By:</p>
+          <p className="text-lg font-light">Sort by:</p>
           <div className="">
             <CustomSelect
               placeholder="Featured"

@@ -111,7 +111,7 @@ const CheckoutPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] linearGradientBackground pb-12">
+      <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
         <Link
           href="/cart"

@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import Image from "next/image";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
@@ -17,8 +17,6 @@ const playFair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair_display",
 });
-
-
 
 const shopCuffino = [
   {
@@ -160,29 +158,27 @@ const productQualities = [
   },
 ];
 
-
-
 export default function Home() {
   const [placeholder, setPlaceholder] = useState("");
 
   useEffect(() => {
-  const updatePlaceholder = () => {
-    setPlaceholder(window.innerWidth < 1024 ? "Your Email" : "Email");
-  };
+    const updatePlaceholder = () => {
+      setPlaceholder(window.innerWidth < 1024 ? "Your Email" : "Email");
+    };
 
-  updatePlaceholder(); // Run on mount
-  window.addEventListener("resize", updatePlaceholder);
+    updatePlaceholder(); // Run on mount
+    window.addEventListener("resize", updatePlaceholder);
 
-  return () => window.removeEventListener("resize", updatePlaceholder);
-}, []);
+    return () => window.removeEventListener("resize", updatePlaceholder);
+  }, []);
 
   return (
     <div className="">
-      <div className=" relative lg:px-[100px] lg:px-[150px] 2xl:px-[200px] xl:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
+      <div className=" relative lg:px-[100px] lg:px-[100px] 2xl:px-[200px] xl:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
         <DesktopNavbar />
 
         {/* hero */}
-        <div className=" hidden xl:flex flex-col items-center justify-center h-full -translate-y-[100px] gap-y-12">
+        <div className=" hidden xl:flex flex-col items-center justify-center h-full -mt-[100px] gap-y-12">
           <div
             className={`${playFair.className} leading-tight font-[500] text-[40px] text-white flex flex-col items-center`}
           >
@@ -203,7 +199,10 @@ export default function Home() {
         </div>
       </div>
 
-      <MobileNavbar />
+      <div className="px-6">
+        <MobileNavbar />
+      </div>
+
       {/* mobile hero */}
       <div className="px-6 pt-9 xl:hidden">
         <div className=" xl:hidden bg-hero rounded-md bg-center bg-cover bg-no-repeat w-full h-[260px] ">
@@ -230,7 +229,7 @@ export default function Home() {
       </div>
 
       {/* shop cuffino */}
-      <div className=" md:px-[100px] px-5 lg:px-[150px] 2xl:px-[200px] py-[40px] lg:py-[70px]">
+      <div className=" md:px-[100px] px-5 lg:px-[100px] 2xl:px-[200px] py-[40px] lg:py-[70px]">
         <div className=" flex flex-col justify-center items-center">
           <h3 className="text-primary text-xl lg:text-3xl font-semibold">
             Shop Cuffino
@@ -298,7 +297,7 @@ export default function Home() {
               Our Collection
             </h3>
             <div className="flex flex-col text-sm lg:text-lg font-light items-center leading-snug">
-              <p className="text-center md:px-6 px-0 lg:px-0" >
+              <p className="text-center md:px-6 px-0 lg:px-0">
                 Explore our curated collections designed to elevate every moment
                 . <br className="hidden lg:block" /> Let Cuffino help you bring
                 your style to life with timeless pieces that celebrate culture,
@@ -336,7 +335,7 @@ export default function Home() {
       </div>
 
       {/* Our Products */}
-      <div className="hidden lg:block pt-[80px] md:px-[100px] xl:px-[150px] 2xl:px-[200px]">
+      <div className="hidden lg:block pt-[80px] md:px-[100px] xl:px-[100px] 2xl:px-[200px]">
         <div className=" flex flex-col justify-center items-center gap-y-6">
           <h3 className="text-primary text-3xl font-semibold">Our Products</h3>
           <p className="text-lg">
@@ -350,6 +349,7 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Our Products mobile with carousel*/}
       <div className=" lg:px-0 lg:hidden pt-[50px]">
         <div className="px-6 flex flex-col items-center justify-center items-center gap-y-4">
           <h3 className="text-primary text-xl font-semibold">Our Products</h3>
@@ -375,9 +375,7 @@ export default function Home() {
           <div className="relative space-y-9 w-full ">
             <div className=" pt-8 flex justify-center">
               <input
-                placeholder={
-                  placeholder
-                }
+                placeholder={placeholder}
                 className="px-3 py-5 md:px-5 md:py-5 border flex justify-center items-center border-white md:border-0 bg-primary md:bg-white w-full md:max-w-[560px] placeholder:text-[#EBF0F94D] placeholder:md:text-[#94A3B8] text-white placeholder:font-light  placeholder:text-base placeholder:pl-0 placeholder:md:pl-4  rounded-md"
               />
               <div className="absolute -translate-x-[257px] translate-y-[23px] text-[#94A3B8]">
@@ -398,7 +396,7 @@ export default function Home() {
       </div>
 
       {/* Product qualities pictures */}
-      <div className="py-[40px] md:py-[80px] px-6 md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
+      <div className="py-[40px] md:py-[80px] px-6 md:px-[100px] lg:px-[100px] 2xl:px-[200px]">
         <div className="grid grid-cols-2 md:grid-cols-4  justify-center gap-x-5">
           {productQualities.map((item) => (
             <div className="" key={item.id}>

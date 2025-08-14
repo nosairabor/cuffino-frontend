@@ -94,7 +94,7 @@ const ProductDetailPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-      <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] linearGradientBackground pb-12">
+      <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
         <Link
           href=""
@@ -107,7 +107,7 @@ const ProductDetailPage = () => {
 
       {/* Main Content */}
 
-      <div className="  py-12 md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
+      <div className="  py-12 md:px-[100px] lg:px-[100px] 2xl:px-[200px]">
         {/* Product Details */}
 
         <div className="flex flex-row justify-between mb-16">

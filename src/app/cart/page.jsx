@@ -28,18 +28,18 @@ const CartPage = () => {
           title: "Aso Oke Bubu",
           price: "$16.00",
           imageUrl: "/assets/images/ourProducts/Frame26.svg",
-          quantity: 1
+          quantity: 1,
         },
         {
           id: 2,
           title: "Adire Two-piece",
           price: "$16.00",
           imageUrl: "/assets/images/ourProducts/Frame27.svg",
-          quantity: 1
-        }
+          quantity: 1,
+        },
       ];
-      
-      demoItems.forEach(item => {
+
+      demoItems.forEach((item) => {
         useCart.getState().addToCart(item, item.quantity);
       });
     }
@@ -50,39 +50,53 @@ const CartPage = () => {
   };
 
   const formatPrice = (price) => {
-    return parseFloat(price.replace('$', '')).toFixed(2);
+    return parseFloat(price.replace("$", "")).toFixed(2);
   };
 
   const calculateItemTotal = (price, quantity) => {
-    return (parseFloat(price.replace('$', '')) * quantity).toFixed(2);
+    return (parseFloat(price.replace("$", "")) * quantity).toFixed(2);
   };
 
   if (items.length === 0) {
     return (
       <div className="">
-       <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
-        <DesktopNavbar textColor={`!text-black`} />
-        <Link
-          href=""
-          className="text-[33px] text-primary flex gap-x-1 items-center pt-[70px]"
-        >
-          <IoChevronBack className="font-black" />
-          <p>Shop</p>
-        </Link>
-      </div>
+        <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+          <DesktopNavbar textColor={`!text-black`} />
+          <Link
+            href=""
+            className="text-[33px] text-primary flex gap-x-1 items-center pt-[70px]"
+          >
+            <IoChevronBack className="font-black" />
+            <p>Shop</p>
+          </Link>
+        </div>
         <div className="bg-gray-50 min-h-screen flex items-center justify-center">
           <div className="text-center">
             <div className="mb-6">
               <div className="mx-auto w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mb-4">
-                <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                <svg
+                  className="w-10 h-10 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                  />
                 </svg>
               </div>
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Your cart is empty</h2>
-            <p className="text-gray-600 mb-6">Add some beautiful African prints to get started!</p>
-            <Link 
-              href="/products" 
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Your cart is empty
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Add some beautiful African prints to get started!
+            </p>
+            <Link
+              href="/products"
               className="bg-primary text-white px-6 py-3 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
             >
               Continue Shopping
@@ -97,7 +111,7 @@ const CartPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-    <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] linearGradientBackground pb-12">
+      <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
         <div className="flex justify-between items-center mt-10">
           <div>
@@ -106,18 +120,17 @@ const CartPage = () => {
               ← Product
             </Link>
           </div>
-          <Link 
-            href="/products" 
+          <Link
+            href="/products"
             className="text-primary hover:underline font-medium"
           >
             Continue shopping
           </Link>
         </div>
-
       </div>
 
       {/* Cart Content */}
-      <div className="bg-gray-50 min-h-screen md:px-[100px] lg:px-[150px] 2xl:px-[200px] py-12">
+      <div className="bg-gray-50 min-h-screen md:px-[100px] lg:px-[100px] 2xl:px-[200px] py-12">
         {/* Cart Header */}
         {/* <div className="flex justify-between items-center mb-8">
           <div>
@@ -137,7 +150,9 @@ const CartPage = () => {
         {/* Warning Message */}
         <div className="border-2 border-red-500 bg-red-50 p-4 mb-8 rounded-md">
           <p className="text-red-700 text-sm">
-            Kindly note that production timeline would be X -Y working days. Ensure accurate size/ measurement have been provided on selected order. If unsure of sizing, please refer to Sizing Chart.
+            Kindly note that production timeline would be X -Y working days.
+            Ensure accurate size/ measurement have been provided on selected
+            order. If unsure of sizing, please refer to Sizing Chart.
           </p>
         </div>
 
@@ -153,7 +168,10 @@ const CartPage = () => {
 
           {/* Cart Items */}
           {items.map((item) => (
-            <div key={item.id} className="grid grid-cols-12 gap-4 p-6 border-b items-center">
+            <div
+              key={item.id}
+              className="grid grid-cols-12 gap-4 p-6 border-b items-center"
+            >
               {/* Product Info */}
               <div className="col-span-6 flex items-center space-x-4">
                 <button
@@ -184,7 +202,9 @@ const CartPage = () => {
               <div className="col-span-2 flex justify-center">
                 <div className="flex items-center border rounded-md">
                   <button
-                    onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
+                    onClick={() =>
+                      handleQuantityChange(item.id, item.quantity - 1)
+                    }
                     className="p-2 hover:bg-gray-100 transition-colors"
                     disabled={item.quantity <= 1}
                   >
@@ -193,12 +213,19 @@ const CartPage = () => {
                   <input
                     type="number"
                     value={item.quantity}
-                    onChange={(e) => handleQuantityChange(item.id, parseInt(e.target.value) || 1)}
+                    onChange={(e) =>
+                      handleQuantityChange(
+                        item.id,
+                        parseInt(e.target.value) || 1
+                      )
+                    }
                     className="w-16 text-center border-none focus:outline-none"
                     min="1"
                   />
                   <button
-                    onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
+                    onClick={() =>
+                      handleQuantityChange(item.id, item.quantity + 1)
+                    }
                     className="p-2 hover:bg-gray-100 transition-colors"
                   >
                     <FiPlus size={16} />
@@ -219,12 +246,18 @@ const CartPage = () => {
         {/* Cart Summary */}
         <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
           <div className="flex justify-between items-center mb-4">
-            <span className="text-lg font-semibold text-gray-900">Subtotal:</span>
-            <span className="text-lg font-semibold text-gray-900">${total.toFixed(2)}</span>
+            <span className="text-lg font-semibold text-gray-900">
+              Subtotal:
+            </span>
+            <span className="text-lg font-semibold text-gray-900">
+              ${total.toFixed(2)}
+            </span>
           </div>
           <div className="flex justify-between items-center">
             <span className="text-lg font-semibold text-gray-900">Taxes:</span>
-            <span className="text-sm text-gray-600">Taxes and shipping to be calculated at checkout</span>
+            <span className="text-sm text-gray-600">
+              Taxes and shipping to be calculated at checkout
+            </span>
           </div>
         </div>
 

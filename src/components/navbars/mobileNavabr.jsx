@@ -8,13 +8,14 @@ import { IoMdClose } from "react-icons/io";
 import { Playfair_Display } from "next/font/google";
 import { FiShoppingCart } from "react-icons/fi";
 import useCart from "@/core/zustand/cart.store";
+import SideBar from "../reusables/sideBar";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair_display",
 });
 
-const MobileNavbar = () => {
+const MobileNavbar = ({utilityClassName}) => {
   const { getCartItemCount } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -27,8 +28,8 @@ const MobileNavbar = () => {
 
   return (
     <>
-      {/* <SideBar isOpen={isOpen} setIsOpen={setIsOpen}/> */}
-      <div className="pt-6  flex items-center px-6 xl:px-0 justify-between xl:hidden">
+      <SideBar isOpen={isOpen} setIsOpen={setIsOpen}/>
+      <div className={`pt-6  flex items-center xl:px-0 justify-between xl:hidden ${utilityClassName}`}>
         <div className="">
           <Link href={`/`}>
             <div
@@ -52,21 +53,12 @@ const MobileNavbar = () => {
               )}
           </Link>
           <div className="">
-            {!isOpen ? (
-              <div
+           <div
                 className={`${!isOpen ? "block" : "hidden"}`}
                 onClick={() => setIsOpen(!isOpen)}
               >
                 <RxHamburgerMenu className="text-xl" />
               </div>
-            ) : (
-              <div
-                className={`${isOpen ? "block" : "hidden"}`}
-                onClick={() => setIsOpen(!isOpen)}
-              >
-                <IoMdClose className="text-xl" />
-              </div>
-            )}
           </div>
         </div>
       </div>
