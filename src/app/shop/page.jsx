@@ -102,15 +102,15 @@ const Shop = () => {
 
   return (
     <div className="">
-      <div className=" md:px-9 lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+      <div className=" lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
-        <MobileNavbar utilityClassName="px-6 md:px-0"/>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0"/>
         <Link
-          href=""
-          className="px-5 md:px-0 text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
+          href="/"
+          className="px-5 md:px-8 lg:px-0 text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
-          <p>Shop</p>
+          <p>Home</p>
         </Link>
       </div>
 

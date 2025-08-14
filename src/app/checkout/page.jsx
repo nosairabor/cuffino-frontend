@@ -14,6 +14,7 @@ import { FiLoader } from "react-icons/fi";
 import useCart from "@/core/zustand/cart.store";
 import useCheckout from "@/core/zustand/checkout.store";
 import Link from "next/link";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -111,29 +112,22 @@ const CheckoutPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+
+       <div className=" lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
-        <Link
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0"/>
+         <Link
           href="/cart"
-          className="text-[33px] text-primary flex gap-x-1 items-center pt-[70px]"
+          className="px-5 md:px-8 lg:px-0 text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
-          <p>Checkout</p>
+          <p>Cart</p>
         </Link>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 px-4 md:px-8 lg:px-16 xl:px-[150px] 2xl:px-32 py-8">
-        {/* Back Navigation */}
-        {/* <div className="mb-6">
-                    <button
-                        onClick={() => router.push('/cart')}
-                        className="flex items-center text-gray-600 hover:text-primary transition-colors"
-                    >
-                        <IoArrowBack className="mr-2" />
-                        <span className="text-lg font-medium">Checkout</span>
-                    </button>
-                </div> */}
+      <div className="flex-1 px-4 md:px-9 lg:px-[100px] 2xl:px-32 py-4 md:py-8">
+      
 
         {/* Checkout Form */}
         <div className=" mx-auto">
@@ -151,12 +145,13 @@ const CheckoutPage = () => {
                       Billing address
                     </h2>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 md:gap-y-6 md:gap-x-12">
                       <Input
                         label="First Name : *"
                         name="firstName"
                         placeholder="First name"
                         required
+                        className="w-full"
                       />
 
                       <Input
@@ -164,12 +159,14 @@ const CheckoutPage = () => {
                         name="lastName"
                         placeholder="Last Name"
                         required
+                        className="w-full"
                       />
 
                       <Input
                         label="Username :"
                         name="username"
                         placeholder="Username"
+                        className="w-full"
                       />
 
                       <Input
@@ -178,24 +175,27 @@ const CheckoutPage = () => {
                         type="email"
                         placeholder="Email"
                         required
+                        className="w-full"
                       />
 
-                      <div className="md:col-span-2">
+                   
                         <Input
                           label="Address : *"
                           name="address"
                           placeholder="Address"
                           required
+                          className="w-full"
                         />
-                      </div>
+          
 
-                      <div className="md:col-span-2">
+                     
                         <Input
                           label="Address 2 :"
                           name="address2"
                           placeholder="Address"
+                          className="w-full"
                         />
-                      </div>
+                 
                     </div>
 
                     {/* Checkboxes */}
@@ -234,7 +234,7 @@ const CheckoutPage = () => {
                     </div>
 
                     {/* Location Fields */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mt-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-4 md:gap-y-6 md:gap-x-12 mt-6">
                       <SelectField
                         label="Country :"
                         name="country"
@@ -253,6 +253,7 @@ const CheckoutPage = () => {
                         placeholder="Zip"
                         type="number"
                         required
+                        className="w-full"
                       />
                     </div>
                   </div>
@@ -321,31 +322,34 @@ const CheckoutPage = () => {
                     </div>
 
                     {/* Card Details */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                      <div className="md:col-span-2">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 md:gap-y-6 md:gap-x-12">
+     
                         <Input
                           label="Account Holder Name : *"
                           name="cardHolderName"
                           placeholder="Name"
                           required
+                          className="w-full"
                         />
-                      </div>
+               
 
-                      <div className="md:col-span-2">
+      
                         <Input
                           label="Credit card number : *"
                           name="cardNumber"
                           placeholder="**** **** **** ****"
                           type="number"
                           required
+                          className="w-full"
                         />
-                      </div>
+                
 
                       <Input
                         label="Expiration : *"
                         name="expiration"
                         placeholder="MM/YY"
                         required
+                        className="w-full"
                       />
 
                       <Input
@@ -354,6 +358,7 @@ const CheckoutPage = () => {
                         placeholder="123"
                         type="number"
                         required
+                        className="w-full"
                       />
                     </div>
                   </div>

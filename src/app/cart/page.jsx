@@ -9,6 +9,7 @@ import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
 import useCart from "@/core/zustand/cart.store";
 import { IoChevronBack } from "react-icons/io5";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -111,14 +112,12 @@ const CartPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-      <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+      <div className="lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
-        <div className="flex justify-between items-center mt-10">
+         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0" />
+        <div className="flex justify-between items-center mt-10 px-5 md:px-8 lg:px-0 ">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Cart</h1>
-            <Link href="/products" className="text-primary hover:underline">
-              ← Product
-            </Link>
+            <h1 className="text-3xl font-semibold text-primary mb-2">Cart</h1>
           </div>
           <Link
             href="/products"
@@ -127,6 +126,7 @@ const CartPage = () => {
             Continue shopping
           </Link>
         </div>
+       
       </div>
 
       {/* Cart Content */}
@@ -148,7 +148,7 @@ const CartPage = () => {
         </div> */}
 
         {/* Warning Message */}
-        <div className="border-2 border-red-500 bg-red-50 p-4 mb-8 rounded-md">
+        <div className="border-2 border-red-500 bg-red-50 mx-4 md:mx-0 p-4 mb-8 rounded-md">
           <p className="text-red-700 text-sm">
             Kindly note that production timeline would be X -Y working days.
             Ensure accurate size/ measurement have been provided on selected
@@ -159,28 +159,29 @@ const CartPage = () => {
         {/* Cart Items */}
         <div className="bg-white rounded-lg shadow-sm border mb-8">
           {/* Table Header */}
-          <div className="grid grid-cols-12 gap-4 p-6 border-b bg-gray-50 font-semibold text-gray-700">
-            <div className="col-span-6">PRODUCT</div>
-            <div className="col-span-2 text-center">PRICE</div>
-            <div className="col-span-2 text-center">QTY</div>
-            <div className="col-span-2 text-center">TOTAL</div>
+          <div className="grid grid-cols-9 md:grid-cols-12 gap-4 p-6 border-b bg-gray-50 font-semibold text-gray-700">
+            <div className="col-span-3 md:col-span-6">PRODUCT</div>
+            <div className="col-span-2 md:col-span-2 text-center">PRICE</div>
+            <div className="col-span-2 md:col-span-2 text-center">QTY</div>
+            <div className="col-span-2 md:col-span-2 text-center">TOTAL</div>
           </div>
 
           {/* Cart Items */}
           {items.map((item) => (
             <div
               key={item.id}
-              className="grid grid-cols-12 gap-4 p-6 border-b items-center"
+              className="grid grid-cols-9 md:grid-cols-12 gap-4 py-6 px-2 md:px-6 md:py-6 border-b items-center text-sm md:text-base"
             >
               {/* Product Info */}
-              <div className="col-span-6 flex items-center space-x-4">
+              <div className="col-span-3 md:col-span-6 flex items-center space-x-1 md:space-x-4">
                 <button
                   onClick={() => removeFromCart(item.id)}
                   className="text-red-500 hover:text-red-700 transition-colors"
                 >
                   <FiTrash2 size={20} />
                 </button>
-                <div className="relative w-20 h-20 rounded-md overflow-hidden">
+                <div className="flex md:flex-row flex-col items-center gap-x-4">
+                   <div className="relative w-20 h-20 rounded-md overflow-hidden">
                   <Image
                     src={item.imageUrl}
                     alt={item.title}
@@ -191,15 +192,17 @@ const CartPage = () => {
                 <div>
                   <h3 className="font-semibold text-gray-900">{item.title}</h3>
                 </div>
+                </div>
+               
               </div>
 
               {/* Price */}
-              <div className="col-span-2 text-center">
+              <div className="col-span-2 md:col-span-2 text-center">
                 <span className="font-medium text-gray-900">{item.price}</span>
               </div>
 
               {/* Quantity */}
-              <div className="col-span-2 flex justify-center">
+              <div className="col-span-2 md:col-span-2 flex justify-center">
                 <div className="flex items-center border rounded-md">
                   <button
                     onClick={() =>
@@ -219,7 +222,7 @@ const CartPage = () => {
                         parseInt(e.target.value) || 1
                       )
                     }
-                    className="w-16 text-center border-none focus:outline-none"
+                    className="w-4 md:w-3 text-center border-none focus:outline-none"
                     min="1"
                   />
                   <button
@@ -234,7 +237,7 @@ const CartPage = () => {
               </div>
 
               {/* Total */}
-              <div className="col-span-2 text-center">
+              <div className="col-span-2 md:col-span-2 text-center">
                 <span className="font-semibold text-gray-900">
                   ${calculateItemTotal(item.price, item.quantity)}
                 </span>

@@ -7,6 +7,7 @@ import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import { IoChevronBack, IoChevronForward } from "react-icons/io5";
 import CustomSelect from "@/components/select";
 import { useState } from "react";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
 
 const filterCategories = [
   { label: "Popular", value: "popular" },
@@ -101,11 +102,12 @@ const ProductsPage = () => {
 
   return (
     <div className="">
-      <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+      <div className=" lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0"/>
         <Link
-          href=""
-          className="text-[33px] text-primary flex gap-x-1 items-center pt-[70px]"
+          href="/shop"
+          className="px-5 md:px-8 lg:px-0 text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
           <p>Shop</p>
@@ -113,10 +115,12 @@ const ProductsPage = () => {
       </div>
 
       {/* Sort by */}
-      <div className="pt-[70px] flex justify-between md:px-[100px] lg:px-[100px] 2xl:px-[200px] text-primary">
-        <div className="text-xl font-light">Showing 1-16 of 40 products</div>
+       <div className="pt-[40px] md:pt-[70px] flex flex-col gap-y-3 md:gap-y-0 md:flex-row md:justify-between px-6 md:px-9 lg:px-[100px] 2xl:px-[200px] text-primary">
+        <div className="text-base lg:text-xl font-light ">
+          Showing 1-16 of 40 products
+        </div>
         <div className="flex items-center gap-x-2">
-          <p className="text-lg font-light">Sort by:</p>
+          <p className="text-base lg:text-lg font-light pt-1 md:pt-0">Sort by:</p>
           <div className="">
             <CustomSelect
               placeholder="Featured"
@@ -127,13 +131,14 @@ const ProductsPage = () => {
         </div>
       </div>
 
+
       {/* products */}
-      <div className="pt-7 md:px-[100px] lg:px-[100px] 2xl:px-[200px]">
+      <div className="pt-7 md:px-9 lg:px-[100px] 2xl:px-[200px]">
         <div className=" flex flex-col justify-center items-center">
-          <div className="grid grid-cols-4 gap-5 pt-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
             {ourProducts.map((item) => (
               <div className="group" key={item.id}>
-                <div className="relative overflow-hidden duration-500">
+                <div className="relative overflow-hidden duration-500 ">
                   <Image
                     height={0}
                     width={0}
