@@ -7,6 +7,8 @@ import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import { IoChevronBack, IoChevronForward } from "react-icons/io5";
 import CustomSelect from "@/components/select";
 import { useState } from "react";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
+import ProductCard from "@/components/reusables/ProductCard";
 
 const filterCategories = [
   { label: "Popular", value: "popular" },
@@ -101,22 +103,29 @@ const Shop = () => {
 
   return (
     <div className="">
-      <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
-        <DesktopNavbar textColor={`!text-black`} />
+      <div className="  linearGradientBackground pb-12">
+        <div className="xl:px-[100px]">
+          <DesktopNavbar textColor={`!text-black`} />
+        </div>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
         <Link
-          href=""
-          className="text-[33px] text-primary flex gap-x-1 items-center pt-[70px]"
+          href="/"
+          className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
-          <p>Shop</p>
+          <p>Home</p>
         </Link>
       </div>
 
-      {/* sort by */}
-      <div className="pt-[70px] flex justify-between md:px-[100px] lg:px-[100px] 2xl:px-[200px] text-primary">
-        <div className="text-xl font-light">Showing 1-16 of 40 products</div>
+      {/* Sort by */}
+      <div className="pt-[40px] md:pt-[70px] flex flex-col gap-y-3 md:gap-y-0 md:flex-row md:justify-between px-6 md:px-9 lg:px-[100px] 2xl:px-[100px] text-primary">
+        <div className="text-base lg:text-xl font-light ">
+          Showing 1-16 of 40 products
+        </div>
         <div className="flex items-center gap-x-2">
-          <p className="text-lg font-light">Sort By:</p>
+          <p className="text-base lg:text-lg font-light pt-1 md:pt-0">
+            Sort by:
+          </p>
           <div className="">
             <CustomSelect
               placeholder="Featured"
@@ -128,33 +137,11 @@ const Shop = () => {
       </div>
 
       {/* products */}
-      <div className="pt-7 md:px-[100px] lg:px-[100px] 2xl:px-[200px]">
+      <div className="w-full pt-7 md:px-9 lg:px-[100px] 2xl:px-[100px]">
         <div className=" flex flex-col justify-center items-center">
-          <div className="grid grid-cols-4 gap-5 pt-6">
+          <div className="w-full px-6 md:px-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
             {ourProducts.map((item) => (
-              <div className="group" key={item.id}>
-                <div className="relative overflow-hidden duration-500">
-                  <Image
-                    height={0}
-                    width={0}
-                    src={`${item?.imageUrl}`}
-                    className="w-auto h-full duration-500 group-hover:rounded-lg"
-                    alt=""
-                  />
-                  <div className="absolute -bottom-20 group-hover:bottom-3 start-3 end-3 duration-500">
-                    <Link
-                      href="/shop-cart"
-                      className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center bg-white text-primary w-full rounded-md"
-                    >
-                      Add to Cart
-                    </Link>
-                  </div>
-                </div>
-                <div className="flex flex-col  pt-3">
-                  <p className="text-lg font-semibold">{item.title}</p>
-                  <p className="text-sm font-medium">{item.price}</p>
-                </div>
-              </div>
+              <ProductCard key={item.id} product={item} />
             ))}
           </div>
         </div>

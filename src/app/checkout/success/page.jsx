@@ -4,10 +4,11 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FiCheckCircle, FiHome, FiShoppingBag } from "react-icons/fi";
-import DesktopNavbar from "@/components/navbars/desktopNavbar";
-import MobileNavabr from "@/components/navbars/mobileNavabr";
 import Footer from "@/components/footer";
 import { Playfair_Display } from "next/font/google";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
+import DesktopNavbar from "@/components/navbars/desktopNavbar";
+import { IoChevronBack } from "react-icons/io5";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -29,9 +30,11 @@ const CheckoutSuccessPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-black">
-        <DesktopNavbar />
-        <MobileNavabr />
+      <div className=" linearGradientBackground  pb-12">
+        <div className="xl:px-[100px]">
+          <DesktopNavbar textColor={`!text-black`} />
+        </div>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0 lg:px-[100px]" />
       </div>
 
       {/* Main Content */}
@@ -54,7 +57,8 @@ const CheckoutSuccessPage = () => {
             </p>
             {orderId && (
               <p className="text-sm text-gray-500">
-                Order ID: <span className="font-mono font-medium">{orderId}</span>
+                Order ID:{" "}
+                <span className="font-mono font-medium">{orderId}</span>
               </p>
             )}
           </div>
@@ -70,9 +74,12 @@ const CheckoutSuccessPage = () => {
                   1
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900">Order Confirmation</h3>
+                  <h3 className="font-medium text-gray-900">
+                    Order Confirmation
+                  </h3>
                   <p className="text-sm text-gray-600">
-                    You'll receive an email confirmation with your order details shortly.
+                    You'll receive an email confirmation with your order details
+                    shortly.
                   </p>
                 </div>
               </div>
@@ -81,7 +88,9 @@ const CheckoutSuccessPage = () => {
                   2
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900">Production Timeline</h3>
+                  <h3 className="font-medium text-gray-900">
+                    Production Timeline
+                  </h3>
                   <p className="text-sm text-gray-600">
                     Your custom pieces will be crafted within 7-14 working days.
                   </p>
@@ -92,7 +101,9 @@ const CheckoutSuccessPage = () => {
                   3
                 </div>
                 <div>
-                  <h3 className="font-medium text-gray-900">Shipping Updates</h3>
+                  <h3 className="font-medium text-gray-900">
+                    Shipping Updates
+                  </h3>
                   <p className="text-sm text-gray-600">
                     We'll keep you updated on the progress and shipping status.
                   </p>
@@ -138,4 +149,4 @@ const CheckoutSuccessPage = () => {
   );
 };
 
-export default CheckoutSuccessPage; 
+export default CheckoutSuccessPage;

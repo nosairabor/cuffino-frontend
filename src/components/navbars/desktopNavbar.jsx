@@ -8,6 +8,7 @@ import CustomDropdown from "../customDropdown";
 import { FiShoppingCart } from "react-icons/fi";
 import useCart from "@/core/zustand/cart.store";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -15,10 +16,14 @@ const playFair = Playfair_Display({
 });
 
 const DesktopNavbar = ({ textColor }) => {
+  const [mounted, setMounted] = useState(false);
+
   const router = useRouter();
   const { getCartItemCount } = useCart();
   const pathname = usePathname(); // e.g., "/shop"
   const page = pathname.replace("/", "").toLowerCase();
+
+  const count = mounted ? getCartItemCount() : 0;
 
   const isActive = (slug) =>
     page.includes(slug.toLowerCase()) ? "text-[#A86746]" : "";
@@ -105,47 +110,53 @@ const DesktopNavbar = ({ textColor }) => {
     },
   ];
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <div className="hidden xl:flex justify-center ">
       <div
-        className={`text-white w-full 2xl:max-w-[1180px] flex justify-between items-center pt-10 ${textColor}`}
+        className={`text-white w-full  flex justify-between items-center pt-10 ${textColor}`}
       >
         <Link href={`/`}>
           <div
-            className={`${playFair.className}  flex flex-col items-start gap-2`}
+            className={`${playFair.className} flex flex-col items-start gap-2`}
           >
             <p className="uppercase text-3xl font-medium">CUFFINO</p>
-            <p className="italic text-xs font-normal">Custom Fit for Now</p>
+            <p className="italic text-xs font-normal -mt-1">Custom Fit for Now</p>
           </div>
         </Link>
 
-        <div className="ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
+        <div className=" xl:ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
           <div className={isActive("collection")}>
             <CustomDropdown items={collectionItems} heading="Collection" />
           </div>
-          <div className={isActive("shop")}>
-            <CustomDropdown items={collectionItems} heading="Shop" />
+          <div className={`font-normal text-lg ${isActive("shop")}`}>
+            <Link href="/shop">Shop</Link>
           </div>
-          <div className={isActive("products")}>
-            <CustomDropdown items={collectionItems} heading="Products" />
+          <div className={`font-normal text-lg ${isActive("products")}`}>
+            <Link href="/products">Products</Link>
           </div>
           <div className={`font-normal text-lg ${isActive("sales")}`}>
-            <Link href="/sales">Sales</Link>
+            <Link href="">Sales</Link>
           </div>
-          <div className={isActive("pages")}>
-            <CustomDropdown heading="Pages" items={collectionItems} />
+          <div className={`font-normal text-lg ${isActive("pages")}`}>
+            <Link href="">Pages</Link>
           </div>
           <div className={`font-normal text-lg ${isActive("contact")}`}>
             <Link href="/contact">Contact Us</Link>
           </div>
 
           <Link href="/cart" className=" relative">
-            <FiShoppingCart size={24} />
-            {getCartItemCount() > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                {getCartItemCount()}
-              </span>
-            )}
+            <div className="">
+              <FiShoppingCart size={24} />
+              {count > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+            </div>
           </Link>
         </div>
       </div>

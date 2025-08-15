@@ -1,0 +1,105 @@
+import { Playfair_Display } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
+import { TfiClose } from "react-icons/tfi";
+import CustomDropdown from "../customDropdown";
+import { MdArrowDropDown } from "react-icons/md";
+import { useState } from "react";
+
+const playFair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair_display",
+});
+//the md:-mx-[100px ]is because of the padding:100px put in the main page
+
+const navs = [
+  {
+    id: 1,
+    title: "Shop",
+    link: "/shop",
+  },
+  {
+    id: 2,
+    title: "Product",
+    link: "/products",
+  },
+  {
+    id: 3,
+    title: "Sales",
+    link: "/sales",
+  },
+  {
+    id: 4,
+    title: "Contact",
+    link: "/contact",
+  },
+];
+
+const SideBar = ({ isOpen, setIsOpen }) => {
+  const [openDropDown, setOpenDropDown] = useState(false);
+  return (
+    <div
+      className={` ${
+        isOpen ? " translate-x-0  " : " -translate-x-full "
+      }  xl:px-0 xl:hidden pt-5  w-screen 
+      transform transition-transform duration-500 z-50 fixed overflow-y-auto h-screen bg-white `}
+    >
+      <div className="flex justify-between items-center px-6">
+        <div className="">
+          <Link href={`/`}>
+            <div
+              className={`${playFair.className} leading-[5px]  flex flex-col items-start `}
+            >
+              <p className="uppercase text-xl font-medium">CUFFINO</p>
+              <p className="italic text-[9px] font-normal">
+                Custom Fit for Now
+              </p>
+            </div>
+          </Link>
+        </div>
+        <TfiClose
+          onClick={() => setIsOpen(false)}
+          className="text-2xl text-[#00000] font-light"
+        />
+      </div>
+
+      <hr className="mt-4" />
+
+      <div className="font-bold text-xl ">
+        <div className="flex items-center justify-between border-b px-6 py-3">
+          <Link href="/">Home</Link>
+          <div
+            className="bg-[#EFEFEF] pb-1 w-[40px] h-[40px] flex font-medium justify-center 
+            items-center text-3xl"
+          >
+            +
+          </div>
+        </div>
+        <div onClick={() => setOpenDropDown((open) => !open)} className={`flex items-center justify-between px-6 border-b px-6 py-3 ${openDropDown ? "!border-0" : ""}`}>
+          <p >Collection</p>
+          <MdArrowDropDown />
+        </div>
+        <div
+          className={`!font-normal text-base overflow-hidden transition-all duration-500 ease-in 
+                ${openDropDown ? "max-h-40" : "max-h-0"}
+            `}
+        >
+          <ul className="px-6 py-1 space-y-2 ">
+            <li className="">Women's Bubu</li>
+            <li>Kimono</li>
+            <li>Men's Kaftan</li>
+            <li>Pants/Palazzos</li>
+          </ul>
+        </div>
+
+        {navs.map((item) => (
+          <Link key={item.id} href={item?.link}>
+            <p className="border-b px-6 py-3">{item?.title}</p>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default SideBar;

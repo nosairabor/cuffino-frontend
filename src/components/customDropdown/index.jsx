@@ -18,7 +18,7 @@ const CustomDropdown = ({ items, placement, heading, onOpenChange }) => {
         buttonsRender={false}
         overlayClassName="bg-[#fff000] shadow-lg rounded-md"
       >
-        <a onClick={(e) => {e.preventDefault(), router.push(`/${heading.toLowerCase()}`)}} className="flex cursor-pointer items-center text-lg font-normal">
+        <a onClick={(e) => {e.preventDefault(), router.push(`/${heading.toLowerCase()}`)}} className=" flex cursor-pointer items-center lg:text-base xl:text-lg font-normal">
           {heading}
           <MdArrowDropDown />
         </a>

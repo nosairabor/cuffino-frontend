@@ -12,6 +12,7 @@ import RecentlyViewedProducts from "@/components/reusables/RecentlyViewedProduct
 import { addToRecentlyViewed } from "@/components/utils/recentlyViewedUtils";
 import useCart from "@/core/zustand/cart.store";
 import { toast } from "sonner";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -94,23 +95,26 @@ const ProductDetailPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-      <div className="md:px-[100px] lg:px-[150px] 2xl:px-[200px] linearGradientBackground pb-12">
-        <DesktopNavbar textColor={`!text-black`} />
+      <div className="linearGradientBackground  pb-12">
+        <div className="xl:px-[150px]">
+          <DesktopNavbar textColor={`!text-black `} />
+        </div>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
         <Link
-          href=""
-          className="text-[33px] text-primary flex gap-x-1 items-center pt-[70px]"
+          href="/products"
+          className="px-5 md:px-8 lg:px-[150px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
-          <p>Shop</p>
+          <p>Products</p>
         </Link>
       </div>
 
       {/* Main Content */}
 
-      <div className="  py-12 md:px-[100px] lg:px-[150px] 2xl:px-[200px]">
+      <div className="  py-12 px-6 md:px-9 lg:px-[100px] xl:px-[150px] 2xl:px-[150px]">
         {/* Product Details */}
 
-        <div className="flex flex-row justify-between mb-16">
+        <div className="flex flex-col md:flex-row md:justify-between md:gap-x-12 xl:gap-x-0 mb-16">
           {/* Product Images */}
           <div className="space-y-4 ">
             {/* Main Image */}
@@ -119,7 +123,7 @@ const ProductDetailPage = () => {
                 height={0}
                 width={0}
                 src={product.mainImage}
-                className="w-auto h-[600px] object-cover rounded-lg"
+                className="w-full md:w-auto h-full md:h-[600px] object-cover rounded-lg"
                 alt={product.title}
               />
             </div>
@@ -131,7 +135,7 @@ const ProductDetailPage = () => {
                     height={0}
                     width={0}
                     src={thumbnail}
-                    className="w-auto h-[300px] object-cover rounded-lg cursor-pointer"
+                    className="w-full md:w-auto md:h-[300px] object-cover rounded-lg cursor-pointer"
                     alt={`${product.title} thumbnail ${index + 1}`}
                   />
                 </div>
@@ -140,12 +144,12 @@ const ProductDetailPage = () => {
           </div>
 
           {/* Product Info */}
-          <div className="space-y-5 w-[450px]">
+          <div className="pt-7 md:pt-0 space-y-5 md:w-[450px]">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">
+              <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
                 {product.title}
               </h1>
-              <p className="text-2xl font-semibold text-primary pt-6">
+              <p className="text-xl md:text-2xl font-semibold text-primary pt-4 md:pt-6">
                 {product.price}
               </p>
             </div>
@@ -273,7 +277,7 @@ const ProductDetailPage = () => {
         {/* Product Information Tabs */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-16">
           {/* Tab Navigation */}
-          <div className="lg:col-span-1  shadow-xl z-1 rounded-lg py-3 px-3 ">
+          <div className="lg:col-span-1  shadow-xl z-1 rounded-lg py-3 px-3 border-[0.1px] border-primary">
             <div className="space-y-2">
               <button
                 onClick={() => setActiveTab("description")}
@@ -309,7 +313,7 @@ const ProductDetailPage = () => {
           </div>
 
           {/* Tab Content */}
-          <div className="lg:col-span-3 shadow-xl z-1 rounded-lg">
+          <div className="lg:col-span-3 shadow-xl z-1 rounded-lg border-[0.1px] border-primary">
             <div className="bg-white p-6 rounded-lg">
               {activeTab === "description" && (
                 <div>
@@ -341,7 +345,7 @@ const ProductDetailPage = () => {
 
       <RecentlyViewedProducts maxProducts={4} />
       {/* Footer */}
-      <Footer />
+      <Footer utilityClassName="xl:px-[150px]" />
     </div>
   );
 };
