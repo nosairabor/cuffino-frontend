@@ -16,6 +16,13 @@ import Button from "@/components/button";
 import useAuth from "@/core/zustand/auth.store";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { Playfair_Display } from "next/font/google";
+
+
+const playFair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair_display",
+});
 
 export default function Signup() {
   const [errorMessage, setErrorMessage] = useState("");
@@ -69,67 +76,64 @@ export default function Signup() {
 
   return (
     <>
-      <section className="md:h-screen py-36 flex items-center  justify-center bg-[#3A2D28]/10  bg-[url('/images/hero/bg-shape.png')] bg-center bg-no-repeat bg-cover">
-        <div className=" relative">
-          <div className="grid grid-cols-1">
-            <div className="relative overflow-hidden rounded-md shadow bg-white ">
-              <div className="grid md:grid-cols-2 grid-cols-1 items-center">
-                <div className="relative hidden md:block md:shrink-0">
-                  <Image
-                    src="/images/signup.jpg"
-                    width={0}
-                    height={0}
-                    sizes="100vw"
-                    style={{ width: "100%", height: "auto" }}
-                    className="lg:h-full h-full w-full object-cover md:h-[34rem]"
-                    alt=""
-                  />
-                </div>
+      <section className="md:h-screen py-36 flex items-center  justify-center bg-[#3A2D28]/10  bg-center bg-no-repeat bg-cover">
+        <div className="relative overflow-hidden rounded-md shadow bg-white w-full md:w-fit mx-6 md:mx-0">
+          <div className="grid md:grid-cols-2 grid-cols-1 items-center">
+            <div className="relative hidden md:block md:shrink-0">
+              <Image
+                src="/images/signup.jpg"
+                width={0}
+                height={0}
+                sizes="100vw"
+                style={{ width: "100%", height: "auto" }}
+                className="lg:h-full h-full w-full object-cover md:h-[34rem]"
+                alt=""
+              />
+            </div>
 
-                <div className="p-8 lg:px-20">
-                  {/* logo */}
-                  <div className="flex justify-center translate-y-9">
-                    <Link href="/">
-                      <Image
-                        src="/assets/logo/CUFFINO.svg"
-                        width={0}
-                        height={0}
-                        className=" h-[30px] w-auto"
-                        alt="nkf"
-                      />
-                    </Link>
-                  </div>
+            <div className="p-8 lg:px-20">
+              {/* logo */}
+              <div
+                className={`${playFair.className} flex items-center justify-center translate-y-2 lg:translate-y-10`}
+              >
+                <p className="uppercase text-2xl lg:text-3xl font-medium">
+                  <Link href="/">
+                    CUFFINO
+                  </Link>
+                  
+                </p>
+              </div>
 
-                  <div className="lg:py-20 py-8 h-auto">
-                    <Formik
-                      initialValues={initialValues}
-                      validationSchema={validationSchema}
-                      onSubmit={(values) => mutation.mutate(values)}
-                    >
-                      {(formik) => {
-                        return (
-                          <Form className="space-y-[20px]">
-                            <div>
-                              <FormikControl
-                                control="input"
-                                type="text"
-                                label="Username"
-                                name="username"
-                                placeholder="Harry"
-                                className="!min-w-[250px] lg:!min-w-[390px] w-full"
-                              />
-                            </div>
-                            <div>
-                              <FormikControl
-                                control="input"
-                                type="email"
-                                label="Email Address"
-                                name="email"
-                                placeholder="name@example.com"
-                                className="!min-w-[250px] lg:!min-w-[390px] w-full"
-                              />
-                            </div>
-                            {/* <div>
+              <div className="lg:py-20 py-8 h-auto">
+                <Formik
+                  initialValues={initialValues}
+                  validationSchema={validationSchema}
+                  onSubmit={(values) => mutation.mutate(values)}
+                >
+                  {(formik) => {
+                    return (
+                      <Form className="space-y-[20px]">
+                        <div>
+                          <FormikControl
+                            control="input"
+                            type="text"
+                            label="Username"
+                            name="username"
+                            placeholder="Harry"
+                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                          />
+                        </div>
+                        <div>
+                          <FormikControl
+                            control="input"
+                            type="email"
+                            label="Email Address"
+                            name="email"
+                            placeholder="name@example.com"
+                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                          />
+                        </div>
+                        {/* <div>
                               <FormikControl
                                 control="input"
                                 type="text"
@@ -139,70 +143,68 @@ export default function Signup() {
                                 className="!min-w-[250px] lg:!min-w-[295px] w-full"
                               />
                             </div> */}
-                            <div>
-                              <FormikControl
-                                control="input"
-                                type="text"
-                                label="Address"
-                                name="address"
-                                placeholder="Harry"
-                                className="!min-w-[250px] lg:!min-w-[390px] w-full"
-                              />
-                            </div>
+                        <div>
+                          <FormikControl
+                            control="input"
+                            type="text"
+                            label="Address"
+                            name="address"
+                            placeholder="Harry"
+                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                          />
+                        </div>
 
-                            <div>
-                              <FormikControl
-                                control="input"
-                                type="password"
-                                label="Password"
-                                name="password"
-                                placeholder="Password"
-                                className="!min-w-[250px] lg:!min-w-[390px] w-full"
-                              />
-                            </div>
+                        <div>
+                          <FormikControl
+                            control="input"
+                            type="password"
+                            label="Password"
+                            name="password"
+                            placeholder="Password"
+                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                          />
+                        </div>
 
-                            <div className="flex items-center w-full mb-0">
-                              <FormikControl
-                                control="checkbox"
-                                label="I Accept Terms And Condition"
-                                name="acceptTerms"
-                                className="form-checkbox rounded border-gray-100 dark:border-gray-800 text-orange-500 focus:border-orange-300 focus:ring focus:ring-offset-0 focus:ring-orange-200 focus:ring-opacity-50 me-2"
-                              />
-                            </div>
+                        <div className="flex items-center w-full mb-0">
+                          <FormikControl
+                            control="checkbox"
+                            label="I Accept Terms And Condition"
+                            name="acceptTerms"
+                            className="form-checkbox rounded border-gray-100 dark:border-gray-800 text-orange-500 focus:border-orange-300 focus:ring focus:ring-offset-0 focus:ring-orange-200 focus:ring-opacity-50 me-2"
+                          />
+                        </div>
 
-                            {errorMessage && (
-                              <TextError>{errorMessage}</TextError>
-                            )}
+                        {errorMessage && <TextError>{errorMessage}</TextError>}
 
-                            <div className="">
-                              <Button
-                                className="bg-[#A86746] text-white rounded-lg"
-                                type="submit"
-                                disable={mutation.isLoading || !formik.isValid}
-                                loading={mutation.isLoading}
-                              >
-                                {formik.isSubmitting ? "Register" : "Register"}
-                              </Button>
-                            </div>
+                        <div className="">
+                          <Button
+                            className="bg-[#A86746] text-white rounded-lg"
+                            type="submit"
+                            disable={mutation.isLoading || !formik.isValid}
+                            loading={mutation.isLoading}
+                          >
+                            {formik.isSubmitting ? "Register" : "Register"}
+                          </Button>
+                        </div>
 
-                            <div className="text-center">
-                              <span className="text-slate-400 me-2">
-                                Already have an account ?
-                              </span>
-                              <Link
-                                href="/login"
-                                className="text-black  font-bold inline-block"
-                              >
-                                Sign in
-                              </Link>
-                            </div>
-                          </Form>
-                        );
-                      }}
-                    </Formik>
-                  </div>
+                        <div className="text-center">
+                          <span className="text-slate-400 me-2 text-sm md:text-base">
+                            Already have an account ?
+                          </span>
+                          <Link
+                            href="/login"
+                            className="text-primary font-medium md:font-bold inline-block text-sm md:text-base"
+                          >
+                            Sign in
+                          </Link>
+                        </div>
+                      </Form>
+                    );
+                  }}
+                </Formik>
+              </div>
 
-                  {/* <div className="text-center">
+              {/* <div className="text-center">
                     <p className="mb-0 text-slate-400">
                       © {new Date().getFullYear()} Cufino. Develop with{" "}
                       <i className="mdi mdi-heart text-red-600"></i> by{" "}
@@ -216,8 +218,6 @@ export default function Signup() {
                       .
                     </p>
                   </div> */}
-                </div>
-              </div>
             </div>
           </div>
         </div>
