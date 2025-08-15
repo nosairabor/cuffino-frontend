@@ -117,13 +117,13 @@ const CartPage = () => {
           <DesktopNavbar textColor={`!text-black`} />
         </div>
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
-        <div className="flex justify-between items-center mt-10 px-5 md:px-8 lg:px-[100px] ">
+        <div className="flex justify-between items-center pt-10 px-5 md:px-8 lg:px-[100px] ">
           <div>
-            <h1 className="text-3xl font-semibold text-primary mb-2">Cart</h1>
+            <h1 className="text-2xl md:text-3xl text-primary mb-2">Cart</h1>
           </div>
           <Link
             href="/products"
-            className="text-primary hover:underline font-medium"
+            className="text-primary hover:underline"
           >
             Continue shopping
           </Link>
@@ -191,7 +191,7 @@ const CartPage = () => {
                     />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">
+                    <h3 className="font-semibold pt-1 md:pt-0 text-gray-900">
                       {item.title}
                     </h3>
                   </div>
