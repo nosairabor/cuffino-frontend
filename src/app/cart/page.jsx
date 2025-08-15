@@ -130,7 +130,7 @@ const CartPage = () => {
       </div>
 
       {/* Cart Content */}
-      <div className="bg-gray-50 min-h-screen md:px-[100px] lg:px-[100px] 2xl:px-[200px] py-12">
+      <div className="bg-gray-50 min-h-screen md:px-9 lg:px-[100px] 2xl:px-[200px] py-12">
         {/* Cart Header */}
         {/* <div className="flex justify-between items-center mb-8">
           <div>
@@ -170,7 +170,7 @@ const CartPage = () => {
           {items.map((item) => (
             <div
               key={item.id}
-              className="grid grid-cols-9 md:grid-cols-12 gap-4 py-6 px-2 md:px-6 md:py-6 border-b items-center text-sm md:text-base"
+              className="grid grid-cols-9 md:grid-cols-12 gap-4 py-6 px-3 md:px-6 md:py-6 border-b items-center text-sm md:text-base"
             >
               {/* Product Info */}
               <div className="col-span-3 md:col-span-6 flex items-center space-x-1 md:space-x-4">
@@ -222,7 +222,7 @@ const CartPage = () => {
                         parseInt(e.target.value) || 1
                       )
                     }
-                    className="w-4 md:w-3 text-center border-none focus:outline-none"
+                    className="w-5 md:w-16 text-center border-none focus:outline-none"
                     min="1"
                   />
                   <button
@@ -256,9 +256,9 @@ const CartPage = () => {
               ${total.toFixed(2)}
             </span>
           </div>
-          <div className="flex justify-between items-center">
-            <span className="text-lg font-semibold text-gray-900">Taxes:</span>
-            <span className="text-sm text-gray-600">
+          <div className="md:flex md:justify-between md:items-center">
+            <span className="text-lg font-semibold text-gray-900">Taxes: </span>
+            <span className="text-base md:text-sm text-gray-600">
               Taxes and shipping to be calculated at checkout
             </span>
           </div>

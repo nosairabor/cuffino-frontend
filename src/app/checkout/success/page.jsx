@@ -4,10 +4,11 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FiCheckCircle, FiHome, FiShoppingBag } from "react-icons/fi";
-import DesktopNavbar from "@/components/navbars/desktopNavbar";
-import MobileNavabr from "@/components/navbars/mobileNavabr";
 import Footer from "@/components/footer";
 import { Playfair_Display } from "next/font/google";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
+import DesktopNavbar from "@/components/navbars/desktopNavbar";
+import { IoChevronBack } from "react-icons/io5";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -29,9 +30,10 @@ const CheckoutSuccessPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="bg-black">
-        <DesktopNavbar />
-        <MobileNavabr />
+       <div className=" lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+        <DesktopNavbar textColor={`!text-black`} />
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0"/>
+       
       </div>
 
       {/* Main Content */}

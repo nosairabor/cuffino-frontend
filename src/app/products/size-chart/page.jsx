@@ -7,6 +7,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
 import { IoChevronBack } from "react-icons/io5";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -36,8 +37,9 @@ const SizeChartPage = () => {
       {/* Header with Navbar */}
       <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
-        <div className=" pt-[70px]">
-          <h3 className="text-primary text-[33px]">Size / Measurement Chart</h3>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0"/>
+        <div className=" pt-[70px] px-6 md:px-0">
+          <h3 className="text-primary text-[22px] md:text-[33px]">Size / Measurement Chart</h3>
           <Link
           href=""
           className="flex gap-x-1 items-center"
@@ -53,43 +55,32 @@ const SizeChartPage = () => {
       <div className=" min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:px-[100px] 2xl:px-[200px]">
           {/* Header Section */}
-          {/* <div className="bg-white rounded-lg shadow-sm py-6 mb-8">
-            <h1 className={`${playFair.className} text-4xl font-semibold text-gray-900 mb-4`}>
-              Size/ Measurement Chart
-            </h1>
-            <Link 
-              href="/products" 
-              className="inline-flex items-center text-gray-600 hover:text-gray-900 transition-colors duration-200"
-            >
-              <FiArrowLeft className="mr-2" size={16} />
-              Back
-            </Link>
-          </div> */}
+          
 
           {/* Women's Size Chart */}
           <div className="bg-white rounded-lg shadow-sm py-6 mb-8">
-            <h2 className={`${playFair.className} text-3xl font-semibold text-gray-900 mb-8`}>
+            <h2 className={`${playFair.className} text-2xl md:text-3xl font-semibold text-gray-900 mb-8`}>
               Women's Size Chart
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse border border-gray-300">
                 <thead>
                   <tr className="bg-gray-50">
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Size</th>
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Bust (inches)</th>
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Waist (inches)</th>
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Hips (inches)</th>
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Length (inches)</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Size</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Bust (inches)</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Waist (inches)</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Hips (inches)</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Length (inches)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {womenSizes.map((item, index) => (
                     <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                      <td className="border border-gray-300 px-6 py-4 font-medium text-gray-900">{item.size}</td>
-                      <td className="border border-gray-300 px-6 py-4 text-gray-700">{item.bust}</td>
-                      <td className="border border-gray-300 px-6 py-4 text-gray-700">{item.waist}</td>
-                      <td className="border border-gray-300 px-6 py-4 text-gray-700">{item.hips}</td>
-                      <td className="border border-gray-300 px-6 py-4 text-gray-700">{item.length}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 font-medium text-gray-900">{item.size}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 text-gray-700">{item.bust}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 text-gray-700">{item.waist}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 text-gray-700">{item.hips}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 text-gray-700">{item.length}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -99,28 +90,28 @@ const SizeChartPage = () => {
 
           {/* Men's Size Chart */}
           <div className="bg-white rounded-lg shadow-sm py-6 mb-8">
-            <h2 className={`${playFair.className} text-3xl font-semibold text-gray-900 mb-8`}>
+            <h2 className={`${playFair.className} text-2xl md:text-3xl font-semibold text-gray-900 mb-8`}>
               Men's Size Chart
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse border border-gray-300">
                 <thead>
                   <tr className="bg-gray-50">
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Size</th>
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Chest (inches)</th>
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Waist (inches)</th>
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Hips (inches)</th>
-                    <th className="border border-gray-300 px-6 py-4 text-left font-semibold text-gray-900">Length (inches)</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Size</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Chest (inches)</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Waist (inches)</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Hips (inches)</th>
+                    <th className="border border-gray-300 px-2 md:px-6 py-4 text-left font-semibold text-gray-900">Length (inches)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {menSizes.map((item, index) => (
                     <tr key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                      <td className="border border-gray-300 px-6 py-4 font-medium text-gray-900">{item.size}</td>
-                      <td className="border border-gray-300 px-6 py-4 text-gray-700">{item.chest}</td>
-                      <td className="border border-gray-300 px-6 py-4 text-gray-700">{item.waist}</td>
-                      <td className="border border-gray-300 px-6 py-4 text-gray-700">{item.hips}</td>
-                      <td className="border border-gray-300 px-6 py-4 text-gray-700">{item.length}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 font-medium text-gray-900">{item.size}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 text-gray-700">{item.chest}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 text-gray-700">{item.waist}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 text-gray-700">{item.hips}</td>
+                      <td className="border border-gray-300 px-2 md:px-6 py-4 text-gray-700">{item.length}</td>
                     </tr>
                   ))}
                 </tbody>

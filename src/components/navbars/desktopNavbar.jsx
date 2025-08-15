@@ -121,10 +121,10 @@ const DesktopNavbar = ({ textColor }) => {
       >
         <Link href={`/`}>
           <div
-            className={`${playFair.className}  flex flex-col items-start gap-2`}
+            className={`${playFair.className} flex flex-col items-start gap-2`}
           >
             <p className="uppercase text-3xl font-medium">CUFFINO</p>
-            <p className="italic text-xs font-normal">Custom Fit for Now</p>
+            <p className="italic text-xs font-normal -mt-1">Custom Fit for Now</p>
           </div>
         </Link>
 
@@ -132,17 +132,17 @@ const DesktopNavbar = ({ textColor }) => {
           <div className={isActive("collection")}>
             <CustomDropdown items={collectionItems} heading="Collection" />
           </div>
-          <div className={isActive("shop")}>
-            <CustomDropdown items={collectionItems} heading="Shop" />
+          <div className={`font-normal text-lg ${isActive("shop")}`}>
+            <Link href="/shop">Shop</Link>
           </div>
-          <div className={isActive("products")}>
-            <CustomDropdown items={collectionItems} heading="Products" />
+          <div className={`font-normal text-lg ${isActive("products")}`}>
+            <Link href="/products">Products</Link>
           </div>
           <div className={`font-normal text-lg ${isActive("sales")}`}>
-            <Link href="/sales">Sales</Link>
+            <Link href="">Sales</Link>
           </div>
-          <div className={isActive("pages")}>
-            <CustomDropdown heading="Pages" items={collectionItems} />
+          <div className={`font-normal text-lg ${isActive("pages")}`}>
+            <Link href="">Pages</Link>
           </div>
           <div className={`font-normal text-lg ${isActive("contact")}`}>
             <Link href="/contact">Contact Us</Link>

@@ -199,9 +199,9 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="px-6">
-        <MobileNavbar />
-      </div>
+      
+        <MobileNavbar utilityClassName="px-6"/>
+    
 
       {/* mobile hero */}
       <div className="px-6 pt-9 xl:hidden">

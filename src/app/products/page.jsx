@@ -8,6 +8,7 @@ import { IoChevronBack, IoChevronForward } from "react-icons/io5";
 import CustomSelect from "@/components/select";
 import { useState } from "react";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
+import ProductCard from "@/components/reusables/ProductCard";
 
 const filterCategories = [
   { label: "Popular", value: "popular" },
@@ -137,29 +138,7 @@ const ProductsPage = () => {
         <div className=" flex flex-col justify-center items-center">
           <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
             {ourProducts.map((item) => (
-              <div className="group" key={item.id}>
-                <div className="relative overflow-hidden duration-500 ">
-                  <Image
-                    height={0}
-                    width={0}
-                    src={`${item?.imageUrl}`}
-                    className="w-auto h-full duration-500 group-hover:rounded-lg"
-                    alt=""
-                  />
-                  <div className="absolute -bottom-20 group-hover:bottom-3 start-3 end-3 duration-500">
-                    <Link
-                      href="/shop-cart"
-                      className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center bg-white text-primary w-full rounded-md"
-                    >
-                      Add to Cart
-                    </Link>
-                  </div>
-                </div>
-                <div className="flex flex-col  pt-3">
-                  <p className="text-lg font-semibold">{item.title}</p>
-                  <p className="text-sm font-medium">{item.price}</p>
-                </div>
-              </div>
+              <ProductCard key={item.id} product={item} />
             ))}
           </div>
         </div>
