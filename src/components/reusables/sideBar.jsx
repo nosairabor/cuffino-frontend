@@ -59,7 +59,7 @@ const SideBar = ({ isOpen, setIsOpen }) => {
         </div>
         <TfiClose
           onClick={() => setIsOpen(false)}
-          className="text-2xl text-[#741FF5] font-light"
+          className="text-2xl text-[#00000] font-light"
         />
       </div>
 
@@ -67,7 +67,7 @@ const SideBar = ({ isOpen, setIsOpen }) => {
 
       <div className="font-bold text-xl ">
         <div className="flex items-center justify-between border-b px-6 py-3">
-          <p>Home</p>
+          <Link href="/">Home</Link>
           <div
             className="bg-[#EFEFEF] pb-1 w-[40px] h-[40px] flex font-medium justify-center 
             items-center text-3xl"

@@ -95,21 +95,21 @@ const ProductDetailPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-      <div className=" lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+      <div className=" lg:px-[100px] xl:px-[150px] 2xl:px-[200px] linearGradientBackground pb-12">
         <DesktopNavbar textColor={`!text-black`} />
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0"/>
         <Link
-          href=""
+          href="/products"
           className="px-5 md:px-8 lg:px-0 text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
-          <p>Shop</p>
+          <p>Products</p>
         </Link>
       </div>
 
       {/* Main Content */}
 
-      <div className="  py-12 px-6 md:px-9 lg:px-[100px] 2xl:px-[200px]">
+      <div className="  py-12 px-6 md:px-9 lg:px-[100px] xl:px-[150px] 2xl:px-[200px]">
         {/* Product Details */}
 
         <div className="flex flex-col md:flex-row md:justify-between md:gap-x-12 xl:gap-x-0 mb-16">
@@ -275,7 +275,7 @@ const ProductDetailPage = () => {
         {/* Product Information Tabs */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-16">
           {/* Tab Navigation */}
-          <div className="lg:col-span-1  shadow-xl z-1 rounded-lg py-3 px-3 ">
+          <div className="lg:col-span-1  shadow-xl z-1 rounded-lg py-3 px-3 border-[0.1px] border-primary">
             <div className="space-y-2">
               <button
                 onClick={() => setActiveTab("description")}
@@ -311,7 +311,7 @@ const ProductDetailPage = () => {
           </div>
 
           {/* Tab Content */}
-          <div className="lg:col-span-3 shadow-xl z-1 rounded-lg ">
+          <div className="lg:col-span-3 shadow-xl z-1 rounded-lg border-[0.1px] border-primary">
             <div className="bg-white p-6 rounded-lg">
               {activeTab === "description" && (
                 <div>
@@ -343,7 +343,7 @@ const ProductDetailPage = () => {
 
       <RecentlyViewedProducts maxProducts={4} />
       {/* Footer */}
-      <Footer />
+      <Footer utilityClassName="xl:px-[150px]"/>
     </div>
   );
 };

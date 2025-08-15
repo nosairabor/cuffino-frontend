@@ -62,10 +62,10 @@ const footerSocial = [
   },
 ];
 
-export default function Footer() {
+export default function Footer({utilityClassName}) {
   return (
     <footer className=" bg-primary relative text-white">
-      <div className="px-6 md:px-9 lg:px-[100px]  xl:px-[100px] relative">
+      <div className={`px-6 md:px-9 lg:px-[100px]  xl:px-[100px] relative ${utilityClassName}`}>
         <div className="py-[45px] md:py-[60px]   2xl:px-[200px]">
           <div className="">
             <div className="">
@@ -106,7 +106,7 @@ export default function Footer() {
       </div>
 
       <div className="py-[30px] px-0 border-t-[0.7px] border-white">
-        <div className="md:px-9 lg:px-[100px] xl:px-[100px] 2xl:px-[200px] relative lg:text-center">
+        <div className={` md:px-9 lg:px-[100px] xl:px-[100px] 2xl:px-[200px] relative lg:text-center ${utilityClassName}`}>
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center px-6 md:px-0">
             <div className="md:text-start lg:text-center text-sm md:text-base">
               <p className="mb-0">

@@ -49,7 +49,7 @@ const RecentlyViewedProducts = ({ maxProducts = 4 }) => {
   }
 
   return (
-    <div className="mb-16 flex flex-col items-center justify-center md:px-[100px] lg:px-[100px] 2xl:px-[200px]">
+    <div className="mb-16 flex flex-col items-center justify-center md:px-[100px] lg:px-[100px] xl:px-[150px] 2xl:px-[200px]">
       <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
         {recentlyViewed.length > 0
           ? "Recently Viewed Products"
