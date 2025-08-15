@@ -61,7 +61,7 @@ const CartPage = () => {
   if (items.length === 0) {
     return (
       <div className="">
-        <div className="md:px-[100px] lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
+        <div className="md:px-[100px] lg:px-[100px] linearGradientBackground  pb-12">
           <DesktopNavbar textColor={`!text-black`} />
           <Link
             href=""
@@ -112,10 +112,12 @@ const CartPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-      <div className="lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
-        <DesktopNavbar textColor={`!text-black`} />
-         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0" />
-        <div className="flex justify-between items-center mt-10 px-5 md:px-8 lg:px-0 ">
+      <div className=" linearGradientBackground  pb-12">
+        <div className="xl:px-[100px]">
+          <DesktopNavbar textColor={`!text-black`} />
+        </div>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
+        <div className="flex justify-between items-center mt-10 px-5 md:px-8 lg:px-[100px] ">
           <div>
             <h1 className="text-3xl font-semibold text-primary mb-2">Cart</h1>
           </div>
@@ -126,11 +128,10 @@ const CartPage = () => {
             Continue shopping
           </Link>
         </div>
-       
       </div>
 
       {/* Cart Content */}
-      <div className="bg-gray-50 min-h-screen md:px-9 lg:px-[100px] 2xl:px-[200px] py-12">
+      <div className="bg-gray-50 min-h-screen md:px-9 lg:px-[100px] 2xl:px-[100px] py-12">
         {/* Cart Header */}
         {/* <div className="flex justify-between items-center mb-8">
           <div>
@@ -181,19 +182,20 @@ const CartPage = () => {
                   <FiTrash2 size={20} />
                 </button>
                 <div className="flex md:flex-row flex-col items-center gap-x-4">
-                   <div className="relative w-20 h-20 rounded-md overflow-hidden">
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.title}
-                    fill
-                    className="object-cover"
-                  />
+                  <div className="relative w-20 h-20 rounded-md overflow-hidden">
+                    <Image
+                      src={item.imageUrl}
+                      alt={item.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-gray-900">
+                      {item.title}
+                    </h3>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">{item.title}</h3>
-                </div>
-                </div>
-               
               </div>
 
               {/* Price */}

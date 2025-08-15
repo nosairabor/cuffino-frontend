@@ -117,7 +117,7 @@ const DesktopNavbar = ({ textColor }) => {
   return (
     <div className="hidden xl:flex justify-center ">
       <div
-        className={`text-white w-full 2xl:max-w-[1180px] flex justify-between items-center pt-10 ${textColor}`}
+        className={`text-white w-full  flex justify-between items-center pt-10 ${textColor}`}
       >
         <Link href={`/`}>
           <div

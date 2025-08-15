@@ -174,7 +174,7 @@ export default function Home() {
 
   return (
     <div className="">
-      <div className=" relative lg:px-[100px] lg:px-[100px] 2xl:px-[200px] xl:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
+      <div className=" relative lg:px-[100px] lg:px-[100px] 2xl:px-[100px] xl:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
         <DesktopNavbar />
 
         {/* hero */}
@@ -199,9 +199,7 @@ export default function Home() {
         </div>
       </div>
 
-      
-        <MobileNavbar utilityClassName="px-6"/>
-    
+      <MobileNavbar utilityClassName="px-6" />
 
       {/* mobile hero */}
       <div className="px-6 pt-9 xl:hidden">
@@ -229,7 +227,7 @@ export default function Home() {
       </div>
 
       {/* shop cuffino */}
-      <div className=" md:px-[100px] px-5 lg:px-[100px] 2xl:px-[200px] py-[40px] lg:py-[70px]">
+      <div className=" md:px-[100px] px-5 lg:px-[100px] 2xl:px-[100px] py-[40px] lg:py-[70px]">
         <div className=" flex flex-col justify-center items-center">
           <h3 className="text-primary text-xl lg:text-3xl font-semibold">
             Shop Cuffino
@@ -335,7 +333,7 @@ export default function Home() {
       </div>
 
       {/* Our Products */}
-      <div className="hidden lg:block pt-[80px] md:px-[100px] xl:px-[100px] 2xl:px-[200px]">
+      <div className="hidden lg:block pt-[80px] md:px-[100px] xl:px-[100px] 2xl:px-[100px]">
         <div className=" flex flex-col justify-center items-center gap-y-6">
           <h3 className="text-primary text-3xl font-semibold">Our Products</h3>
           <p className="text-lg">
@@ -396,7 +394,7 @@ export default function Home() {
       </div>
 
       {/* Product qualities pictures */}
-      <div className="py-[40px] md:py-[80px] px-6 md:px-[100px] lg:px-[100px] 2xl:px-[200px]">
+      <div className="py-[40px] md:py-[80px] px-6 md:px-[100px] lg:px-[100px] 2xl:px-[100px]">
         <div className="grid grid-cols-2 md:grid-cols-4  justify-center gap-x-5">
           {productQualities.map((item) => (
             <div className="" key={item.id}>

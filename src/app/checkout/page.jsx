@@ -113,12 +113,14 @@ const CheckoutPage = () => {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
 
-       <div className=" lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
-        <DesktopNavbar textColor={`!text-black`} />
-        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0"/>
-         <Link
+      <div className=" linearGradientBackground  pb-12">
+        <div className="xl:px-[100px]">
+          <DesktopNavbar textColor={`!text-black`} />
+        </div>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
+        <Link
           href="/cart"
-          className="px-5 md:px-8 lg:px-0 text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
+          className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
           <p>Cart</p>
@@ -127,8 +129,6 @@ const CheckoutPage = () => {
 
       {/* Main Content */}
       <div className="flex-1 px-4 md:px-9 lg:px-[100px] 2xl:px-32 py-4 md:py-8">
-      
-
         {/* Checkout Form */}
         <div className=" mx-auto">
           <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 lg:p-12">
@@ -178,24 +178,20 @@ const CheckoutPage = () => {
                         className="w-full"
                       />
 
-                   
-                        <Input
-                          label="Address : *"
-                          name="address"
-                          placeholder="Address"
-                          required
-                          className="w-full"
-                        />
-          
+                      <Input
+                        label="Address : *"
+                        name="address"
+                        placeholder="Address"
+                        required
+                        className="w-full"
+                      />
 
-                     
-                        <Input
-                          label="Address 2 :"
-                          name="address2"
-                          placeholder="Address"
-                          className="w-full"
-                        />
-                 
+                      <Input
+                        label="Address 2 :"
+                        name="address2"
+                        placeholder="Address"
+                        className="w-full"
+                      />
                     </div>
 
                     {/* Checkboxes */}
@@ -323,26 +319,22 @@ const CheckoutPage = () => {
 
                     {/* Card Details */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 md:gap-y-6 md:gap-x-12">
-     
-                        <Input
-                          label="Account Holder Name : *"
-                          name="cardHolderName"
-                          placeholder="Name"
-                          required
-                          className="w-full"
-                        />
-               
+                      <Input
+                        label="Account Holder Name : *"
+                        name="cardHolderName"
+                        placeholder="Name"
+                        required
+                        className="w-full"
+                      />
 
-      
-                        <Input
-                          label="Credit card number : *"
-                          name="cardNumber"
-                          placeholder="**** **** **** ****"
-                          type="number"
-                          required
-                          className="w-full"
-                        />
-                
+                      <Input
+                        label="Credit card number : *"
+                        name="cardNumber"
+                        placeholder="**** **** **** ****"
+                        type="number"
+                        required
+                        className="w-full"
+                      />
 
                       <Input
                         label="Expiration : *"

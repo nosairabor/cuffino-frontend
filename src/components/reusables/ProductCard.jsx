@@ -22,7 +22,7 @@ const ProductCard = ({ product, utilityClassName }) => {
             height={0}
             width={0}
             src={`${imageUrl}`}
-            className={`${utilityClassName} w-auto h-full duration-500 group-hover:rounded-lg`}
+            className={`${utilityClassName} w-full h-full duration-500 group-hover:rounded-lg`}
             alt=""
           />
         </Link>

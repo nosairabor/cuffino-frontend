@@ -103,12 +103,14 @@ const Shop = () => {
 
   return (
     <div className="">
-      <div className=" lg:px-[100px] 2xl:px-[200px] linearGradientBackground pb-12">
-        <DesktopNavbar textColor={`!text-black`} />
-        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0"/>
+      <div className="  linearGradientBackground pb-12">
+        <div className="xl:px-[100px]">
+          <DesktopNavbar textColor={`!text-black`} />
+        </div>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
         <Link
           href="/"
-          className="px-5 md:px-8 lg:px-0 text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
+          className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
           <p>Home</p>
@@ -116,12 +118,14 @@ const Shop = () => {
       </div>
 
       {/* Sort by */}
-      <div className="pt-[40px] md:pt-[70px] flex flex-col gap-y-3 md:gap-y-0 md:flex-row md:justify-between px-6 md:px-9 lg:px-[100px] 2xl:px-[200px] text-primary">
+      <div className="pt-[40px] md:pt-[70px] flex flex-col gap-y-3 md:gap-y-0 md:flex-row md:justify-between px-6 md:px-9 lg:px-[100px] 2xl:px-[100px] text-primary">
         <div className="text-base lg:text-xl font-light ">
           Showing 1-16 of 40 products
         </div>
         <div className="flex items-center gap-x-2">
-          <p className="text-base lg:text-lg font-light pt-1 md:pt-0">Sort by:</p>
+          <p className="text-base lg:text-lg font-light pt-1 md:pt-0">
+            Sort by:
+          </p>
           <div className="">
             <CustomSelect
               placeholder="Featured"
@@ -133,9 +137,9 @@ const Shop = () => {
       </div>
 
       {/* products */}
-      <div className="pt-7 md:px-9 lg:px-[100px] 2xl:px-[200px]">
+      <div className="w-full pt-7 md:px-9 lg:px-[100px] 2xl:px-[100px]">
         <div className=" flex flex-col justify-center items-center">
-          <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
+          <div className="w-full px-6 md:px-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
             {ourProducts.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}

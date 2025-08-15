@@ -30,7 +30,7 @@ const RecentlyViewedPage = () => {
   if (loading) {
     return (
       <div className="">
-        <div className="bg-black relative md:px-[100px] lg:px-[100px] 2xl:px-[200px] w-screen">
+        <div className="bg-black relative md:px-[100px] lg:px-[100px] 2xl:px-[100px] w-screen">
           <DesktopNavbar />
         </div>
         <div className="bg-gray-50 min-h-screen flex items-center justify-center">
@@ -43,13 +43,13 @@ const RecentlyViewedPage = () => {
   return (
     <div className="">
       {/* Header with Navbar */}
-      <div className="bg-black relative md:px-[100px] lg:px-[100px] 2xl:px-[200px] w-screen">
+      <div className="bg-black relative md:px-[100px] lg:px-[100px] 2xl:px-[100px] w-screen">
         <DesktopNavbar />
       </div>
 
       {/* Main Content */}
       <div className="bg-gray-50 min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:px-[100px] lg:px-[100px] 2xl:px-[200px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:px-[100px] lg:px-[100px] 2xl:px-[100px]">
           {/* Header Section */}
           <div className="mb-8">
             {/* Back to Products */}
