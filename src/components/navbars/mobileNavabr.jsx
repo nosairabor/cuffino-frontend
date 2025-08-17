@@ -35,7 +35,7 @@ const MobileNavbar = ({utilityClassName}) => {
             <div
               className={`${playFair.className} leading-[5px]  flex flex-col items-start `}
             >
-              <p className="uppercase text-xl font-medium">CUFFINO</p>
+              <p className="uppercase text-xl md:text-2xl font-medium">CUFFINO</p>
               <p className="italic text-[9px] font-normal">
                 Custom Fit for Now
               </p>
@@ -45,7 +45,7 @@ const MobileNavbar = ({utilityClassName}) => {
 
         <div className="flex gap-x-4">
           <Link href="/cart" className=" relative">
-            <FiShoppingCart className="text-xl" />
+            <FiShoppingCart className="text-xl md:text-2xl" />
              {count > 0 && (
                 <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
                   {count}
@@ -57,7 +57,7 @@ const MobileNavbar = ({utilityClassName}) => {
                 className={`${!isOpen ? "block" : "hidden"}`}
                 onClick={() => setIsOpen(!isOpen)}
               >
-                <RxHamburgerMenu className="text-xl" />
+                <RxHamburgerMenu className="text-xl md:text-2xl" />
               </div>
           </div>
         </div>
