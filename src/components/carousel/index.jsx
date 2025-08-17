@@ -17,12 +17,24 @@ const CarouselField = () => {
       breakpoint: { max: 3000, min: 1024 },
       items: 4,
     },
+    tablet1: {
+      breakpoint: { max: 1024, min: 900 },
+      items: 2.7,
+    },
     tablet: {
-      breakpoint: { max: 1024, min: 650 },
+      breakpoint: { max: 900, min: 700 },
       items: 2.3,
     },
+    semiTablet2: {
+      breakpoint: { max: 700, min: 590 },
+      items: 2.1,
+    },
+     semiTablet1: {
+      breakpoint: { max: 590, min: 558 },
+      items: 1.8,
+    },
      semiTablet: {
-      breakpoint: { max: 650, min: 464 },
+      breakpoint: { max: 558, min: 464 },
       items: 1.6,
     },
     mobile: {
@@ -119,7 +131,7 @@ const CarouselField = () => {
         partialVisibilityGutter={70}
       >
         {ourProducts.map((item) => (
-          <ProductCard key={item.id} product={item} utilityClassName="!w-[260px] md:w-[300px] !h-auto" />
+          <ProductCard key={item.id} product={item} utilityClassName="!w-[260px] md:!w-[295px] !h-auto" />
         ))}
       </Carousel>
     </div>

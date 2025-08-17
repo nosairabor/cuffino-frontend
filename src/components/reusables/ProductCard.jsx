@@ -29,7 +29,7 @@ const ProductCard = ({ product, utilityClassName }) => {
         <div className="absolute -bottom-20 group-hover:bottom-3 start-3 end-3 duration-500">
           <button
             onClick={handleAddToCart}
-            className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center linearGradientBackground text-primary w-auto md:w-full rounded-md hover:bg-opacity-90"
+            className={`py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center linearGradientBackground text-primary w-full rounded-md hover:bg-opacity-90 ${utilityClassName && "!w-[240px] md:!w-[270px] !h-auto"}`}
           >
             Add to Cart
           </button>

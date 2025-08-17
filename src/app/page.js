@@ -203,10 +203,10 @@ export default function Home() {
 
       {/* mobile hero */}
       <div className="px-6 pt-9 xl:hidden">
-        <div className=" xl:hidden bg-hero rounded-md bg-center bg-cover bg-no-repeat w-full h-[260px] ">
+        <div className=" xl:hidden bg-hero rounded-md bg-center bg-cover bg-no-repeat w-full h-[260px] md:h-[450px]">
           <div className="flex flex-col items-center justify-center h-full gap-y-5">
             <div
-              className={`${playFair.className} leading-tight font-[500] text-xl text-white flex flex-col items-center`}
+              className={`${playFair.className} leading-tight font-[500] text-xl md:text-3xl text-white flex flex-col items-center`}
             >
               <h2 className="uppercase">Custom African Prints</h2>
               <h2 className="uppercase">Just for you</h2>
@@ -229,10 +229,10 @@ export default function Home() {
       {/* shop cuffino */}
       <div className=" md:px-[100px] px-5 lg:px-[100px] 2xl:px-[100px] py-[40px] lg:py-[70px]">
         <div className=" flex flex-col justify-center items-center">
-          <h3 className="text-primary text-xl lg:text-3xl font-semibold">
+          <h3 className="text-primary text-xl md:text-2xl lg:text-3xl font-semibold">
             Shop Cuffino
           </h3>
-          <p className="text-sm lg:text-lg pt-4 lg:pt-6 text-center">
+          <p className="text-sm md:text-base lg:text-lg pt-4 lg:pt-6 text-center">
             At Cuffino, we offer you authentic African prints
             <br className="md:hidden" /> sewn just for you
           </p>
@@ -250,7 +250,7 @@ export default function Home() {
                   height={0}
                   width={0}
                   src={`${item?.imageUrl}`}
-                  className="w-[110px] h-auto lg:w-auto lg:h-full"
+                  className="w-[110px] h-auto md:w-[140px] lg:w-auto lg:h-full"
                   alt=""
                 />
                 {item?.id === 2 && (
@@ -291,10 +291,10 @@ export default function Home() {
       <div className="pt-8">
         <div className="bg-primary w-screen px-6 pt-[50px] lg:pt-[90px] pb-[90px] lg:pb-[130px]">
           <div className="text-white flex flex-col justify-center items-center gap-y-5">
-            <h3 className="font-semibold text-xl lg:text-3xl">
+            <h3 className="font-semibold text-xl md:text-2xl lg:text-3xl">
               Our Collection
             </h3>
-            <div className="flex flex-col text-sm lg:text-lg font-light items-center leading-snug">
+            <div className="flex flex-col text-sm md:text-base lg:text-lg font-light items-center leading-snug">
               <p className="text-center md:px-6 px-0 lg:px-0">
                 Explore our curated collections designed to elevate every moment
                 . <br className="hidden lg:block" /> Let Cuffino help you bring
@@ -311,7 +311,7 @@ export default function Home() {
                     height={0}
                     width={0}
                     src={`${item?.imageUrl}`}
-                    className="w-[260px] md:w-[350px] lg:w-[450px] h-auto xl:w-auto xl:h-[80%]"
+                    className="w-[260px] md:w-[390px] lg:w-[450px] h-auto xl:w-auto xl:h-[80%]"
                     alt=""
                   />
                 </div>
@@ -339,7 +339,7 @@ export default function Home() {
           <p className="text-lg">
             At Cuffino, we offer you authentic African prints sewn just for you
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 pt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
             {ourProducts.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}
@@ -347,11 +347,11 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Our Products mobile with carousel*/}
+      {/* Our Products mobile/tab with carousel*/}
       <div className=" lg:px-0 lg:hidden pt-[50px]">
         <div className="px-6 flex flex-col items-center justify-center items-center gap-y-4">
-          <h3 className="text-primary text-xl font-semibold">Our Products</h3>
-          <p className="text-sm text-center">
+          <h3 className="text-primary text-xl md:text-2xl font-semibold">Our Products</h3>
+          <p className="text-sm md:text-base text-center">
             At Cuffino, we offer you authentic African styles
             <br className="md:hidden" /> sewn just for you
           </p>
