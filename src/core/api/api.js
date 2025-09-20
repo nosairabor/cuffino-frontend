@@ -43,14 +43,14 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     const prevRequest = error?.config;
-    if (error?.response?.status === 401 || !prevRequest?.sent) {
-      // prevRequest.sent = true;
-      localStorage.clear();
-      // Redirect to login page or handle unauthorized access
-      if (typeof window !== "undefined") {
-        window.location.href = "/login";
-      }
-    }
+    // if (error?.response?.status === 401 || !prevRequest?.sent) {
+    //   // prevRequest.sent = true;
+    //   localStorage.clear();
+    //   // Redirect to login page or handle unauthorized access
+    //   if (typeof window !== "undefined") {
+    //     window.location.href = "/login";
+    //   }
+    // }
     return Promise.reject(error);
   }
 );

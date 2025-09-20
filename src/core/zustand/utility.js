@@ -6,7 +6,10 @@ const useUtility = create(
     (set) => ({
       loggedIn: false,
       search: "",
+      isSizeFormModalVisible: false,
 
+
+      setIsSizeFormModalVisible: (isSizeFormModalVisible) => set({ isSizeFormModalVisible }),
       setSearch: (value) => set({ search: value }),
     }),
     {

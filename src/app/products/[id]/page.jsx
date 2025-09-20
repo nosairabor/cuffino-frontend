@@ -15,16 +15,21 @@ import MobileNavbar from "@/components/navbars/mobileNavabr";
 import { useQuery } from "@tanstack/react-query";
 import axiosInstance from "@/core/api/api";
 import { ProductServices } from "@/services/product";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { ClipLoader } from "react-spinners";
+import MeasurementFormModal from "@/components/modals/MeasurementFormModal";
 
 const ProductDetailPage = () => {
-  const {id} = useParams();
+  const { id } = useParams();
+  const router = useRouter();
   const [selectedSize, setSelectedSize] = useState("");
-  const [selectedHeight, setSelectedHeight] = useState(""); 
+  const [selectedHeight, setSelectedHeight] = useState("");
   const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
+  const [isMeasurementModalVisible, setIsMeasurementModalVisible] =
+    useState(false);
+  const [hasCompletedMeasurement, setHasCompletedMeasurement] = useState(false);
   const { addToCart } = useCart();
 
   // Mock product data - in a real app, this would come from an API
@@ -205,18 +210,31 @@ const ProductDetailPage = () => {
                       Size chart available
                     </Link>
                   </div>
-                  <select
-                    value={selectedSize}
+                  <input
+                    value={
+                      hasCompletedMeasurement
+                        ? "✓ Measurements Completed"
+                        : selectedSize
+                    }
                     onChange={(e) => setSelectedSize(e.target.value)}
-                    className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                  >
-                    <option value="">Please choose</option>
-                    {product.sizes.map((size) => (
-                      <option key={size} value={size}>
-                        {size}
-                      </option>
-                    ))}
-                  </select>
+                    className={`w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-black ${
+                      hasCompletedMeasurement
+                        ? "border-green-500 bg-green-50 text-green-700"
+                        : "border-gray-300"
+                    }`}
+                    placeholder={
+                      hasCompletedMeasurement
+                        ? "Measurements completed"
+                        : "Click to add measurements"
+                    }
+                    onClick={() => setIsMeasurementModalVisible(true)}
+                    readOnly
+                  />
+                  {!hasCompletedMeasurement && (
+                    <p className="text-sm text-red-600 mt-1">
+                      ⚠️ Measurements required before adding to cart
+                    </p>
+                  )}
                 </div>
 
                 {/* Height Selection */}
@@ -239,7 +257,7 @@ const ProductDetailPage = () => {
                 </div>
 
                 {/* Color Selection */}
-                <div>
+                {/* <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-1">
                     Color
                   </h3>
@@ -255,7 +273,7 @@ const ProductDetailPage = () => {
                       </option>
                     ))}
                   </select>
-                </div>
+                </div> */}
 
                 {/* Quantity Selector */}
                 <div>
@@ -289,15 +307,29 @@ const ProductDetailPage = () => {
 
                 {/* Add to Cart Button */}
                 <div className="pt-6">
-                  <button
-                    onClick={() => {
-                      addToCart(product, quantity);
-                      toast.success(`${product.title} added to cart!`);
-                    }}
-                    className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
-                  >
-                    Add to Cart
-                  </button>
+                  {!hasCompletedMeasurement ? (
+                    <button
+                      onClick={() => setIsMeasurementModalVisible(true)}
+                      className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+                    >
+                      Add to Cart
+                    </button>
+                  ) : (
+                    <div className="space-y-3">
+                      <button
+                        onClick={() => router.push("/cart")}
+                        className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+                      >
+                        View Cart
+                      </button>
+                      {/* <button
+                        onClick={() => setIsMeasurementModalVisible(true)}
+                        className="w-full bg-gray-500 text-white py-2 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors text-sm"
+                      >
+                        Update Measurements
+                      </button> */}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -376,6 +408,18 @@ const ProductDetailPage = () => {
           <Footer utilityClassName="xl:px-[150px]" />
         </div>
       )}
+
+      {/* Measurement Form Modal */}
+      <MeasurementFormModal
+        isVisible={isMeasurementModalVisible}
+        onClose={() => setIsMeasurementModalVisible(false)}
+        productId={id}
+        productPrice={`$${result?.price}`}
+        productName={result?.name}
+        productImage={result?.images?.[0]?.imageUrl}
+        quantity={quantity}
+        onMeasurementComplete={() => setHasCompletedMeasurement(true)}
+      />
     </>
   );
 };

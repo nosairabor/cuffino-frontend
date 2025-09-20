@@ -1,5 +1,8 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import axiosInstance from "../api/api";
+import useAuth from "./auth.store";
+import { OrdersServices } from "../../services/orders";
 
 const useCheckout = create(
   persist(
@@ -57,7 +60,7 @@ const useCheckout = create(
 
       // Initialize checkout with cart items
       initializeCheckout: (cartItems, cartTotal) => {
-        const shippingCost = 10.00; // Fixed shipping cost
+        const shippingCost = 10.0; // Fixed shipping cost
         const taxRate = 0.08; // 8% tax rate
         const taxAmount = cartTotal * taxRate;
         const finalTotal = cartTotal + shippingCost + taxAmount;
@@ -109,43 +112,78 @@ const useCheckout = create(
       // Process order
       processOrder: async () => {
         const state = get();
-        
-        // Here you would typically make an API call to process the order
-        const orderData = {
-          items: state.orderItems,
-          customerInfo: state.customerInfo,
-          billingAddress: state.billingAddress,
-          shippingAddress: state.preferences.sameAsBilling 
-            ? state.billingAddress 
-            : state.shippingAddress,
-          paymentInfo: state.paymentInfo,
-          totals: {
-            subtotal: state.orderTotal,
-            shipping: state.shippingCost,
-            tax: state.taxAmount,
-            total: state.finalTotal,
-          },
-          preferences: state.preferences,
-        };
+        const authState = useAuth.getState();
 
         try {
-          // Simulate API call
-          console.log("Processing order:", orderData);
-          
-          // In a real application, you would make an API call here
-          // const response = await api.post('/orders', orderData);
-          
-          // For now, we'll just return a success response
+          // Transform cart items to the required payload format
+          const transformedItems = state.orderItems.map((item) => {
+            // Check if it's a measurement item
+            if (item.measurement) {
+              return {
+                productId: item.productId || item.id,
+                quantity: item.quantity,
+                measurement: item.measurement,
+                measurementProfileId: item.measurementProfileId || 0,
+                customizations: item.customizations || [],
+                // Note: productName and productImage are excluded from API payload
+                // They are only used for UI display purposes
+              };
+            } else {
+              // Regular item - create minimal measurement structure
+              return {
+                productId: item.id,
+                quantity: item.quantity,
+                measurement: {
+                  bust: 0,
+                  waist: 0,
+                  hips: 0,
+                  shoulderWidth: 0,
+                  armLength: 0,
+                  legLength: 0,
+                  neck: 0,
+                  sleeveLength: 0,
+                  inseam: 0,
+                  thigh: 0,
+                  calf: 0,
+                  additionalNotes: "",
+                  customFields: {
+                    additionalProp1: "",
+                    additionalProp2: "",
+                    additionalProp3: "",
+                  },
+                },
+                measurementProfileId: 0,
+                customizations: [],
+              };
+            }
+          });
+
+          // Create the payload in the required format
+          const orderPayload = {
+            customerId: authState.user?.userId || 0,
+            items: transformedItems,
+          };
+
+          console.log("Submitting order to /order/add:", orderPayload);
+
+          // Make API call to /order/add endpoint
+          const response = await OrdersServices.addOrder(orderPayload);
+          console.log("Order submission response:", response.data);
+
           return {
             success: true,
-            orderId: `ORD-${Date.now()}`,
+            orderId: response.data.orderId || `ORD-${Date.now()}`,
             message: "Order placed successfully!",
+            data: response.data,
           };
         } catch (error) {
           console.error("Error processing order:", error);
           return {
             success: false,
-            message: "Failed to process order. Please try again.",
+            message:
+              error.response?.data?.message ||
+              "Failed to process order. Please try again.",
+            error: error.response?.data,
           };
         }
       },
@@ -197,11 +235,12 @@ const useCheckout = create(
     }),
     {
       name: "cuffino-checkout",
-      storage: typeof window !== 'undefined' 
-        ? createJSONStorage(() => localStorage)
-        : undefined,
+      storage:
+        typeof window !== "undefined"
+          ? createJSONStorage(() => localStorage)
+          : undefined,
     }
   )
 );
 
-export default useCheckout; 
+export default useCheckout;

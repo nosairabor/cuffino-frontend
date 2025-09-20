@@ -95,11 +95,12 @@ const Input = ({
             </div>
           )}
         </div>
-      </div>
-      <ErrorMessage
+        <ErrorMessage
         name={name}
         children={(msg) => <TextError children={msg} />}
       />
+      </div>
+      
     </>
   );
 };
