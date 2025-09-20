@@ -5,19 +5,27 @@ import useCart from "@/core/zustand/cart.store";
 import { toast } from "sonner";
 
 const ProductCard = ({ product, utilityClassName }) => {
-  const { id, title, price, imageUrl } = product;
+  const {
+    productId,
+    name,
+    price,
+    images = [],
+  } = product || {};
+  
+  const imageUrl = images[0]?.imageUrl || "/placeholder.png";
+  
   const { addToCart } = useCart();
 
   const handleAddToCart = (e) => {
     e.preventDefault(); // Prevent navigation to product detail
     addToCart(product, 1);
-    toast.success(`${title} added to cart!`);
+    toast.success(`${name} added to cart!`);
   };
 
   return (
-    <div className={`group ` }key={id}>
+    <div className={`group ` }key={productId}>
       <div className="relative overflow-hidden duration-500">
-        <Link href={`/products/${id}`}>
+        <Link href={`/products/${productId}`}>
           <Image
             height={0}
             width={0}
@@ -36,8 +44,8 @@ const ProductCard = ({ product, utilityClassName }) => {
         </div>
       </div>
       <div className="flex flex-col pt-3">
-        <p className="text-lg font-semibold">{title}</p>
-        <p className="text-sm font-medium">{price}</p>
+        <p className="text-lg font-semibold">{name}</p>
+        <p className="text-sm font-medium">${price}</p>
       </div>
     </div>
   );

@@ -6,18 +6,22 @@ import { IoChevronBack } from "react-icons/io5";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
 import Image from "next/image";
-import { useParams } from "next/navigation";
 import ProductCard from "@/components/reusables/ProductCard";
 import RecentlyViewedProducts from "@/components/reusables/RecentlyViewedProducts";
 import { addToRecentlyViewed } from "@/components/utils/recentlyViewedUtils";
 import useCart from "@/core/zustand/cart.store";
 import { toast } from "sonner";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
+import { useQuery } from "@tanstack/react-query";
+import axiosInstance from "@/core/api/api";
+import { ProductServices } from "@/services/product";
+import { useParams } from "next/navigation";
+import { ClipLoader } from "react-spinners";
 
 const ProductDetailPage = () => {
-  const { id } = useParams();
+  const {id} = useParams();
   const [selectedSize, setSelectedSize] = useState("");
-  const [selectedHeight, setSelectedHeight] = useState("");
+  const [selectedHeight, setSelectedHeight] = useState(""); 
   const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
@@ -92,261 +96,287 @@ const ProductDetailPage = () => {
     addToRecentlyViewed(productForTracking);
   }, [product.id, product.title, product.price, product.mainImage]);
 
+  const productById = useQuery({
+    queryKey: ["ProductById", id],
+    queryFn: async () => {
+      // console.log("Fetching with search:", search);
+      const { data } = await ProductServices.getProductById(id);
+      return data;
+    },
+    enabled: !!id,
+    onSuccess: (data) => {
+      console.log("Fetched data:", data);
+      toast.success("Product fetched successfully");
+    },
+  });
+
+  const result = productById.data;
+
   return (
-    <div className="">
-      {/* Header with Navbar */}
-      <div className="linearGradientBackground  pb-12">
-        <div className="xl:px-[150px]">
-          <DesktopNavbar textColor={`!text-black `} />
+    <>
+      {productById.isLoading ? (
+        <div className="flex justify-center items-center h-screen">
+          <ClipLoader color="#A86746" size={40} />
         </div>
-        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
-        <Link
-          href="/products"
-          className="px-5 md:px-8 lg:px-[150px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
-        >
-          <IoChevronBack className="font-black" />
-          <p>Products</p>
-        </Link>
-      </div>
-
-      {/* Main Content */}
-
-      <div className="  py-12 px-6 md:px-9 lg:px-[100px] xl:px-[150px] 2xl:px-[150px]">
-        {/* Product Details */}
-
-        <div className="flex flex-col md:flex-row md:justify-between md:gap-x-12 xl:gap-x-0 mb-16">
-          {/* Product Images */}
-          <div className="space-y-4 ">
-            {/* Main Image */}
-            <div className="relative">
-              <Image
-                height={0}
-                width={0}
-                src={product.mainImage}
-                className="w-full md:w-auto h-full md:h-[600px] object-cover rounded-lg"
-                alt={product.title}
-              />
+      ) : (
+        <div className="">
+          {/* Header with Navbar */}
+          <div className="linearGradientBackground  pb-12">
+            <div className="xl:px-[150px]">
+              <DesktopNavbar textColor={`!text-black `} />
             </div>
-            {/* Thumbnail Images */}
-            <div className="grid grid-cols-2 gap-4">
-              {product.thumbnails.map((thumbnail, index) => (
-                <div key={index} className="relative">
+            <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
+            <Link
+              href="/products"
+              className="px-5 md:px-8 lg:px-[150px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
+            >
+              <IoChevronBack className="font-black" />
+              <p>Products</p>
+            </Link>
+          </div>
+
+          {/* Main Content */}
+
+          <div className="  py-12 px-6 md:px-9 lg:px-[100px] xl:px-[150px] 2xl:px-[150px]">
+            {/* Product Details */}
+
+            <div className="flex flex-col md:flex-row md:justify-between md:gap-x-12 xl:gap-x-0 mb-16">
+              {/* Product Images */}
+              <div className="space-y-4 ">
+                {/* Main Image */}
+                <div className="relative">
                   <Image
                     height={0}
                     width={0}
-                    src={thumbnail}
-                    className="w-full md:w-auto md:h-[300px] object-cover rounded-lg cursor-pointer"
-                    alt={`${product.title} thumbnail ${index + 1}`}
+                    src={result?.images[0].imageUrl || "/placeholder.png"}
+                    className="w-full md:w-auto h-full md:h-[600px] object-cover rounded-lg"
+                    alt={result?.name || "Product Image"}
                   />
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Product Info */}
-          <div className="pt-7 md:pt-0 space-y-5 md:w-[450px]">
-            <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
-                {product.title}
-              </h1>
-              <p className="text-xl md:text-2xl font-semibold text-primary pt-4 md:pt-6">
-                {product.price}
-              </p>
-            </div>
-
-            <div className="">
-              <p className="text-gray-600 leading-relaxed mb-4">
-                {product.description}
-              </p>
-              <p className="text-gray-600 pt-2">
-                <strong>Fabric:</strong> {product.fabric}
-              </p>
-              <p className="text-gray-600">
-                <strong>Custom sizing available</strong>
-              </p>
-            </div>
-
-            {/* Size Selection */}
-            <div className="pt-4">
-              <div className="flex items-center justify-between mb-1">
-                <h3 className="text-lg font-semibold text-gray-900">
-                  Size: (US) *
-                </h3>
-                <Link
-                  href="/products/size-chart"
-                  className="text-primary text-sm"
-                >
-                  Size chart available
-                </Link>
+                {/* Thumbnail Images */}
+                <div className="grid grid-cols-2 gap-4">
+                  {result?.images?.map((thumbnail, index) => (
+                    <div key={index} className="relative">
+                      <Image
+                        height={0}
+                        width={0}
+                        src={thumbnail.imageUrl}
+                        className="w-full md:w-auto md:h-[300px] object-cover rounded-lg cursor-pointer"
+                        alt={`${result?.name}` || "Product Image"}
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
-              <select
-                value={selectedSize}
-                onChange={(e) => setSelectedSize(e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-              >
-                <option value="">Please choose</option>
-                {product.sizes.map((size) => (
-                  <option key={size} value={size}>
-                    {size}
-                  </option>
-                ))}
-              </select>
-            </div>
 
-            {/* Height Selection */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                Height *
-              </h3>
-              <select
-                value={selectedHeight}
-                onChange={(e) => setSelectedHeight(e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-              >
-                <option value="">Please choose</option>
-                {product.heights.map((height) => (
-                  <option key={height} value={height}>
-                    {height}
-                  </option>
-                ))}
-              </select>
-            </div>
+              {/* Product Info */}
+              <div className="pt-7 md:pt-0 space-y-5 md:w-[450px]">
+                <div>
+                  <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+                    {result?.name}
+                  </h1>
+                  <p className="text-xl md:text-2xl font-semibold text-primary pt-4 md:pt-6">
+                    $ {result?.price}
+                  </p>
+                </div>
 
-            {/* Color Selection */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                Color
-              </h3>
-              <select
-                value={selectedColor}
-                onChange={(e) => setSelectedColor(e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-              >
-                <option value="">Please choose</option>
-                {product.colors.map((color) => (
-                  <option key={color} value={color}>
-                    {color}
-                  </option>
-                ))}
-              </select>
-            </div>
+                <div className="">
+                  <p className="text-gray-600 leading-relaxed mb-4">
+                    {result?.description}
+                  </p>
+                  <p className="text-gray-600 pt-2">
+                    <strong>Fabric:</strong> {product.fabric}
+                  </p>
+                  <p className="text-gray-600">
+                    <strong>Custom sizing available</strong>
+                  </p>
+                </div>
 
-            {/* Quantity Selector */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-3">
-                Quantity
-              </h3>
-              <div className="flex items-center space-x-3">
-                <button
-                  onClick={() => handleQuantityChange(-1)}
-                  className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50"
-                >
-                  -
-                </button>
-                <input
-                  type="number"
-                  value={quantity}
-                  onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
-                  className="w-20 h-10 border border-gray-300 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-primary"
-                  min="1"
-                />
-                <button
-                  onClick={() => handleQuantityChange(1)}
-                  className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50"
-                >
-                  +
-                </button>
+                {/* Size Selection */}
+                <div className="pt-4">
+                  <div className="flex items-center justify-between mb-1">
+                    <h3 className="text-lg font-semibold text-gray-900">
+                      Size: (US) *
+                    </h3>
+                    <Link
+                      href="/products/size-chart"
+                      className="text-primary text-sm"
+                    >
+                      Size chart available
+                    </Link>
+                  </div>
+                  <select
+                    value={selectedSize}
+                    onChange={(e) => setSelectedSize(e.target.value)}
+                    className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  >
+                    <option value="">Please choose</option>
+                    {product.sizes.map((size) => (
+                      <option key={size} value={size}>
+                        {size}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Height Selection */}
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                    Height *
+                  </h3>
+                  <select
+                    value={selectedHeight}
+                    onChange={(e) => setSelectedHeight(e.target.value)}
+                    className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  >
+                    <option value="">Please choose</option>
+                    {product.heights.map((height) => (
+                      <option key={height} value={height}>
+                        {height}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Color Selection */}
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                    Color
+                  </h3>
+                  <select
+                    value={selectedColor}
+                    onChange={(e) => setSelectedColor(e.target.value)}
+                    className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  >
+                    <option value="">Please choose</option>
+                    {product.colors.map((color) => (
+                      <option key={color} value={color}>
+                        {color}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Quantity Selector */}
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                    Quantity
+                  </h3>
+                  <div className="flex items-center space-x-3">
+                    <button
+                      onClick={() => handleQuantityChange(-1)}
+                      className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      value={quantity}
+                      onChange={(e) =>
+                        setQuantity(parseInt(e.target.value) || 1)
+                      }
+                      className="w-20 h-10 border border-gray-300 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-primary"
+                      min="1"
+                    />
+                    <button
+                      onClick={() => handleQuantityChange(1)}
+                      className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* Add to Cart Button */}
+                <div className="pt-6">
+                  <button
+                    onClick={() => {
+                      addToCart(product, quantity);
+                      toast.success(`${product.title} added to cart!`);
+                    }}
+                    className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Add to Cart Button */}
-            <div className="pt-6">
-              <button
-                onClick={() => {
-                  addToCart(product, quantity);
-                  toast.success(`${product.title} added to cart!`);
-                }}
-                className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
-              >
-                Add to Cart
-              </button>
+            {/* Product Information Tabs */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-16">
+              {/* Tab Navigation */}
+              <div className="lg:col-span-1  shadow-xl z-1 rounded-lg py-3 px-3 border-[0.1px] border-primary">
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setActiveTab("description")}
+                    className={`w-full text-left p-3 rounded-md transition-colors ${
+                      activeTab === "description"
+                        ? "bg-primary text-white"
+                        : "text-gray-600 hover:bg-gray-100"
+                    }`}
+                  >
+                    Description
+                  </button>
+                  <button
+                    onClick={() => setActiveTab("care")}
+                    className={`w-full text-left p-3 rounded-md transition-colors ${
+                      activeTab === "care"
+                        ? "bg-primary text-white"
+                        : "text-gray-600 hover:bg-gray-100"
+                    }`}
+                  >
+                    Care Instruction
+                  </button>
+                  <button
+                    onClick={() => setActiveTab("information")}
+                    className={`w-full text-left p-3 rounded-md transition-colors ${
+                      activeTab === "information"
+                        ? "bg-primary text-white"
+                        : "text-gray-600 hover:bg-gray-100"
+                    }`}
+                  >
+                    Information
+                  </button>
+                </div>
+              </div>
+
+              {/* Tab Content */}
+              <div className="lg:col-span-3 shadow-xl z-1 rounded-lg border-[0.1px] border-primary">
+                <div className="bg-white p-6 rounded-lg">
+                  {activeTab === "description" && (
+                    <div>
+                      <p className="text-gray-600 leading-relaxed">
+                        {result?.description}
+                      </p>
+                    </div>
+                  )}
+                  {activeTab === "care" && (
+                    <div>
+                      <p className="text-gray-600">
+                        Care instructions will be displayed here.
+                      </p>
+                    </div>
+                  )}
+                  {activeTab === "information" && (
+                    <div>
+                      <p className="text-gray-600">
+                        Additional product information will be displayed here.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
+
+            {/* Recently Viewed Products */}
           </div>
+
+          <RecentlyViewedProducts maxProducts={4} />
+          {/* Footer */}
+          <Footer utilityClassName="xl:px-[150px]" />
         </div>
-
-        {/* Product Information Tabs */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-16">
-          {/* Tab Navigation */}
-          <div className="lg:col-span-1  shadow-xl z-1 rounded-lg py-3 px-3 border-[0.1px] border-primary">
-            <div className="space-y-2">
-              <button
-                onClick={() => setActiveTab("description")}
-                className={`w-full text-left p-3 rounded-md transition-colors ${
-                  activeTab === "description"
-                    ? "bg-primary text-white"
-                    : "text-gray-600 hover:bg-gray-100"
-                }`}
-              >
-                Description
-              </button>
-              <button
-                onClick={() => setActiveTab("care")}
-                className={`w-full text-left p-3 rounded-md transition-colors ${
-                  activeTab === "care"
-                    ? "bg-primary text-white"
-                    : "text-gray-600 hover:bg-gray-100"
-                }`}
-              >
-                Care Instruction
-              </button>
-              <button
-                onClick={() => setActiveTab("information")}
-                className={`w-full text-left p-3 rounded-md transition-colors ${
-                  activeTab === "information"
-                    ? "bg-primary text-white"
-                    : "text-gray-600 hover:bg-gray-100"
-                }`}
-              >
-                Information
-              </button>
-            </div>
-          </div>
-
-          {/* Tab Content */}
-          <div className="lg:col-span-3 shadow-xl z-1 rounded-lg border-[0.1px] border-primary">
-            <div className="bg-white p-6 rounded-lg">
-              {activeTab === "description" && (
-                <div>
-                  <p className="text-gray-600 leading-relaxed">
-                    {product.description}
-                  </p>
-                </div>
-              )}
-              {activeTab === "care" && (
-                <div>
-                  <p className="text-gray-600">
-                    Care instructions will be displayed here.
-                  </p>
-                </div>
-              )}
-              {activeTab === "information" && (
-                <div>
-                  <p className="text-gray-600">
-                    Additional product information will be displayed here.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Recently Viewed Products */}
-      </div>
-
-      <RecentlyViewedProducts maxProducts={4} />
-      {/* Footer */}
-      <Footer utilityClassName="xl:px-[150px]" />
-    </div>
+      )}
+    </>
   );
 };
 

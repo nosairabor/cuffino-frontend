@@ -9,13 +9,15 @@ import { Playfair_Display } from "next/font/google";
 import { FiShoppingCart } from "react-icons/fi";
 import useCart from "@/core/zustand/cart.store";
 import SideBar from "../reusables/sideBar";
+import { FaRegUser } from "react-icons/fa6";
+import { IoSearch } from "react-icons/io5";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair_display",
 });
 
-const MobileNavbar = ({utilityClassName}) => {
+const MobileNavbar = ({ utilityClassName }) => {
   const { getCartItemCount } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -28,14 +30,18 @@ const MobileNavbar = ({utilityClassName}) => {
 
   return (
     <>
-      <SideBar isOpen={isOpen} setIsOpen={setIsOpen}/>
-      <div className={`pt-6  flex items-center xl:px-0 justify-between xl:hidden ${utilityClassName}`}>
+      <SideBar isOpen={isOpen} setIsOpen={setIsOpen} />
+      <div
+        className={`pt-6  flex items-center xl:px-0 justify-between xl:hidden ${utilityClassName}`}
+      >
         <div className="">
           <Link href={`/`}>
             <div
               className={`${playFair.className} leading-[5px]  flex flex-col items-start `}
             >
-              <p className="uppercase text-xl md:text-2xl font-medium">CUFFINO</p>
+              <p className="uppercase text-xl md:text-2xl font-medium">
+                CUFFINO
+              </p>
               <p className="italic text-[9px] font-normal">
                 Custom Fit for Now
               </p>
@@ -43,22 +49,32 @@ const MobileNavbar = ({utilityClassName}) => {
           </Link>
         </div>
 
-        <div className="flex gap-x-4">
+        <div className="flex items-center gap-x-4">
+          {/* <Link href="/login" className=" relative">
+            <IoSearch className="text-xl md:text-2xl" />
+          </Link> */}
+
           <Link href="/cart" className=" relative">
             <FiShoppingCart className="text-xl md:text-2xl" />
-             {count > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                  {count}
-                </span>
-              )}
+            {count > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                {count}
+              </span>
+            )}
           </Link>
+          <Link href="/user-account" className="relative">
+            <div className="">
+              <FaRegUser className="text-xl md:text-2xl"/>
+            </div>
+          </Link>
+
           <div className="">
-           <div
-                className={`${!isOpen ? "block" : "hidden"}`}
-                onClick={() => setIsOpen(!isOpen)}
-              >
-                <RxHamburgerMenu className="text-xl md:text-2xl" />
-              </div>
+            <div
+              className={`${!isOpen ? "block" : "hidden"}`}
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              <RxHamburgerMenu className="text-2xl md:text-2xl" />
+            </div>
           </div>
         </div>
       </div>

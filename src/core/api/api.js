@@ -1,56 +1,58 @@
-"use client"
-
 import axios from "axios";
-import useAuth from "../zustand/auth.store";
 
-export const axiosInstance = (auth = true) => {
-  const http = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
-  });
+// Retrieve the base url from environment variables or set a default
+const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-  http.interceptors.request.use(
-    function (config) {
-      const token = useAuth.getState().token;
-      
+// Create an Axios instance with a base URL and default headers
+const axiosInstance = axios.create({
+  baseURL,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
 
+// Add a request interceptor to include the API token and Bearer token in headers
+axiosInstance.interceptors.request.use(
+  (config) => {
+    // Retrieve tokens and other required information from localStorage
+    if (typeof window !== "undefined") {
+      const token = localStorage.getItem("token"); // Assuming Bearer token is stored here
+
+      // Add Bearer token to request headers if it exists
       if (token) {
-        config.headers = {
-          ...config.headers, Authorization: `Bearer ${token}`,
-        };
-
-        // config.headers = {...config.headers, 'content-Type':'application/x-www-form-urlencoded'}
+        config.headers.Authorization = `Bearer ${token}`;
+        axiosInstance.defaults.headers.common[
+          "Authorization"
+        ] = `Bearer ${token}`;
       }
-      // console.log(config.headers, token);
-      // console.log(config);
-      return config;
-    },
-    function (error) {
-      // Do something with request error
-      return Promise.reject(error);
     }
-  );
-
-  http.interceptors.response.use(
-    (response) => response,
-    async (err) => {
-      
-        if (
-          err?.response?.status === 401 &&
-          err?.response?.data?.error === "Unauthorized"
-        )  {
-          // Ensure this only happens client-side
-          if (typeof window !== "undefined") {
-            localStorage.clear(); // Clear localStorage on error
-            // useAuth.getState().logout(); // Clear Zustand state
-  
-            // Redirect user to the login page
-            window.location.href = "/login";
-          }
-        }
-      
-      return Promise.reject(err);
+    if (config.data instanceof FormData) {
+      // If it's a FormData request, we don't need to set Content-Type manually, it'll be automatically done by axios
+      delete config.headers["Content-Type"];
     }
-  );
 
-  return http;
-};
+    return config;
+  },
+  (error) => {
+    // Handle request error
+    return Promise.reject(error);
+  }
+);
+
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const prevRequest = error?.config;
+    if (error?.response?.status === 401 || !prevRequest?.sent) {
+      // prevRequest.sent = true;
+      localStorage.clear();
+      // Redirect to login page or handle unauthorized access
+      if (typeof window !== "undefined") {
+        window.location.href = "/login";
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
+export default axiosInstance;

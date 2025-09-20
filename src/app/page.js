@@ -12,6 +12,10 @@ import ProductCard from "@/components/reusables/ProductCard";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
 import CarouselField from "@/components/carousel";
 import { useEffect, useState } from "react";
+import SearchIcon from "@/components/reusables/searchIcon";
+import { useRef } from "react";
+import useUtility from "@/core/zustand/utility";
+import { useRouter } from "next/navigation";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -159,7 +163,14 @@ const productQualities = [
 ];
 
 export default function Home() {
+  const searchRef = useRef(null);
   const [placeholder, setPlaceholder] = useState("");
+  const [isFocused, setIsFocused] = useState(false);
+  const { search, setSearch } = useUtility();
+
+  const router = useRouter();
+
+  console.log(searchRef.current);
 
   useEffect(() => {
     const updatePlaceholder = () => {
@@ -200,6 +211,40 @@ export default function Home() {
       </div>
 
       <MobileNavbar utilityClassName="px-6" />
+
+      {/* mobile search bar */}
+      <div className="px-6 pt-6 xl:hidden relative">
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          ref={searchRef}
+          placeholder={!isFocused ? "Search within Cuffino" : ""}
+          className={`border w-full placeholder:text-sm placeholder:text-[#757575] placeholder:font-[300] placeholder:pl-0 p-2 pl-10 rounded-[20px]`}
+          // onFocus={() => setIsFocused(true)}
+          // onBlur={() => setIsFocused(false)}
+        />
+        {!isFocused && (
+          <button
+            aria-label="Search Icon"
+            className="absolute translate-y-[10px] left-9"
+          >
+            <SearchIcon />
+          </button>
+        )}
+        <button
+          className="absolute right-8 translate-y-[6px]"
+          aria-label="Search Button"
+          onClick={() => {
+            if (search.length > 3) {
+              router.push(`/shop?search=${search}`);
+            }
+          }}
+        >
+          <div className="flex items-center justify-center rounded-[30px] p-2 bg-black">
+            <FaArrowRight className="text-sm text-white" />
+          </div>
+        </button>
+      </div>
 
       {/* mobile hero */}
       <div className="px-6 pt-9 xl:hidden">
@@ -350,7 +395,9 @@ export default function Home() {
       {/* Our Products mobile/tab with carousel*/}
       <div className=" lg:px-0 lg:hidden pt-[50px]">
         <div className="px-6 flex flex-col items-center justify-center items-center gap-y-4">
-          <h3 className="text-primary text-xl md:text-2xl font-semibold">Our Products</h3>
+          <h3 className="text-primary text-xl md:text-2xl font-semibold">
+            Our Products
+          </h3>
           <p className="text-sm md:text-base text-center">
             At Cuffino, we offer you authentic African styles
             <br className="md:hidden" /> sewn just for you
