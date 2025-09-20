@@ -55,6 +55,7 @@ export default function Login() {
     },
     onSuccess: (data) => {
       localStorage.setItem("token", data?.data?.token);
+      localStorage.setItem("userId", data?.data?.user?.userId)
       useAuth.getState().setUser(data?.data?.user);
 
       const from = searchParams.get("from") || "/";
