@@ -103,6 +103,7 @@ const Shop = () => {
 
   const searchParams = useSearchParams();
   const search = searchParams.get("search");
+  const category = searchParams.get("category");
   const totalProducts = 40; // As shown in the image
   const productsPerPage = 16;
   const totalPages = Math.ceil(totalProducts / productsPerPage);
@@ -112,13 +113,16 @@ const Shop = () => {
   };
 
   const searchedProducts = useQuery({
-    queryKey: ["SearchedProducts", search],
+    queryKey: ["SearchedProducts", search, category],
     queryFn: async () => {
       console.log("Fetching with search:", search);
-      const { data } = await ProductServices.searchProducts(search);
+      const { data } = await ProductServices.searchProducts({
+        search,
+        category,
+      });
       return data;
     },
-    enabled: !!search, // ensure query only runs when search param exists
+    enabled: !!search || !!category, // ensure query only runs when search param exists
     onSuccess: (data) => {
       console.log("Fetched data:", data);
       toast.success("Products fetched successfully");

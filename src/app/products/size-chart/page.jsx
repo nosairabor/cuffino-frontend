@@ -8,6 +8,7 @@ import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
 import { IoChevronBack } from "react-icons/io5";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
+import { useRouter } from "next/navigation";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -15,6 +16,7 @@ const playFair = Playfair_Display({
 });
 
 const SizeChartPage = () => {
+  const router = useRouter();
   const womenSizes = [
     {
       size: "XS",
@@ -110,10 +112,14 @@ const SizeChartPage = () => {
           <h3 className="text-primary text-[22px] md:text-[33px]">
             Size / Measurement Chart
           </h3>
-          <Link href="" className="flex gap-x-1 items-center">
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="flex gap-x-1 items-center"
+          >
             <IoChevronBack className="font-black" />
             <p>Back</p>
-          </Link>
+          </button>
         </div>
       </div>
 

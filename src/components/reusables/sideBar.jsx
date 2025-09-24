@@ -35,7 +35,7 @@ const navs = [
   },
 ];
 
-const SideBar = ({ isOpen, setIsOpen }) => {
+const SideBar = ({ isOpen, setIsOpen, categories = [], loading = false }) => {
   const [openDropDown, setOpenDropDown] = useState(false);
   return (
     <div
@@ -75,20 +75,27 @@ const SideBar = ({ isOpen, setIsOpen }) => {
             +
           </div>
         </div>
-        <div onClick={() => setOpenDropDown((open) => !open)} className={`flex items-center justify-between px-6 border-b px-6 py-3 ${openDropDown ? "!border-0" : ""}`}>
+        <div onClick={() => setOpenDropDown((open) => !open)} className={`flex items-center justify-between px-6 border-b py-3 ${openDropDown ? "!border-0" : ""}`}>
           <p >Collection</p>
           <MdArrowDropDown />
         </div>
         <div
           className={`!font-normal text-base overflow-hidden transition-all duration-500 ease-in 
-                ${openDropDown ? "max-h-40" : "max-h-0"}
+                ${openDropDown ? "max-h-96" : "max-h-0"}
             `}
         >
           <ul className="px-6 py-1 space-y-2 ">
-            <li className="">Women's Bubu</li>
-            <li>Kimono</li>
-            <li>Men's Kaftan</li>
-            <li>Pants/Palazzos</li>
+            {loading ? (
+              <li className="text-gray-500">Loading categories...</li>
+            ) : categories.length > 0 ? (
+              categories.map((category) => (
+                <li key={category.id} className="cursor-pointer hover:text-[#A86746] transition-colors">
+                  <Link href={category.link}>{category.name}</Link>
+                </li>
+              ))
+            ) : (
+              <li className="text-gray-500">No categories available</li>
+            )}
           </ul>
         </div>
 

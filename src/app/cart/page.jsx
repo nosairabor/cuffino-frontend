@@ -14,6 +14,7 @@ import MobileNavbar from "@/components/navbars/mobileNavabr";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import useAuth from "@/core/zustand/auth.store";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -25,6 +26,7 @@ const CartPage = () => {
   const { initializeCheckout, processOrder, clearCheckout } = useCheckout();
   const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
+  const { loggedIn } = useAuth();
 
   // Removed demo items - cart should only show actual user items
 
@@ -33,6 +35,11 @@ const CartPage = () => {
   };
 
   const handleCheckout = async () => {
+    if (!loggedIn) {
+      toast.error("Please login to checkout");
+      router.push("/login");
+      return;
+    }
     if (items.length === 0) {
       toast.error("Your cart is empty");
       return;
