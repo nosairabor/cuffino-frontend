@@ -11,6 +11,8 @@ import useCart from "@/core/zustand/cart.store";
 import SideBar from "../reusables/sideBar";
 import { FaRegUser } from "react-icons/fa6";
 import { IoSearch } from "react-icons/io5";
+import { ProductServices } from "@/services/product";
+import { useRouter } from "next/navigation";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -21,16 +23,46 @@ const MobileNavbar = ({ utilityClassName }) => {
   const { getCartItemCount } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   const count = mounted ? getCartItemCount() : 0;
 
+  // Fetch categories from API
+  const fetchCategories = async () => {
+    try {
+      setLoading(true);
+      const response = await ProductServices.getAllCategories();
+      if (response.data) {
+        const categoryData = response.data;
+
+        // Transform API data to simple array format for mobile sidebar
+        const categoryItems = categoryData.map((category) => ({
+          id: category.categoryId,
+          name: category.categoryName,
+          link: `/shop?category=${category.categoryId}`,
+        }));
+
+        setCategories(categoryItems);
+      }
+    } catch (error) {
+      console.error("Error fetching categories:", error);
+      // Fallback to empty array if API fails
+      setCategories([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     setMounted(true);
+    fetchCategories();
   }, []);
 
   return (
     <>
-      <SideBar isOpen={isOpen} setIsOpen={setIsOpen} />
+      <SideBar isOpen={isOpen} setIsOpen={setIsOpen} categories={categories} loading={loading} />
       <div
         className={`pt-6  flex items-center xl:px-0 justify-between xl:hidden ${utilityClassName}`}
       >

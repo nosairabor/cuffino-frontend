@@ -12,6 +12,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import { FaRegUser } from "react-icons/fa";
 import { ProductServices } from "@/services/product";
+import useAuth from "@/core/zustand/auth.store";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -26,6 +27,7 @@ const DesktopNavbar = ({ textColor }) => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const searchRef = useRef(null);
+  const { loggedIn } = useAuth();
 
   const router = useRouter();
   const { getCartItemCount } = useCart();
@@ -52,7 +54,7 @@ const DesktopNavbar = ({ textColor }) => {
             <div
               className="flex items-center space-x-[13px] cursor-pointer"
               onClick={() =>
-                router.push(`/products?category=${category.categoryId}`)
+                router.push(`/shop?category=${category.categoryId}`)
               }
             >
               <h6>{category.categoryName}</h6>
@@ -158,7 +160,7 @@ const DesktopNavbar = ({ textColor }) => {
               </Link>
 
               {/* user icon */}
-              <Link href="/user-account" className="relative">
+              <Link href={loggedIn ? "/user-account" : "/login"} className="relative">
                 <div className="">
                   <FaRegUser size={24} />
                 </div>
