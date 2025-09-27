@@ -2,25 +2,35 @@
 
 import { Suspense, useEffect } from "react";
 import useAuth from "@/core/zustand/auth.store";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { ClipLoader } from "react-spinners";
 
 const DashboardLayout = ({ children }) => {
-  const { loggedIn } = useAuth();
+  const { user } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (!loggedIn) {
-      router.push("/login");
+    if (!user) {
+      router.push(`/login?from=${encodeURIComponent(pathname)}`);
     }
-  }, [loggedIn, router]);
+  }, [user, router]);
 
-  if (!loggedIn) {
+  if (!user) {
     return null;
   }
 
   return (
     <section>
-      <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center h-screen">
+            <ClipLoader color="#A86746" size={40} />
+          </div>
+        }
+      >
+        {children}
+      </Suspense>
     </section>
   );
 };

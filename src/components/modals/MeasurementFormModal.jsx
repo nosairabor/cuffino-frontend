@@ -9,6 +9,7 @@ import Button from "../button";
 import { TextError } from "../utils";
 import useCart from "@/core/zustand/cart.store";
 import { toast } from "sonner";
+import useAuth from "@/core/zustand/auth.store";
 
 const MeasurementFormModal = ({
   isVisible,
@@ -21,6 +22,7 @@ const MeasurementFormModal = ({
   onMeasurementComplete,
 }) => {
   const { addMeasurementItem } = useCart();
+  const { userId } = useAuth();
 
   const initialValues = {
     bust: "",
@@ -84,6 +86,10 @@ const MeasurementFormModal = ({
 
   const onSubmit = async (values, { setSubmitting }) => {
     try {
+      if (!userId) {
+        toast.error("Please login to add item to cart")
+        return;
+      }
       const measurementData = {
         productId: parseInt(productId),
         quantity: quantity,
@@ -113,9 +119,10 @@ const MeasurementFormModal = ({
         measurementProfileId: values.measurementProfileId || 0,
         customizations: values.customizations || [],
       };
+      const response = await CartServices.addToCart(measurementData, userId);
 
       console.log("Adding measurement data:", measurementData);
-      addMeasurementItem(measurementData);
+      // addMeasurementItem(measurementData);
       toast.success("Item with measurements added to cart!");
 
       // Notify parent component that measurement is complete
