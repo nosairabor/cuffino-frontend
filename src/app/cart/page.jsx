@@ -8,8 +8,13 @@ import { Playfair_Display } from "next/font/google";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
 import useCart from "@/core/zustand/cart.store";
+import useCheckout from "@/core/zustand/checkout.store";
 import { IoChevronBack } from "react-icons/io5";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+import useAuth from "@/core/zustand/auth.store";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -17,37 +22,59 @@ const playFair = Playfair_Display({
 });
 
 const CartPage = () => {
-  const { items, total, removeFromCart, updateQuantity } = useCart();
+  const { items, total, removeFromCart, updateQuantity, clearCart } = useCart();
+  const { initializeCheckout, processOrder, clearCheckout } = useCheckout();
+  const router = useRouter();
+  const [isProcessing, setIsProcessing] = useState(false);
+  const { loggedIn } = useAuth();
 
-  // Add some default items if cart is empty (for demo purposes)
-  useEffect(() => {
-    if (items.length === 0) {
-      // Add demo items to show the cart functionality
-      const demoItems = [
-        {
-          id: 1,
-          title: "Aso Oke Bubu",
-          price: "$16.00",
-          imageUrl: "/assets/images/ourProducts/Frame26.svg",
-          quantity: 1,
-        },
-        {
-          id: 2,
-          title: "Adire Two-piece",
-          price: "$16.00",
-          imageUrl: "/assets/images/ourProducts/Frame27.svg",
-          quantity: 1,
-        },
-      ];
-
-      demoItems.forEach((item) => {
-        useCart.getState().addToCart(item, item.quantity);
-      });
-    }
-  }, [items.length]);
+  // Removed demo items - cart should only show actual user items
 
   const handleQuantityChange = (productId, newQuantity) => {
     updateQuantity(productId, newQuantity);
+  };
+
+  const handleCheckout = async () => {
+    if (!loggedIn) {
+      toast.error("Please login to checkout");
+      router.push("/login");
+      return;
+    }
+    if (items.length === 0) {
+      toast.error("Your cart is empty");
+      return;
+    }
+
+    setIsProcessing(true);
+    try {
+      // Initialize checkout with cart items
+      initializeCheckout(items, total);
+
+      // Process the order directly
+      const result = await processOrder();
+
+      if (result.success) {
+        // Only clear cart and checkout data on successful order
+        clearCart();
+        clearCheckout();
+        toast.success("Order placed successfully!");
+
+        // Redirect to success page
+        router.push(`/checkout/success?orderId=${result.orderId}`);
+      } else {
+        // Don't clear cart on failure - keep items for retry
+        toast.error(
+          result.message || "Failed to process order. Please try again."
+        );
+        console.error("Order processing failed:", result);
+      }
+    } catch (error) {
+      console.error("Checkout error:", error);
+      // Don't clear cart on error - keep items for retry
+      toast.error("An error occurred during checkout. Please try again.");
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const formatPrice = (price) => {
@@ -61,17 +88,20 @@ const CartPage = () => {
   if (items.length === 0) {
     return (
       <div className="">
-        <div className="md:px-[100px] lg:px-[100px] linearGradientBackground  pb-12">
-          <DesktopNavbar textColor={`!text-black`} />
+        <div className=" linearGradientBackground pb-12">
+          <div className="xl:px-[100px]">
+            <DesktopNavbar textColor={`!text-black`} />
+          </div>
+          <MobileNavbar utilityClassName="px-6  md:px-9 lg:px-[100px] " />
           <Link
-            href=""
-            className="text-[33px] text-primary flex gap-x-1 items-center pt-[70px]"
+            href="/shop"
+            className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
           >
             <IoChevronBack className="font-black" />
             <p>Shop</p>
           </Link>
         </div>
-        <div className="bg-gray-50 min-h-screen flex items-center justify-center">
+        <div className="bg-gray-50 py-[90px] flex items-center justify-center">
           <div className="text-center">
             <div className="mb-6">
               <div className="mx-auto w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mb-4">
@@ -96,12 +126,14 @@ const CartPage = () => {
             <p className="text-gray-600 mb-6">
               Add some beautiful African prints to get started!
             </p>
-            <Link
-              href="/products"
-              className="bg-primary text-white px-6 py-3 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
-            >
-              Continue Shopping
-            </Link>
+            <div className="pt-4">
+              <Link
+                href="/products"
+                className="bg-primary text-white px-6 py-3  rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+              >
+                Continue Shopping
+              </Link>
+            </div>
           </div>
         </div>
         <Footer />
@@ -121,10 +153,7 @@ const CartPage = () => {
           <div>
             <h1 className="text-2xl md:text-3xl text-primary mb-2">Cart</h1>
           </div>
-          <Link
-            href="/products"
-            className="text-primary hover:underline"
-          >
+          <Link href="/products" className="text-primary hover:underline">
             Continue shopping
           </Link>
         </div>
@@ -185,7 +214,7 @@ const CartPage = () => {
                   <div className="relative w-20 h-20 rounded-md overflow-hidden">
                     <Image
                       src={item.imageUrl}
-                      alt={item.title}
+                      alt={item.title || "Product image"}
                       fill
                       className="object-cover"
                     />
@@ -268,11 +297,17 @@ const CartPage = () => {
 
         {/* Checkout Button */}
         <div className="flex justify-center">
-          <Link href="/checkout">
-            <button className="bg-primary text-white px-12 py-4 rounded-md font-semibold text-lg hover:bg-opacity-90 transition-colors">
-              Checkout
-            </button>
-          </Link>
+          <button
+            onClick={handleCheckout}
+            disabled={isProcessing || items.length === 0}
+            className={`px-12 py-4 rounded-md font-semibold text-lg transition-colors ${
+              isProcessing || items.length === 0
+                ? "bg-gray-400 text-gray-200 cursor-not-allowed"
+                : "bg-primary text-white hover:bg-opacity-90"
+            }`}
+          >
+            {isProcessing ? "Processing..." : "Checkout"}
+          </button>
         </div>
       </div>
 

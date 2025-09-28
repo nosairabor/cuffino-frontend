@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Dropdown } from "antd";
 import { useRouter } from "next/navigation";
@@ -8,7 +8,6 @@ const CustomDropdown = ({ items, placement, heading, onOpenChange }) => {
   const router = useRouter();
 
   return (
-    
     <>
       <Dropdown
         onOpenChange={onOpenChange}
@@ -18,7 +17,12 @@ const CustomDropdown = ({ items, placement, heading, onOpenChange }) => {
         buttonsRender={false}
         overlayClassName="bg-[#fff000] shadow-lg rounded-md"
       >
-        <a onClick={(e) => {e.preventDefault(), router.push(`/${heading.toLowerCase()}`)}} className=" flex cursor-pointer items-center lg:text-base xl:text-lg font-normal">
+        <a
+          onClick={(e) => {
+            e.preventDefault();
+          }}
+          className=" flex cursor-pointer items-center lg:text-base xl:text-lg font-normal"
+        >
           {heading}
           <MdArrowDropDown />
         </a>

@@ -36,7 +36,7 @@ const useAuth = create(
       },
     }),
     {
-      name: "cufino-store",
+      name: "auth-store",
       storage: typeof window !== 'undefined' 
         ? createJSONStorage(() => localStorage) // Ensure this only happens in the client
         : undefined, // Avoid localStorage access during SSR

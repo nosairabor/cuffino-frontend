@@ -29,7 +29,7 @@ export default function Login() {
 
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
 
   const initialValues = {
     username: "",
@@ -55,7 +55,8 @@ export default function Login() {
     },
     onSuccess: (data) => {
       localStorage.setItem("token", data?.data?.token);
-      useAuth.getState().setUser(data?.data?.user);
+      localStorage.setItem("userId", data?.data?.user?.userId)
+      setUser(data?.data?.user);
 
       const from = searchParams.get("from") || "/";
       router.push(from);

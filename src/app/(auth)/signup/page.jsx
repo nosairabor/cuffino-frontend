@@ -64,7 +64,7 @@ export default function Signup() {
     onSuccess: (data) => {
       setRegisterEmail(data?.data?.data?.email);
       toast.success("Verification code sent to your email");
-      router.push("/auth/verify");
+      router.push("/verify");
     },
     onError: (error) => {
       console.error("Registration failed", error);

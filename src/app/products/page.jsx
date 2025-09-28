@@ -9,6 +9,9 @@ import CustomSelect from "@/components/select";
 import { useState } from "react";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
 import ProductCard from "@/components/reusables/ProductCard";
+import { useQuery } from "@tanstack/react-query";
+import axiosInstance from "@/core/api/api";
+import { ProductServices } from "@/services/product";
 
 const filterCategories = [
   { label: "Popular", value: "popular" },
@@ -101,29 +104,45 @@ const ProductsPage = () => {
     setCurrentPage(page);
   };
 
+  const allProducts = useQuery({
+    queryKey: ["AllProducts"],
+    queryFn: async () => {
+      const { data } = await ProductServices.getAllProducts();
+      return data;
+    },
+    onSuccess: (data) => {
+      console.log("Fetched data:", data);
+      toast.success("Products fetched successfully");
+    },
+  });
+
+  const results = allProducts.data;
+
   return (
     <div className="">
-     <div className=" linearGradientBackground pb-12">
+      <div className="  linearGradientBackground pb-12">
         <div className="xl:px-[100px]">
           <DesktopNavbar textColor={`!text-black`} />
         </div>
-        <MobileNavbar utilityClassName="px-6  md:px-9 lg:px-[100px] "/>
+        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
         <Link
-          href="/shop"
+          href="/"
           className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
         >
           <IoChevronBack className="font-black" />
-          <p>Shop</p>
+          <p>Home</p>
         </Link>
       </div>
 
       {/* Sort by */}
-       <div className="pt-[40px] md:pt-[70px] flex flex-col gap-y-3 md:gap-y-0 md:flex-row md:justify-between px-6 md:px-9 lg:px-[100px] 2xl:px-[100px] text-primary">
+      <div className="pt-[40px] md:pt-[70px] flex flex-col gap-y-3 md:gap-y-0 md:flex-row md:justify-between px-6 md:px-9 lg:px-[100px] 2xl:px-[100px] text-primary">
         <div className="text-base lg:text-xl font-light ">
           Showing 1-16 of 40 products
         </div>
         <div className="flex items-center gap-x-2">
-          <p className="text-base lg:text-lg font-light pt-1 md:pt-0">Sort by:</p>
+          <p className="text-base lg:text-lg font-light pt-1 md:pt-0">
+            Sort by:
+          </p>
           <div className="">
             <CustomSelect
               placeholder="Featured"
@@ -134,13 +153,12 @@ const ProductsPage = () => {
         </div>
       </div>
 
-
       {/* products */}
       <div className="w-full pt-7 md:px-9 lg:px-[100px] 2xl:px-[100px]">
         <div className=" flex flex-col justify-center items-center">
           <div className="w-full px-6 md:px-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
-            {ourProducts.map((item) => (
-              <ProductCard key={item.id} product={item} />
+            {results?.map((item) => (
+              <ProductCard key={item.productId} product={item} />
             ))}
           </div>
         </div>
