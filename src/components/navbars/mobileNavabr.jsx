@@ -13,14 +13,20 @@ import { FaRegUser } from "react-icons/fa6";
 import { IoSearch } from "react-icons/io5";
 import { ProductServices } from "@/services/product";
 import { useRouter } from "next/navigation";
+import useAuth from "@/core/zustand/auth.store";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair_display",
 });
 
-const MobileNavbar = ({ utilityClassName }) => {
+const MobileNavbar = ({
+  utilityClassName,
+  isAuthPage = false,
+  isLogoBlack = true,
+}) => {
   const { getCartItemCount } = useCart();
+  const { loggedIn } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [categories, setCategories] = useState([]);
@@ -62,21 +68,49 @@ const MobileNavbar = ({ utilityClassName }) => {
 
   return (
     <>
-      <SideBar isOpen={isOpen} setIsOpen={setIsOpen} categories={categories} loading={loading} />
+      <SideBar
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        categories={categories}
+        loading={loading}
+      />
       <div
         className={`pt-6  flex items-center xl:px-0 justify-between xl:hidden ${utilityClassName}`}
       >
         <div className="">
           <Link href={`/`}>
             <div
-              className={`${playFair.className} leading-[5px]  flex flex-col items-start `}
+              className={`${playFair.className} flex flex-col items-center `}
             >
-              <p className="uppercase text-xl md:text-2xl font-medium">
-                CUFFINO
-              </p>
-              <p className="italic text-[9px] font-normal">
-                Custom Fit for Now
-              </p>
+              {isLogoBlack ? (
+                <div className="flex items-center">
+                  <Image
+                    src="/assets/logo/black-logo.svg"
+                    alt="Cuffino"
+                    className={`w-full h-[30px]`}
+                    width={0}
+                    height={0}
+                  />
+                </div>
+              ) : (
+                <div className="flex items-center">
+                  <Image
+                    src="/assets/logo/white-logo.svg"
+                    alt="Cuffino"
+                    className={`w-full h-[30px]`}
+                    width={0}
+                    height={0}
+                  />
+                </div>
+              )}
+              <div className="flex flex-col items-start gap-0.5">
+                <p className="uppercase text-xl md:text-2xl font-medium">
+                  CUFFINO
+                </p>
+                <p className="italic text-[9px] font-normal -mt-1">
+                  Custom Fit for Now
+                </p>
+              </div>
             </div>
           </Link>
         </div>
@@ -86,19 +120,26 @@ const MobileNavbar = ({ utilityClassName }) => {
             <IoSearch className="text-xl md:text-2xl" />
           </Link> */}
 
-          <Link href="/cart" className=" relative">
-            <FiShoppingCart className="text-xl md:text-2xl" />
-            {count > 0 && (
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                {count}
-              </span>
-            )}
-          </Link>
-          <Link href="/user-account" className="relative">
-            <div className="">
-              <FaRegUser className="text-xl md:text-2xl"/>
-            </div>
-          </Link>
+          <div
+            className={`${isAuthPage ? "hidden" : "flex"} items-center gap-x-4`}
+          >
+            <Link href="/cart" className=" relative">
+              <FiShoppingCart className="text-xl md:text-2xl" />
+              {count > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {count}
+                </span>
+              )}
+            </Link>
+            <Link
+              href={loggedIn ? "/user-account" : "/login"}
+              className="relative"
+            >
+              <div className="">
+                <FaRegUser className="text-xl md:text-2xl" />
+              </div>
+            </Link>
+          </div>
 
           <div className="">
             <div

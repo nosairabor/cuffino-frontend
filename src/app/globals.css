@@ -2,9 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* .hero-bg-position {
-  background-position-y: -100px;
-} */
+/* i used it in the login page and signup page */
+.hero-bg-position {
+  background-position-y: 30px;
+} 
 
 
 

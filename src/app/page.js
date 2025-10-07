@@ -186,7 +186,7 @@ export default function Home() {
   return (
     <div className="">
       <div className=" relative lg:px-[100px] lg:px-[100px] 2xl:px-[100px] xl:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
-        <DesktopNavbar />
+        <DesktopNavbar isLogoBlack={false}/>
 
         {/* hero */}
         <div className=" hidden xl:flex flex-col items-center justify-center h-full -mt-[100px] gap-y-12">
