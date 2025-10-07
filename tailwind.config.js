@@ -10,6 +10,7 @@ module.exports = {
       },
        backgroundImage:{
         "hero":"url('/assets/images/hero-bg.svg')",
+        "auth-bg":"url('/assets/images/auth/auth-bg.png')",
         // "hero-mobile":"url('/images/hero-mobile-background.svg')",
         // "minting":"url('/images/minting-bg.svg')",
       },

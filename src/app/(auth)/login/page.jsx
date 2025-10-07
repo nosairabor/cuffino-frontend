@@ -17,6 +17,8 @@ import { useRouter } from "next/navigation";
 import useAuth from "@/core/zustand/auth.store";
 import { useSearchParams } from "next/navigation";
 import { Playfair_Display } from "next/font/google";
+import DesktopNavbar from "@/components/navbars/desktopNavbar";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -55,7 +57,7 @@ export default function Login() {
     },
     onSuccess: (data) => {
       localStorage.setItem("token", data?.data?.token);
-      localStorage.setItem("userId", data?.data?.user?.userId)
+      localStorage.setItem("userId", data?.data?.user?.userId);
       setUser(data?.data?.user);
 
       const from = searchParams.get("from") || "/";
@@ -76,35 +78,27 @@ export default function Login() {
 
   return (
     <>
-      <section className="md:h-screen py-36 flex items-center  justify-center bg-[#3A2D28]/10 h-screen bg-center bg-no-repeat bg-cover">
-        <div className="relative overflow-hidden rounded-md shadow bg-white w-full md:w-fit mx-6 md:mx-0">
-          <div className="grid md:grid-cols-2 grid-cols-1 items-center">
-            <div className="relative hidden md:block md:shrink-0">
-              <Image
-                src="/images/login.jpg"
-                width={0}
-                height={0}
-                sizes="100vw"
-                style={{ width: "100%", height: "auto" }}
-                className="lg:h-full h-full w-full object-cover md:h-[34rem]"
-                alt=""
-              />
-            </div>
+      <div className="bg-primary min-h-screen bg-center bg-no-repeat bg-cover">
+        <div className="pb-12">
+          <div className="xl:px-[100px]">
+            <DesktopNavbar
+              textColor={`!text-white`}
+              isLogoBlack={false}
+              isAuthPage={true}
+            />
+          </div>
+          <MobileNavbar utilityClassName="px-6  md:px-9 lg:px-[100px] " />
+        </div>
 
-            <div className="p-8 lg:px-20">
+        <section className="pt-9 pb-36 flex items-center justify-center ">
+          <div className="flex items-center justify-center bg-auth-bg bg-center hero-bg-position bg-no-repeat rounded-[14px] shadow bg-white w-full mx-4 md:mx-12 lg:mx-[250px]">
+            <div className="w-full px-4 md:px-8 py-[70px] lg:px-20">
               {/* logo */}
-              <div
-                className={`${playFair.className} flex items-center justify-center translate-y-2 lg:translate-y-10`}
-              >
-                <p className="uppercase text-2xl lg:text-3xl font-medium">
-                  <Link href="/">
-                    CUFFINO
-                  </Link>
-                  
-                </p>
+              <div className={`text-primary text-center text-3xl pb-10`}>
+                Login
               </div>
 
-              <div className="lg:py-20 py-8">
+              <div className="">
                 <Formik
                   initialValues={initialValues}
                   validationSchema={validationSchema}
@@ -112,127 +106,122 @@ export default function Login() {
                 >
                   {(formik) => {
                     return (
-                      <Form className="space-y-[20px]">
+                      <Form className="space-y-[20px] ">
                         <div>
+                          <p className="text-base md:text-lg pb-1 font-normal">
+                            Username: <span className="text-red-500">*</span>
+                          </p>
                           <FormikControl
                             control="input"
                             type="text"
-                            label="Username"
+                            label=""
                             name="username"
-                            placeholder="Please enter your username"
-                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                            placeholder=""
+                            className=" !w-full"
                           />
                         </div>
 
                         <div>
+                          <p className="text-base md:text-lg pb-1 font-normal">
+                            Password: <span className="text-red-500">*</span>
+                          </p>
                           <FormikControl
                             control="input"
                             type="password"
-                            label="Password"
+                            label=""
                             name="password"
-                            placeholder="Please enter your password"
-                            className="!min-w-[250px] lg:!min-w-[30px] w-full"
+                            placeholder=""
+                            className=" !w-full"
                           />
+                        </div>
+                        <div className="font-light -translate-y-2">
+                          <p className="text-sm ">
+                            Don't have an account yet?{" "}
+                            <span>
+                              <Link
+                                href="/signup"
+                                className="text-primary underline"
+                              >
+                                Sign Up
+                              </Link>
+                            </span>
+                          </p>
                         </div>
 
                         {errorMessage && <TextError>{errorMessage}</TextError>}
-                        <div className="flex !pt-1 md:!pt-0 sharp-sans justify-between items-center">
-                          <div className="gap-x-2 flex items-center">
-                            <input
-                              type="checkbox"
-                              id="rememberMe"
-                              className="hidden"
-                              name="rememberMe"
-                              onChange={formik.handleChange}
-                              onBlur={formik.handleBlur}
-                              checked={formik.values.rememberMe}
-                            />
-                            <label
-                              htmlFor="rememberMe"
-                              className={`w-[15px] h-[15px] lg:w-[18px] lg:h-[18px] flex items-center justify-center border border-gray-300 rounded cursor-pointer ${
-                                formik.values.rememberMe
-                                  ? "bg-[#A86746] border-0"
-                                  : "bg-white"
-                              }`}
+                        {/* <div className="flex !pt-1 md:!pt-0 sharp-sans justify-between items-center">
+                       <div className="gap-x-2 flex items-center">
+                         <input
+                           type="checkbox"
+                           id="rememberMe"
+                           className="hidden"
+                           name="rememberMe"
+                           onChange={formik.handleChange}
+                           onBlur={formik.handleBlur}
+                           checked={formik.values.rememberMe}
+                         />
+                         <label
+                           htmlFor="rememberMe"
+                           className={`w-[15px] h-[15px] lg:w-[18px] lg:h-[18px] flex items-center justify-center border border-gray-300 rounded cursor-pointer ${
+                             formik.values.rememberMe
+                               ? "bg-[#A86746] border-0"
+                               : "bg-white"
+                           }`}
+                         >
+                           {formik.values.rememberMe && (
+                             <svg
+                               className="w-3 h-3 text-white"
+                               xmlns="http://www.w3.org/2000/svg"
+                               fill="none"
+                               viewBox="0 0 24 24"
+                               stroke="currentColor"
+                               strokeWidth={4}
+                             >
+                               <path
+                                 strokeLinecap="round"
+                                 strokeLinejoin="round"
+                                 d="M5 13l4 4L19 7"
+                               />
+                             </svg>
+                           )}
+                         </label>
+                         <label
+                           htmlFor="rememberMe"
+                           className="text-[#6b7280] font-[400] text-sm lg:text-base"
+                         >
+                           Remember Me
+                         </label>
+                       </div>
+                       <Link
+                         href={"/auth/forgot-password"}
+                         className="text-sm text-primary rounded sharp-sans-bold"
+                       >
+                         Forgot Password?
+                       </Link>
+                     </div> */}
+
+                        <div className=" flex justify-center pt-8">
+                          <div className="w-full !max-w-[600px]">
+                            <Button
+                              className="bg-[#A86746] text-white rounded-lg !text-base"
+                              type="submit"
+                              disable={mutation.isLoading || !formik.isValid}
+                              loading={mutation.isLoading}
                             >
-                              {formik.values.rememberMe && (
-                                <svg
-                                  className="w-3 h-3 text-white"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  fill="none"
-                                  viewBox="0 0 24 24"
-                                  stroke="currentColor"
-                                  strokeWidth={4}
-                                >
-                                  <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    d="M5 13l4 4L19 7"
-                                  />
-                                </svg>
-                              )}
-                            </label>
-                            <label
-                              htmlFor="rememberMe"
-                              className="text-[#6b7280] font-[400] text-sm lg:text-base"
-                            >
-                              Remember Me
-                            </label>
+                              {formik.isSubmitting ? "Login" : "Login"}
+                            </Button>
                           </div>
-                          <Link
-                            href={"/auth/forgot-password"}
-                            className="text-sm text-primary rounded sharp-sans-bold"
-                          >
-                            Forgot Password?
-                          </Link>
-                        </div>
-
-                        <div className="">
-                          <Button
-                            className="bg-[#A86746] text-white rounded-lg"
-                            type="submit"
-                            disable={mutation.isLoading || !formik.isValid}
-                            loading={mutation.isLoading}
-                          >
-                            {formik.isSubmitting ? "Sign In" : "Sign In"}
-                          </Button>
-                        </div>
-
-                        <div className="text-center">
-                          <span className="text-slate-400 me-2 text-sm lg:text-base">
-                            Don't have an account ?
-                          </span>
-                          <Link
-                            href="/signup"
-                            className="text-primary font-medium md:font-bold text-sm lg:text-base"
-                          >
-                            Sign Up
-                          </Link>
                         </div>
                       </Form>
                     );
                   }}
                 </Formik>
               </div>
-
-              {/* <div className="text-center">
-                    <p className="mb-0 text-slate-400">
-                      © {new Date().getFullYear()} Cufino. Develop with{" "}
-                      <i className="mdi mdi-heart text-red-600"></i> by{" "}
-                      <Link
-                        href="https://shreethemes.in/"
-                        target="_blank"
-                        className="text-reset"
-                      >
-                        Shreethemes
-                      </Link>
-                      .
-                    </p>
-                  </div> */}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
+
       {/* <Switcher /> */}
       <BackToHome />
     </>
