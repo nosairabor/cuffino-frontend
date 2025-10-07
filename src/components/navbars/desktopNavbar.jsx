@@ -19,7 +19,12 @@ const playFair = Playfair_Display({
   variable: "--font-playfair_display",
 });
 
-const DesktopNavbar = ({ textColor }) => {
+const DesktopNavbar = ({
+  isLogoBlack = true,
+  textColor,
+  isAuthPage = false,
+}) => {
+  
   const [mounted, setMounted] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [search, setSearch] = useState("");
@@ -100,21 +105,41 @@ const DesktopNavbar = ({ textColor }) => {
         >
           <Link href={`/`}>
             <div
-              className={`${playFair.className} flex flex-col items-start gap-2`}
+              className={`${playFair.className} flex flex-col items-center`}
             >
-              <p className="uppercase text-3xl font-medium">CUFFINO</p>
-              <p className="italic text-xs font-normal -mt-1">
-                Custom Fit for Now
-              </p>
+              {isLogoBlack ? (
+                <div className="flex items-center">
+                  <Image
+                    src="/assets/logo/black-logo.svg"
+                    alt="Cuffino"
+                    className={`w-full h-[40px]`}
+                    width={0}
+                    height={0}
+                  />
+                </div>
+              ) : (
+                <div className="flex items-center">
+                  <Image
+                    src="/assets/logo/white-logo.svg"
+                    alt="Cuffino"
+                    className={`w-full h-[40px]`}
+                    width={0}
+                    height={0}
+                  />
+                </div>
+              )}
+              <div className="flex flex-col items-start gap-2">
+                <p className="uppercase text-3xl font-medium">CUFFINO</p>
+                <p className="italic text-xs font-normal -mt-1">
+                  Custom Fit for Now
+                </p>
+              </div>
             </div>
           </Link>
 
           <div className=" xl:ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
             <div className={isActive("collection")}>
-              <CustomDropdown
-                items={categories}
-                heading={"Collection"}
-              />
+              <CustomDropdown items={categories} heading={"Collection"} />
             </div>
             {/* <div className={`font-normal text-lg ${isActive("shop")}`}>
               <Link href="/shop">Shop</Link>
@@ -125,14 +150,18 @@ const DesktopNavbar = ({ textColor }) => {
             <div className={`font-normal text-lg ${isActive("sales")}`}>
               <Link href="">Sales</Link>
             </div>
-            <div className={`font-normal text-lg ${isActive("pages")}`}>
+            {/* <div className={`font-normal text-lg ${isActive("pages")}`}>
               <Link href="">Pages</Link>
-            </div>
-            <div className={`font-normal text-lg ${isActive("contact")}`}>
-              <Link href="/contact">Contact Us</Link>
+            </div> */}
+            <div className={`font-normal text-lg ${isActive("aboutus")}`}>
+              <Link href="/aboutus">About Us</Link>
             </div>
 
-            <div className="pl-12 flex items-center gap-4">
+            <div
+              className={`pl-12 ${
+                isAuthPage ? "hidden" : "flex"
+              } items-center gap-4`}
+            >
               {/* Search Icon */}
               <button
                 onClick={() => {
@@ -160,7 +189,10 @@ const DesktopNavbar = ({ textColor }) => {
               </Link>
 
               {/* user icon */}
-              <Link href={loggedIn ? "/user-account" : "/login"} className="relative">
+              <Link
+                href={loggedIn ? "/user-account" : "/login"}
+                className="relative"
+              >
                 <div className="">
                   <FaRegUser size={24} />
                 </div>

@@ -30,8 +30,8 @@ const navs = [
   },
   {
     id: 4,
-    title: "Contact",
-    link: "/contact",
+    title: "About Us",
+    link: "/aboutus",
   },
 ];
 

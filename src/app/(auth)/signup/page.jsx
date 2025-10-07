@@ -17,7 +17,8 @@ import useAuth from "@/core/zustand/auth.store";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Playfair_Display } from "next/font/google";
-
+import DesktopNavbar from "@/components/navbars/desktopNavbar";
+import MobileNavbar from "@/components/navbars/mobileNavabr";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -76,35 +77,31 @@ export default function Signup() {
 
   return (
     <>
-      <section className="md:h-screen py-36 flex items-center  justify-center bg-[#3A2D28]/10  bg-center bg-no-repeat bg-cover">
-        <div className="relative overflow-hidden rounded-md shadow bg-white w-full md:w-fit mx-6 md:mx-0">
-          <div className="grid md:grid-cols-2 grid-cols-1 items-center">
-            <div className="relative hidden md:block md:shrink-0">
-              <Image
-                src="/images/signup.jpg"
-                width={0}
-                height={0}
-                sizes="100vw"
-                style={{ width: "100%", height: "auto" }}
-                className="lg:h-full h-full w-full object-cover md:h-[34rem]"
-                alt=""
-              />
-            </div>
+      <div className="bg-primary min-h-screen bg-center bg-no-repeat bg-cover">
+        <div className="pb-12">
+          <div className="xl:px-[100px]">
+            <DesktopNavbar
+              textColor={`!text-white`}
+              isLogoBlack={false}
+              isAuthPage={true}
+            />
+          </div>
+          <MobileNavbar
+            utilityClassName="px-6  md:px-9 lg:px-[100px] text-white"
+            isAuthPage={true}
+            isLogoBlack={false}
+          />
+        </div>
 
-            <div className="p-8 lg:px-20">
+        <section className="pt-9 pb-36 flex items-center justify-center ">
+          <div className="flex items-center justify-center bg-auth-bg bg-center  bg-no-repeat rounded-[14px] shadow bg-white w-full mx-4 md:mx-12 lg:mx-[250px]">
+            <div className="w-full px-4 md:px-8 py-[70px] lg:px-20">
               {/* logo */}
-              <div
-                className={`${playFair.className} flex items-center justify-center translate-y-2 lg:translate-y-10`}
-              >
-                <p className="uppercase text-2xl lg:text-3xl font-medium">
-                  <Link href="/">
-                    CUFFINO
-                  </Link>
-                  
-                </p>
+              <div className={`text-primary text-center text-3xl pb-10`}>
+                Sign Up
               </div>
 
-              <div className="lg:py-20 py-8 h-auto">
+              <div className="">
                 <Formik
                   initialValues={initialValues}
                   validationSchema={validationSchema}
@@ -112,118 +109,104 @@ export default function Signup() {
                 >
                   {(formik) => {
                     return (
-                      <Form className="space-y-[20px]">
+                      <Form className="space-y-[20px] ">
                         <div>
+                          <p className="text-base md:text-lg pb-1 font-normal">
+                            Username: <span className="text-red-500">*</span>
+                          </p>
                           <FormikControl
                             control="input"
                             type="text"
-                            label="Username"
+                            label=""
                             name="username"
-                            placeholder="Harry"
-                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                            placeholder=""
+                            className=" !w-full"
                           />
                         </div>
+
                         <div>
+                          <p className="text-base md:text-lg pb-1 font-normal">
+                            Email Address:{" "}
+                            <span className="text-red-500">*</span>
+                          </p>
                           <FormikControl
                             control="input"
                             type="email"
-                            label="Email Address"
+                            label=""
                             name="email"
-                            placeholder="name@example.com"
-                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                            placeholder=""
+                            className=" !w-full"
                           />
                         </div>
-                        {/* <div>
-                              <FormikControl
-                                control="input"
-                                type="text"
-                                label="Company Name"
-                                name="companyName"
-                                placeholder="Harry"
-                                className="!min-w-[250px] lg:!min-w-[295px] w-full"
-                              />
-                            </div> */}
+
                         <div>
+                          <p className="text-base md:text-lg pb-1 font-normal">
+                            Address: <span className="text-red-500">*</span>
+                          </p>
                           <FormikControl
                             control="input"
                             type="text"
-                            label="Address"
+                            label=""
                             name="address"
-                            placeholder="Harry"
-                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                            placeholder=""
+                            className=" !w-full"
                           />
                         </div>
 
                         <div>
+                          <p className="text-base md:text-lg pb-1 font-normal">
+                            Password: <span className="text-red-500">*</span>
+                          </p>
                           <FormikControl
                             control="input"
                             type="password"
-                            label="Password"
+                            label=""
                             name="password"
-                            placeholder="Password"
-                            className="!min-w-[250px] lg:!min-w-[390px] w-full"
+                            placeholder=""
+                            className=" !w-full"
                           />
                         </div>
 
-                        <div className="flex items-center w-full mb-0">
-                          <FormikControl
-                            control="checkbox"
-                            label="I Accept Terms And Condition"
-                            name="acceptTerms"
-                            className="form-checkbox rounded border-gray-100 dark:border-gray-800 text-orange-500 focus:border-orange-300 focus:ring focus:ring-offset-0 focus:ring-orange-200 focus:ring-opacity-50 me-2"
-                          />
+                        <div className="font-light -translate-y-2">
+                          <p className="text-sm ">
+                            Already have an account?{" "}
+                            <span>
+                              <Link
+                                href="/login"
+                                className="text-primary underline"
+                              >
+                                Sign In
+                              </Link>
+                            </span>
+                          </p>
                         </div>
 
                         {errorMessage && <TextError>{errorMessage}</TextError>}
 
-                        <div className="">
-                          <Button
-                            className="bg-[#A86746] text-white rounded-lg"
-                            type="submit"
-                            disable={mutation.isLoading || !formik.isValid}
-                            loading={mutation.isLoading}
-                          >
-                            {formik.isSubmitting ? "Register" : "Register"}
-                          </Button>
-                        </div>
-
-                        <div className="text-center">
-                          <span className="text-slate-400 me-2 text-sm md:text-base">
-                            Already have an account ?
-                          </span>
-                          <Link
-                            href="/login"
-                            className="text-primary font-medium md:font-bold inline-block text-sm md:text-base"
-                          >
-                            Sign in
-                          </Link>
+                        <div className=" flex justify-center pt-8">
+                          <div className="w-full !max-w-[600px]">
+                            <Button
+                              className="bg-[#A86746] text-white rounded-lg !text-base"
+                              type="submit"
+                              disable={mutation.isLoading || !formik.isValid}
+                              loading={mutation.isLoading}
+                            >
+                              {formik.isSubmitting ? "Register" : "Register"}
+                            </Button>
+                          </div>
                         </div>
                       </Form>
                     );
                   }}
                 </Formik>
               </div>
-
-              {/* <div className="text-center">
-                    <p className="mb-0 text-slate-400">
-                      © {new Date().getFullYear()} Cufino. Develop with{" "}
-                      <i className="mdi mdi-heart text-red-600"></i> by{" "}
-                      <Link
-                        href="https://shreethemes.in/"
-                        target="_blank"
-                        className="text-reset"
-                      >
-                        Shreethemes
-                      </Link>
-                      .
-                    </p>
-                  </div> */}
             </div>
           </div>
-        </div>
-      </section>
-      <BackToHome />
+        </section>
+      </div>
+
       {/* <Switcher /> */}
+      <BackToHome />
     </>
   );
 }
