@@ -105,7 +105,7 @@ const DesktopNavbar = ({
         >
           <Link href={`/`}>
             <div
-              className={`${playFair.className} flex flex-col items-center gap-2`}
+              className={`${playFair.className} flex flex-col items-center`}
             >
               {isLogoBlack ? (
                 <div className="flex items-center">
@@ -150,11 +150,11 @@ const DesktopNavbar = ({
             <div className={`font-normal text-lg ${isActive("sales")}`}>
               <Link href="">Sales</Link>
             </div>
-            <div className={`font-normal text-lg ${isActive("pages")}`}>
+            {/* <div className={`font-normal text-lg ${isActive("pages")}`}>
               <Link href="">Pages</Link>
-            </div>
-            <div className={`font-normal text-lg ${isActive("contact")}`}>
-              <Link href="/contact">Contact Us</Link>
+            </div> */}
+            <div className={`font-normal text-lg ${isActive("aboutus")}`}>
+              <Link href="/aboutus">About Us</Link>
             </div>
 
             <div

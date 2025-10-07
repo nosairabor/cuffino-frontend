@@ -97,6 +97,32 @@ export default function Usertab() {
 
               <li
                 className={`navbar-item account-menu ms-0 ${
+                  pathname === "/user-profile" ? "active" : ""
+                }`}
+              >
+                <Link
+                  href="/user-profile"
+                  className={`navbar-link flex items-center py-2 rounded ${
+                    pathname === "/user-profile"
+                      ? "text-primary"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  <span className="me-2 mb-0">
+                    <FiUser
+                      className={`size-4 ${
+                        pathname === "/user-profile"
+                          ? "text-primary"
+                          : "text-gray-600"
+                      }`}
+                    ></FiUser>
+                  </span>
+                  <h6 className="mb-0 font-medium">Profile</h6>
+                </Link>
+              </li>
+
+              <li
+                className={`navbar-item account-menu ms-0 ${
                   pathname === "/user-billing" ? "active" : ""
                 }`}
               >

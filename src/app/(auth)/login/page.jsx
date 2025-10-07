@@ -87,12 +87,16 @@ export default function Login() {
               isAuthPage={true}
             />
           </div>
-          <MobileNavbar utilityClassName="px-6  md:px-9 lg:px-[100px] " />
+          <MobileNavbar
+            utilityClassName="px-6  md:px-9 lg:px-[100px] text-white"
+            isAuthPage={true}
+            isLogoBlack={false}
+          />
         </div>
 
         <section className="pt-9 pb-36 flex items-center justify-center ">
           <div className="flex items-center justify-center bg-auth-bg bg-center hero-bg-position bg-no-repeat rounded-[14px] shadow bg-white w-full mx-4 md:mx-12 lg:mx-[250px]">
-            <div className="w-full px-4 md:px-8 py-[70px] lg:px-20">
+            <div className="w-full px-5 md:px-8 py-[70px] lg:px-20">
               {/* logo */}
               <div className={`text-primary text-center text-3xl pb-10`}>
                 Login

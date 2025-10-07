@@ -86,7 +86,11 @@ export default function Signup() {
               isAuthPage={true}
             />
           </div>
-          <MobileNavbar utilityClassName="px-6  md:px-9 lg:px-[100px] " />
+          <MobileNavbar
+            utilityClassName="px-6  md:px-9 lg:px-[100px] text-white"
+            isAuthPage={true}
+            isLogoBlack={false}
+          />
         </div>
 
         <section className="pt-9 pb-36 flex items-center justify-center ">
