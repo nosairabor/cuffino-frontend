@@ -56,7 +56,7 @@ export default function AboutUs() {
           </h2>
 
           {/* Description */}
-          <p className="text-base font-light md:text-lg text-justify  pt-6">
+          <p className="text-base  md:text-lg text-justify  pt-6">
             Cuffino is a fashion e-commerce platform where you can order
             custom-made African prints/clothes. The prints are expertly crafted
             and sewn in Nigeria and shipped to you, in the US. Our team ensures
