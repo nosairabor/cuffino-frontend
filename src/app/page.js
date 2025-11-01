@@ -16,6 +16,8 @@ import SearchIcon from "@/components/reusables/searchIcon";
 import { useRef } from "react";
 import useUtility from "@/core/zustand/utility";
 import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import { ProductServices } from "@/services/product";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -183,10 +185,20 @@ export default function Home() {
     return () => window.removeEventListener("resize", updatePlaceholder);
   }, []);
 
+  const getAllProducts = useQuery({
+    queryKey: ["all_products"],
+    queryFn: async () => {
+      const response = await ProductServices.getAllProducts();
+      return response.data;
+    },
+  });
+  const allProducts = getAllProducts?.data;
+  console.log("all products are", allProducts);
+
   return (
     <div className="">
       <div className=" relative lg:px-[100px] lg:px-[100px] 2xl:px-[100px] xl:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
-        <DesktopNavbar isLogoBlack={false}/>
+        <DesktopNavbar isLogoBlack={false} />
 
         {/* hero */}
         <div className=" hidden xl:flex flex-col items-center justify-center h-full -mt-[100px] gap-y-12">
@@ -385,8 +397,8 @@ export default function Home() {
             At Cuffino, we offer you authentic African prints sewn just for you
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
-            {ourProducts.map((item) => (
-              <ProductCard key={item.id} product={item} />
+            {allProducts?.map((item) => (
+              <ProductCard key={item?.productId} product={item} />
             ))}
           </div>
         </div>

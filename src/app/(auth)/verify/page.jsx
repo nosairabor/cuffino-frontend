@@ -42,7 +42,7 @@ export default function VerifyUser() {
     onSuccess: (data) => {
       setIsWrongOtp(false);
       toast.success("Verification Success, Please login");
-      router.push("/auth/login");
+      router.push("/login");
     },
     onError: (error) => {
       setIsWrongOtp(true);
