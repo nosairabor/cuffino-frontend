@@ -94,10 +94,10 @@ const MeasurementFormModal = ({
       const measurementData = {
         productId: parseInt(productId),
         quantity: quantity,
-        price: productPrice,
+        // price: productPrice,
         // UI display properties (not sent in API payload)
-        productName: productName,
-        productImage: productImage,
+        // productName: productName,
+        // productImage: productImage,
         measurement: {
           bust: parseFloat(values.bust) || 0,
           waist: parseFloat(values.waist) || 0,
@@ -117,7 +117,7 @@ const MeasurementFormModal = ({
             additionalProp3: values.additionalProp3 || "",
           },
         },
-        measurementProfileId: values.measurementProfileId || 0,
+        measurementId: values.measurementProfileId || 0,
         customizations: values.customizations || [],
       };
       const response = await CartServices.addToCart(
