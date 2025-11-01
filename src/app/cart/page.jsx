@@ -26,7 +26,7 @@ const CartPage = () => {
   const { initializeCheckout, processOrder, clearCheckout } = useCheckout();
   const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
-  const { loggedIn } = useAuth();
+  const { user } = useAuth();
 
   // Removed demo items - cart should only show actual user items
 
@@ -35,7 +35,7 @@ const CartPage = () => {
   };
 
   const handleCheckout = async () => {
-    if (!loggedIn) {
+    if (!user) {
       toast.error("Please login to checkout");
       router.push("/login");
       return;

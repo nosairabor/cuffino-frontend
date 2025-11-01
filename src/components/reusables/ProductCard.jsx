@@ -7,8 +7,10 @@ import { toast } from "sonner";
 const ProductCard = ({ product, utilityClassName }) => {
   const { productId, id, name, price, images = [], imageUrl } = product || {};
 
-  const imageUrlLink = imageUrl || images[0]?.imageUrl || "/placeholder.png";
+  const imageUrlLink = images[0]?.imageUrl || imageUrl || "/placeholder.png";
   const prdId = productId || id;
+
+  console.log("image is", imageUrlLink);
 
   const { addToCart } = useCart();
 

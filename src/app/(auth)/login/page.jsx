@@ -50,22 +50,27 @@ export default function Login() {
 
   const mutation = useMutation({
     mutationFn: async (values) => {
-      return AuthServices.login_user({
+      const response = await AuthServices.login_user({
         username: values.username,
         password: values.password,
       });
+      return response.data;
     },
     onSuccess: (data) => {
-      localStorage.setItem("token", data?.data?.token);
-      localStorage.setItem("userId", data?.data?.user?.userId);
-      setUser(data?.data?.user);
+      localStorage.setItem("token", data?.token);
+      localStorage.setItem("userId", data?.user?.userId);
+      setUser(data?.user);
 
       const from = searchParams.get("from") || "/";
       router.push(from);
     },
     onError: (error) => {
-      console.error("Login failed", error);
-      setErrorMessage(error?.data?.message ?? "An unexpected error occurred");
+      const errorMessage =
+        error?.response?.data?.message ||
+        error?.message ||
+        "An unexpected error occurred";
+
+      setErrorMessage(errorMessage);
     },
   });
 
