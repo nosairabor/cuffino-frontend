@@ -58,26 +58,12 @@ const DesktopNavbar = ({
             <div
               className="flex items-center space-x-[13px] cursor-pointer"
               onClick={() =>
-                router.push(`/shop?category=${category.categoryId}`)
+                router.push(`/shop?category=${category.categoryName}`)
               }
             >
               <h6>{category.categoryName}</h6>
             </div>
           ),
-          children: [
-            {
-              key: `${category.categoryId}-1`,
-              label: "Description",
-            },
-            {
-              key: `${category.categoryId}-2`,
-              label: "Care Instruction",
-            },
-            {
-              key: `${category.categoryId}-3`,
-              label: "Information",
-            },
-          ],
         }));
 
         setCategories(collectionItems);

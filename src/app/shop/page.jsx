@@ -115,7 +115,7 @@ const Shop = () => {
     queryFn: async () => {
       console.log("Fetching with search:", search);
       const { data } = await ProductServices.searchProducts({
-        search,
+        name: search,
         category,
       });
       return data;
