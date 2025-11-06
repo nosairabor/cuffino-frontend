@@ -2,10 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import DesktopNavbar from "@/components/navbars/desktopNavbar";
-import MobileNavbar from "@/components/navbars/mobileNavabr";
-import { IoChevronBack } from "react-icons/io5";
-import Usertab from "@/components/reusables/user-tab";
 
 // import { paymentMethod } from "@/app/data/data";
 
@@ -32,60 +28,40 @@ import { FiTrash2 } from "react-icons/fi";
 
 export default function UserPayment() {
   return (
-    <div className="">
-      <div className="linearGradientBackground pb-12">
-        <div className="xl:px-[100px]">
-          <DesktopNavbar textColor={`!text-black`} />
+    <>
+      <div className="rounded-md shadow bg-white">
+        <div className="p-6 md:flex justify-between items-center border-b border-gray-200">
+          <div className="mb-4 md:mb-0">
+            <h5 className="text-xl font-semibold">Current Plan</h5>
+          </div>
+          <Link
+            href=""
+            className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center bg-primary text-white rounded-md"
+          >
+            Switch to Annual Plan
+          </Link>
         </div>
-        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
-        <Link
-          href="/"
-          className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
-        >
-          <IoChevronBack className="font-black" />
-          <p>Payment</p>
-        </Link>
+
+        <div className="p-6">
+          <h5 className="text-2xl font-semibold">$18/Monthly</h5>
+          <p className="text-gray-500 mt-2">
+            Your next monthly charge of $18 will be applied to your primary
+            payment method on July 20, 2022.
+          </p>
+        </div>
       </div>
 
-      <section className="relative lg:pb-24 pb-16">
-        <div className="md:px-[120px] relative pt-[40px] md:pt-[70px]">
-          <div className="md:flex md:gap-x-12">
-            <Usertab />
+      <div className="rounded-md shadow bg-white mt-6">
+        <div className="p-6 border-b border-gray-200">
+          <h5 className="text-xl font-semibold">Payment Methods</h5>
+          <p className="text-gray-500 mt-2">
+            Primary payment method is used by default
+          </p>
+        </div>
 
-            <div className="lg:w-3/4 md:w-2/3 md:px-3 mt-6 md:mt-0">
-              <div className="rounded-md shadow bg-white">
-                <div className="p-6 md:flex justify-between items-center border-b border-gray-200">
-                  <div className="mb-4 md:mb-0">
-                    <h5 className="text-xl font-semibold">Current Plan</h5>
-                  </div>
-                  <Link
-                    href=""
-                    className="py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center bg-primary text-white rounded-md"
-                  >
-                    Switch to Annual Plan
-                  </Link>
-                </div>
-
-                <div className="p-6">
-                  <h5 className="text-2xl font-semibold">$18/Monthly</h5>
-                  <p className="text-gray-500 mt-2">
-                    Your next monthly charge of $18 will be applied to your
-                    primary payment method on July 20, 2022.
-                  </p>
-                </div>
-              </div>
-
-              <div className="rounded-md shadow bg-white mt-6">
-                <div className="p-6 border-b border-gray-200">
-                  <h5 className="text-xl font-semibold">Payment Methods</h5>
-                  <p className="text-gray-500 mt-2">
-                    Primary payment method is used by default
-                  </p>
-                </div>
-
-                <div className="px-6">
-                  <ul>
-                    {paymentMethod && paymentMethod.length > 0 ? (
+        <div className="px-6">
+          <ul>
+            {paymentMethod && paymentMethod.length > 0 ? (
                       paymentMethod.map((item, index) => {
                         return (
                           <li
@@ -134,12 +110,8 @@ export default function UserPayment() {
                       </button>
                     </li>
                   </ul>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }

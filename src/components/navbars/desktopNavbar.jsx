@@ -24,7 +24,6 @@ const DesktopNavbar = ({
   textColor,
   isAuthPage = false,
 }) => {
-  
   const [mounted, setMounted] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [search, setSearch] = useState("");
@@ -104,9 +103,7 @@ const DesktopNavbar = ({
           className={`text-white w-full flex justify-between items-center pt-10 ${textColor}`}
         >
           <Link href={`/`}>
-            <div
-              className={`${playFair.className} flex flex-col items-center`}
-            >
+            <div className={`${playFair.className} flex flex-col items-center`}>
               {isLogoBlack ? (
                 <div className="flex items-center">
                   <Image
@@ -138,17 +135,17 @@ const DesktopNavbar = ({
           </Link>
 
           <div className=" xl:ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
+            <div className={`font-normal text-lg ${isActive("how-it-works")}`}>
+              <Link href="/how-it-works">How It Works</Link>
+            </div>
             <div className={isActive("collection")}>
               <CustomDropdown items={categories} heading={"Collection"} />
             </div>
-            {/* <div className={`font-normal text-lg ${isActive("shop")}`}>
+            <div className={`font-normal text-lg ${isActive("shop")}`}>
               <Link href="/shop">Shop</Link>
-            </div> */}
+            </div>
             <div className={`font-normal text-lg ${isActive("products")}`}>
               <Link href="/products">Products</Link>
-            </div>
-            <div className={`font-normal text-lg ${isActive("sales")}`}>
-              <Link href="">Sales</Link>
             </div>
             {/* <div className={`font-normal text-lg ${isActive("pages")}`}>
               <Link href="">Pages</Link>
@@ -190,7 +187,7 @@ const DesktopNavbar = ({
 
               {/* user icon */}
               <Link
-                href={loggedIn ? "/user-account" : "/login"}
+                href={loggedIn ? "/user-profile" : "/login"}
                 className="relative"
               >
                 <div className="">

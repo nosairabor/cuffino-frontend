@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import Link from "next/link";
@@ -122,7 +120,7 @@ const Shop = () => {
       });
       return data;
     },
-    enabled: !!search || !!category, // ensure query only runs when search param exists
+    // enabled: !!search || !!category, // ensure query only runs when search param exists
     onSuccess: (data) => {
       console.log("Fetched data:", data);
       toast.success("Products fetched successfully");
@@ -132,7 +130,7 @@ const Shop = () => {
   const results = searchedProducts.data;
   return (
     <>
-      {!search || searchedProducts.isLoading ? (
+      {searchedProducts.isLoading ? (
         <div className="flex justify-center items-center h-screen">
           <ClipLoader color="#A86746" size={40} />
         </div>
@@ -183,7 +181,7 @@ const Shop = () => {
           </div>
 
           {/* Pagination */}
-          <div className="flex justify-center items-center space-x-2 pt-[90px]">
+          {/* <div className="flex justify-center items-center space-x-2 pt-[90px]">
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
@@ -213,7 +211,7 @@ const Shop = () => {
             >
               <IoChevronForward className="w-4 h-4" />
             </button>
-          </div>
+          </div> */}
 
           {/* footer */}
           <div className="pt-[80px]">

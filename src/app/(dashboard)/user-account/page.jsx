@@ -2,41 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
-import DesktopNavbar from "@/components/navbars/desktopNavbar";
-import MobileNavbar from "@/components/navbars/mobileNavabr";
-import { IoChevronBack } from "react-icons/io5";
-import Usertab from "@/components/reusables/user-tab";
-
 import { userFvtItem, userOrder } from "@/app/data/data";
 import { FiTrash2 } from "react-icons/fi";
 
 export default function UserAccount() {
   return (
-    <div className="">
-      <div className="linearGradientBackground pb-12">
-        <div className="xl:px-[100px]">
-          <DesktopNavbar textColor={`!text-black`} />
-        </div>
-        <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
-        <Link
-          href="/"
-          className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
-        >
-          <IoChevronBack className="font-black" />
-          <p>Account</p>
-        </Link>
-      </div>
-
-      <section className="relative lg:pb-24 pb-16">
-        <div className="px-4 md:px-[120px] relative pt-[40px] md:pt-[70px]">
-          <div className="md:flex md:gap-x-12">
-            <Usertab />
-
-            <div className="lg:w-3/4 md:w-2/3 md:px-3 mt-6 md:mt-0">
-              <h5 className="text-lg font-semibold mb-6">My Orders</h5>
-              <div className="relative overflow-x-auto shadow  rounded-md">
-                <table className="w-full text-start text-gray-600">
-                  <thead className="text-sm uppercase bg-slate-50 bg-gray-50">
+    <>
+      <h5 className="text-lg font-semibold mb-6">My Orders</h5>
+      <div className="relative overflow-x-auto shadow rounded-md">
+        <table className="w-full text-start text-gray-600">
+          <thead className="text-sm uppercase bg-slate-50 bg-gray-50">
                     <tr className="text-start">
                       <th
                         scope="col"
@@ -114,14 +89,14 @@ export default function UserAccount() {
                       );
                     })}
                   </tbody>
-                </table>
-              </div>
+        </table>
+      </div>
 
-              <h5 className="text-lg font-semibold my-6">My favourite Items</h5>
+      <h5 className="text-lg font-semibold my-6">My favourite Items</h5>
 
-              <div className="rounded-md shadow  p-6 py-0">
-                <ul>
-                  {userFvtItem.map((item, index) => {
+      <div className="rounded-md shadow p-6 py-0">
+        <ul>
+          {userFvtItem.map((item, index) => {
                     return (
                       <li
                         className="flex justify-between items-center py-6 border-t first-of-type:border-0 border-gray-100 dark:border-gray-700"
@@ -161,11 +136,7 @@ export default function UserAccount() {
                     );
                   })}
                 </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }

@@ -132,7 +132,7 @@ const MobileNavbar = ({
               )}
             </Link>
             <Link
-              href={loggedIn ? "/user-account" : "/login"}
+              href={loggedIn ? "/user-profile" : "/login"}
               className="relative"
             >
               <div className="">
