@@ -24,11 +24,6 @@ const navs = [
     link: "/products",
   },
   {
-    id: 3,
-    title: "Sales",
-    link: "/sales",
-  },
-  {
     id: 4,
     title: "About Us",
     link: "/aboutus",
@@ -75,8 +70,16 @@ const SideBar = ({ isOpen, setIsOpen, categories = [], loading = false }) => {
             +
           </div>
         </div>
-        <div onClick={() => setOpenDropDown((open) => !open)} className={`flex items-center justify-between px-6 border-b py-3 ${openDropDown ? "!border-0" : ""}`}>
-          <p >Collection</p>
+        <Link href="/how-it-works">
+          <p className="border-b px-6 py-3">How It Works</p>
+        </Link>
+        <div
+          onClick={() => setOpenDropDown((open) => !open)}
+          className={`flex items-center justify-between px-6 border-b py-3 ${
+            openDropDown ? "!border-0" : ""
+          }`}
+        >
+          <p>Collection</p>
           <MdArrowDropDown />
         </div>
         <div
@@ -89,7 +92,10 @@ const SideBar = ({ isOpen, setIsOpen, categories = [], loading = false }) => {
               <li className="text-gray-500">Loading categories...</li>
             ) : categories.length > 0 ? (
               categories.map((category) => (
-                <li key={category.id} className="cursor-pointer hover:text-[#A86746] transition-colors">
+                <li
+                  key={category.id}
+                  className="cursor-pointer hover:text-[#A86746] transition-colors"
+                >
                   <Link href={category.link}>{category.name}</Link>
                 </li>
               ))

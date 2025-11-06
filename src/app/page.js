@@ -416,7 +416,7 @@ export default function Home() {
           </p>
         </div>
 
-        <CarouselField />
+        <CarouselField products={allProducts} />
       </div>
 
       {/* Signup for new collections */}

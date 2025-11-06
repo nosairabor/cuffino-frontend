@@ -1,4 +1,5 @@
 import axios from "axios";
+import useAuth from "@/core/zustand/auth.store";
 
 // Retrieve the base url from environment variables or set a default
 const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -43,14 +44,23 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     const prevRequest = error?.config;
-    // if (error?.response?.status === 401 || !prevRequest?.sent) {
-    //   // prevRequest.sent = true;
-    //   localStorage.clear();
-    //   // Redirect to login page or handle unauthorized access
-    //   if (typeof window !== "undefined") {
-    //     window.location.href = "/login";
-    //   }
-    // }
+    if (error?.response?.status === 401) {
+      // Get current pathname for redirect reference
+      const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
+      
+      // Call logout from auth store
+      const { logout } = useAuth.getState();
+      logout();
+      
+      // Clear localStorage
+      if (typeof window !== "undefined") {
+        localStorage.clear();
+        
+        // Redirect to login page with ref link
+        const loginUrl = `/login?from=${encodeURIComponent(currentPath)}`;
+        window.location.href = loginUrl;
+      }
+    }
     return Promise.reject(error);
   }
 );
