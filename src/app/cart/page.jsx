@@ -9,12 +9,16 @@ import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
 import useCart from "@/core/zustand/cart.store";
 import useCheckout from "@/core/zustand/checkout.store";
+import useUtility from "@/core/zustand/utility";
 import { IoChevronBack } from "react-icons/io5";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import useAuth from "@/core/zustand/auth.store";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CartServices } from "@/services/cart";
+import { OrdersServices } from "@/services/orders";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -26,7 +30,13 @@ const CartPage = () => {
   const { initializeCheckout, processOrder, clearCheckout } = useCheckout();
   const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
+  const [totalAmount, setTotalAmount] = useState(null);
+  const [taxAmount, setTaxAmount] = useState(null);
+  const [shippingCost, setShippingCost] = useState(null);
+  const [totalDiscount, setTotalDiscount] = useState(null);
   const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const { clientSecret, setClientSecret, orderId, setOrderId } = useUtility();
 
   // Removed demo items - cart should only show actual user items
 
@@ -34,112 +44,206 @@ const CartPage = () => {
     updateQuantity(productId, newQuantity);
   };
 
-  const handleCheckout = async () => {
-    if (!user) {
-      toast.error("Please login to checkout");
-      router.push("/login");
-      return;
-    }
-    if (items.length === 0) {
-      toast.error("Your cart is empty");
-      return;
-    }
+  const getCart = useQuery({
+    queryKey: ["getCart", user?.userId],
+    queryFn: async () => {
+      const response = await CartServices.getCart(user?.userId);
+      return response?.data;
+    },
+  });
 
-    setIsProcessing(true);
+  const deleteCartItem = useMutation({
+    mutationFn: async (cartItemId) => {
+      const response = await CartServices.deleteCartItem(
+        user?.userId,
+        cartItemId
+      );
+      return response?.data;
+    },
+    onSuccess: (data) => {
+      toast.success("Item deleted from cart");
+      // Refetch cart data after successful deletion
+      queryClient.invalidateQueries({ queryKey: ["getCart", user?.userId] });
+    },
+    onError: (error) => {
+      toast.error("Failed to delete item from cart");
+    },
+  });
+
+  const createOrder = async () => {
+    if (!user?.userId) {
+      toast.error("Please Sign in");
+      return;
+    }
     try {
-      // Initialize checkout with cart items
-      initializeCheckout(items, total);
+      if (getCart?.data?.items.length === 0) return;
+      const response = await OrdersServices.convertToOrder(user?.userId); //convert order
+      const responseII = await OrdersServices.createOrder(response?.data); //create Order
 
-      // Process the order directly
-      const result = await processOrder();
-
-      if (result.success) {
-        // Only clear cart and checkout data on successful order
-        clearCart();
-        clearCheckout();
-        toast.success("Order placed successfully!");
-
-        // Redirect to success page
-        router.push(`/checkout/success?orderId=${result.orderId}`);
-      } else {
-        // Don't clear cart on failure - keep items for retry
-        toast.error(
-          result.message || "Failed to process order. Please try again."
-        );
-        console.error("Order processing failed:", result);
-      }
+      setOrderId(responseII?.data?.orderId);
+      setTotalAmount(responseII?.data?.totalAmount);
     } catch (error) {
-      console.error("Checkout error:", error);
-      // Don't clear cart on error - keep items for retry
-      toast.error("An error occurred during checkout. Please try again.");
-    } finally {
-      setIsProcessing(false);
+      toast.error("Failed to create order");
     }
   };
 
-  const formatPrice = (price) => {
-    return parseFloat(price.replace("$", "")).toFixed(2);
-  };
+  const getOrder = useQuery({
+    queryKey: ["getOrders", orderId],
+    queryFn: async () => {
+      const response = await OrdersServices.getOrder(orderId);
+      return response?.data;
+    },
+    enabled: !!orderId,
+  });
+
+  const initiatePayment = useMutation({
+    mutationFn: async () => {
+      if (!orderId) return;
+      try {
+        const response = await OrdersServices.initiatePayment(orderId, {
+          paymentMethod: "CARD",
+          successUrl: `https://yourapp.com/payment/success?orderId=${orderId}`,
+          cancelUrl: `https://yourapp.com/payment/cancel?orderId=${orderId}`,
+          returnUrl: `https://yourapp.com/payment/return?orderId=${orderId}`,
+        });
+        return response?.data;
+      } catch (error) {
+        // toast.error("Failed to initiate order");
+      }
+    },
+    onSuccess: (data) => {
+      toast.success("Order initiated successfully");
+      setClientSecret(data?.clientSecret);
+      router.push("/checkout/stripe");
+    },
+    onError: (error) => {
+      toast.error("Failed to initiate order");
+    },
+  });
+
+  useEffect(() => {
+    createOrder();
+  }, []);
+
+  // Update state when order data is available
+  useEffect(() => {
+    if (getOrder?.data) {
+      setTaxAmount(getOrder?.data?.tax);
+      setShippingCost(getOrder?.data?.shippingFee);
+      setTotalDiscount(getOrder?.data?.discountTotal);
+      setTotalAmount(getOrder?.data?.totalPrice);
+    }
+  }, [getOrder?.data]);
+
+  // const cartItems = getCart?.
+  // const handleCheckout = async () => {
+  //   if (!user) {
+  //     toast.error("Please login to checkout");
+  //     router.push("/login");
+  //     return;
+  //   }
+  //   if (items.length === 0) {
+  //     toast.error("Your cart is empty");
+  //     return;
+  //   }
+
+  //   setIsProcessing(true);
+  //   try {
+  //     // Initialize checkout with cart items
+  //     initializeCheckout(items, total);
+
+  //     // Process the order directly
+  //     const result = await processOrder();
+
+  //     if (result.success) {
+  //       // Only clear cart and checkout data on successful order
+  //       clearCart();
+  //       clearCheckout();
+  //       toast.success("Order placed successfully!");
+
+  //       // Redirect to success page
+  //       router.push(`/checkout/success?orderId=${result.orderId}`);
+  //     } else {
+  //       // Don't clear cart on failure - keep items for retry
+  //       toast.error(
+  //         result.message || "Failed to process order. Please try again."
+  //       );
+  //       console.error("Order processing failed:", result);
+  //     }
+  //   } catch (error) {
+  //     console.error("Checkout error:", error);
+  //     // Don't clear cart on error - keep items for retry
+  //     toast.error("An error occurred during checkout. Please try again.");
+  //   } finally {
+  //     setIsProcessing(false);
+  //   }
+  // };
+
+  // const formatPrice = (price) => {
+  //   return parseFloat(price.replace("$", "")).toFixed(2);
+  // };
 
   const calculateItemTotal = (price, quantity) => {
     return (parseFloat(price.replace("$", "")) * quantity).toFixed(2);
   };
 
-  if (items.length === 0) {
-    return (
-      <div className="">
-        <div className=" linearGradientBackground pb-12">
-          <div className="xl:px-[100px]">
-            <DesktopNavbar textColor={`!text-black`} />
-          </div>
-          <MobileNavbar utilityClassName="px-6  md:px-9 lg:px-[100px] " />
-          <Link
-            href="/shop"
-            className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
-          >
-            <IoChevronBack className="font-black" />
-            <p>Shop</p>
-          </Link>
-        </div>
-        <div className="bg-gray-50 py-[90px] flex items-center justify-center">
-          <div className="text-center">
-            <div className="mb-6">
-              <div className="mx-auto w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mb-4">
-                <svg
-                  className="w-10 h-10 text-gray-400"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                  />
-                </svg>
-              </div>
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Your cart is empty
-            </h2>
-            <p className="text-gray-600 mb-6">
-              Add some beautiful African prints to get started!
-            </p>
-            <div className="pt-4">
-              <Link
-                href="/products"
-                className="bg-primary text-white px-6 py-3  rounded-md font-semibold hover:bg-opacity-90 transition-colors"
-              >
-                Continue Shopping
-              </Link>
-            </div>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
+  // if (items.length === 0) {
+  //   return (
+  //     <div className="">
+  //       <div className=" linearGradientBackground pb-12">
+  //         <div className="xl:px-[100px]">
+  //           <DesktopNavbar textColor={`!text-black`} />
+  //         </div>
+  //         <MobileNavbar utilityClassName="px-6  md:px-9 lg:px-[100px] " />
+  //         <Link
+  //           href="/shop"
+  //           className="px-5 md:px-8 lg:px-[100px] text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center pt-[40px] lg:pt-[70px]"
+  //         >
+  //           <IoChevronBack className="font-black" />
+  //           <p>Shop</p>
+  //         </Link>
+  //       </div>
+  //       <div className="bg-gray-50 py-[90px] flex items-center justify-center">
+  //         <div className="text-center">
+  //           <div className="mb-6">
+  //             <div className="mx-auto w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mb-4">
+  //               <svg
+  //                 className="w-10 h-10 text-gray-400"
+  //                 fill="none"
+  //                 stroke="currentColor"
+  //                 viewBox="0 0 24 24"
+  //               >
+  //                 <path
+  //                   strokeLinecap="round"
+  //                   strokeLinejoin="round"
+  //                   strokeWidth={2}
+  //                   d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+  //                 />
+  //               </svg>
+  //             </div>
+  //           </div>
+  //           <h2 className="text-2xl font-bold text-gray-900 mb-4">
+  //             Your cart is empty
+  //           </h2>
+  //           <p className="text-gray-600 mb-6">
+  //             Add some beautiful African prints to get started!
+  //           </p>
+  //           <div className="pt-4">
+  //             <Link
+  //               href="/products"
+  //               className="bg-primary text-white px-6 py-3  rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+  //             >
+  //               Continue Shopping
+  //             </Link>
+  //           </div>
+  //         </div>
+  //       </div>
+  //       <Footer />
+  //     </div>
+  //   );
+  // }
+
+  const cartItems = getCart?.data?.items || [];
 
   return (
     <div className="">
@@ -197,7 +301,7 @@ const CartPage = () => {
           </div>
 
           {/* Cart Items */}
-          {items.map((item) => (
+          {cartItems?.map((item) => (
             <div
               key={item.id}
               className="grid grid-cols-9 md:grid-cols-12 gap-4 py-6 px-3 md:px-6 md:py-6 border-b items-center text-sm md:text-base"
@@ -205,23 +309,24 @@ const CartPage = () => {
               {/* Product Info */}
               <div className="col-span-3 md:col-span-6 flex items-center space-x-1 md:space-x-4">
                 <button
-                  onClick={() => removeFromCart(item.id)}
+                  onClick={() => deleteCartItem.mutate(item?.cartItemId)}
                   className="text-red-500 hover:text-red-700 transition-colors"
+                  disabled={deleteCartItem.isLoading}
                 >
                   <FiTrash2 size={20} />
                 </button>
                 <div className="flex md:flex-row flex-col items-center gap-x-4">
                   <div className="relative w-20 h-20 rounded-md overflow-hidden">
                     <Image
-                      src={item.imageUrl}
-                      alt={item.title || "Product image"}
+                      src={item?.images[0]?.imageUrl || ""}
+                      alt={item?.images[0]?.altText || "Product image"}
                       fill
                       className="object-cover"
                     />
                   </div>
                   <div>
                     <h3 className="font-semibold pt-1 md:pt-0 text-gray-900">
-                      {item.title}
+                      {item?.productName}
                     </h3>
                   </div>
                 </div>
@@ -229,30 +334,33 @@ const CartPage = () => {
 
               {/* Price */}
               <div className="col-span-2 md:col-span-2 text-center">
-                <span className="font-medium text-gray-900">{item.price}</span>
+                <span className="font-medium text-gray-900">
+                  ${item?.unitPrice}
+                </span>
               </div>
 
               {/* Quantity */}
               <div className="col-span-2 md:col-span-2 flex justify-center">
                 <div className="flex items-center border rounded-md">
                   <button
-                    onClick={() =>
-                      handleQuantityChange(item.id, item.quantity - 1)
-                    }
+                    // onClick={() =>
+                    //   handleQuantityChange(item.id, item.quantity - 1)
+                    // }
                     className="p-2 hover:bg-gray-100 transition-colors"
-                    disabled={item.quantity <= 1}
+                    // disabled={item.quantity <= 1}
+                    disabled={true}
                   >
                     <FiMinus size={16} />
                   </button>
                   <input
                     type="number"
-                    value={item.quantity}
-                    onChange={(e) =>
-                      handleQuantityChange(
-                        item.id,
-                        parseInt(e.target.value) || 1
-                      )
-                    }
+                    value={item?.quantity}
+                    // onChange={(e) =>
+                    //   handleQuantityChange(
+                    //     item.id,
+                    //     parseInt(e.target.value) || 1
+                    //   )
+                    // }
                     className="w-5 md:w-16 text-center border-none focus:outline-none"
                     min="1"
                   />
@@ -261,6 +369,7 @@ const CartPage = () => {
                       handleQuantityChange(item.id, item.quantity + 1)
                     }
                     className="p-2 hover:bg-gray-100 transition-colors"
+                    disabled={true}
                   >
                     <FiPlus size={16} />
                   </button>
@@ -270,7 +379,8 @@ const CartPage = () => {
               {/* Total */}
               <div className="col-span-2 md:col-span-2 text-center">
                 <span className="font-semibold text-gray-900">
-                  ${calculateItemTotal(item.price, item.quantity)}
+                  {/* ${calculateItemTotal(item.price, item.quantity)} */}$
+                  {item?.itemTotal}
                 </span>
               </div>
             </div>
@@ -279,18 +389,34 @@ const CartPage = () => {
 
         {/* Cart Summary */}
         <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
-          <div className="flex justify-between items-center mb-4">
-            <span className="text-lg font-semibold text-gray-900">
-              Subtotal:
-            </span>
-            <span className="text-lg font-semibold text-gray-900">
-              ${total.toFixed(2)}
-            </span>
-          </div>
-          <div className="md:flex md:justify-between md:items-center">
+          <div className="md:flex md:justify-between md:items-center mb-4">
             <span className="text-lg font-semibold text-gray-900">Taxes: </span>
             <span className="text-base md:text-sm text-gray-600">
-              Taxes and shipping to be calculated at checkout
+              {taxAmount === null ? (
+                <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
+              ) : (
+                `$${taxAmount}`
+              )}
+            </span>
+          </div>
+          <div className="md:flex md:justify-between md:items-center mb-4">
+            <span className="text-lg font-semibold text-gray-900">Total Discount: </span>
+            <span className="text-base md:text-sm text-gray-600">
+              {totalDiscount === null ? (
+                <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
+              ) : (
+                `$${totalDiscount}`
+              )}
+            </span>
+          </div>
+          <div className="flex justify-between items-center ">
+            <span className="text-lg font-semibold text-gray-900">Grand Total:</span>
+            <span className="text-base md:text-sm text-gray-600">
+              {totalAmount === null ? (
+                <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
+              ) : (
+                `$${totalAmount}`
+              )}
             </span>
           </div>
         </div>
@@ -298,15 +424,15 @@ const CartPage = () => {
         {/* Checkout Button */}
         <div className="flex justify-center">
           <button
-            onClick={handleCheckout}
-            disabled={isProcessing || items.length === 0}
+            onClick={() => initiatePayment.mutate()}
+            disabled={!orderId}
             className={`px-12 py-4 rounded-md font-semibold text-lg transition-colors ${
-              isProcessing || items.length === 0
+              initiatePayment?.isPending
                 ? "bg-gray-400 text-gray-200 cursor-not-allowed"
                 : "bg-primary text-white hover:bg-opacity-90"
             }`}
           >
-            {isProcessing ? "Processing..." : "Checkout"}
+            {initiatePayment?.isPending ? "Processing..." : "Checkout"}
           </button>
         </div>
       </div>

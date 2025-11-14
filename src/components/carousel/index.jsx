@@ -2,11 +2,9 @@
 
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
-import Image from "next/image";
-import Link from "next/link";
-import ProductCard from "../reusables/ProductCard";
+import ProductCard from "../reusables/ProductCard"; 
 
-const CarouselField = () => {
+const CarouselField = ({ products = [] }) => {
   const responsive = {
     superLargeDesktop: {
       // the naming can be any, depends on you.
@@ -43,80 +41,9 @@ const CarouselField = () => {
     },
   };
 
-  const ourProducts = [
-    {
-      id: 1,
-      title: "Aso Oke Two-piece",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame25.svg",
-    },
-    {
-      id: 2,
-      title: "Aso Oke Bubu",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame26.svg",
-    },
-    {
-      id: 3,
-      title: "Adire Two-piece",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame27.svg",
-    },
-    {
-      id: 4,
-      title: "Ankara Kimono",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame28.svg",
-    },
-    {
-      id: 5,
-      title: "Aso Oke Two-piece",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame25.svg",
-    },
-    {
-      id: 6,
-      title: "Aso Oke Bubu",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame26.svg",
-    },
-    {
-      id: 7,
-      title: "Adire Two-piece",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame27.svg",
-    },
-    {
-      id: 8,
-      title: "Ankara Kimono",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame28.svg",
-    },
-    {
-      id: 9,
-      title: "Aso Oke Two-piece",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame25.svg",
-    },
-    {
-      id: 10,
-      title: "Aso Oke Bubu",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame26.svg",
-    },
-    {
-      id: 11,
-      title: "Adire Two-piece",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame27.svg",
-    },
-    {
-      id: 12,
-      title: "Ankara Kimono",
-      price: "$16.00",
-      imageUrl: "/assets/images/ourProducts/Frame28.svg",
-    },
-  ];
+  if (!products || products.length === 0) {
+    return null;
+  }
 
   return (
     <div className="  lg:hidden pl-6 md:pl-9 pt-8">
@@ -130,8 +57,8 @@ const CarouselField = () => {
         partialVisible={true} // ✅ Correct spelling
         partialVisibilityGutter={70}
       >
-        {ourProducts.map((item) => (
-          <ProductCard key={item.id} product={item} utilityClassName="!w-[260px] md:!w-[295px] !h-auto" />
+        {products.map((item) => (
+          <ProductCard key={item.productId || item.id} product={item} utilityClassName="!w-[260px] md:!w-[295px] !h-auto" />
         ))}
       </Carousel>
     </div>
