@@ -115,8 +115,11 @@ export default function Usertab() {
                 }`}
               >
                 <Link
-                  href="/lock-screen"
+                  href="/login"
                   className="navbar-link text-gray-600 hover:text-gray-900 flex items-center py-2 rounded"
+                  onClick={() => {
+                    localStorage.clear();
+                  }}
                 >
                   <span className="me-2 mb-0">
                     <FiLogOut className="size-4 text-gray-600"></FiLogOut>

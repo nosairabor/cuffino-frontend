@@ -215,7 +215,9 @@ export default function Login() {
                               className="bg-[#A86746] text-white rounded-lg !text-base"
                               type="submit"
                               disable={mutation.isLoading || !formik.isValid}
-                              loading={mutation.isLoading}
+                              loading={
+                                 mutation.isLoading
+                              }
                             >
                               {formik.isSubmitting ? "Login" : "Login"}
                             </Button>

@@ -7,10 +7,14 @@ const useUtility = create(
       loggedIn: false,
       search: "",
       isSizeFormModalVisible: false,
+      clientSecret: "",
+      orderId: null,
 
-
-      setIsSizeFormModalVisible: (isSizeFormModalVisible) => set({ isSizeFormModalVisible }),
+      setClientSecret: (clientSecret) => set({ clientSecret }),
+      setIsSizeFormModalVisible: (isSizeFormModalVisible) =>
+        set({ isSizeFormModalVisible }),
       setSearch: (value) => set({ search: value }),
+      setOrderId: (orderId) => set({ orderId }),
     }),
     {
       name: "utility-store",

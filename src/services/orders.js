@@ -1,5 +1,10 @@
 import axiosInstance from "@/core/api/api";
 
 export const OrdersServices = {
-    addOrder: (payload) => axiosInstance.post("/order/add", payload),
-}
+  convertToOrder: (userId, payload) =>
+    axiosInstance.post(`/cart/${userId}/convert-to-order`, payload),
+  createOrder: (payload) => axiosInstance.post("/order/add", payload),
+  getOrder: (orderId) => axiosInstance.get(`/order/get/${orderId}`),
+  initiatePayment: (orderId, payload) =>
+    axiosInstance.post(`/payments/orders/${orderId}/initiate`, payload),
+};

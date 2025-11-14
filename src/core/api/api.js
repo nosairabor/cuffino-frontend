@@ -46,19 +46,18 @@ axiosInstance.interceptors.response.use(
     const prevRequest = error?.config;
     if (error?.response?.status === 401) {
       // Get current pathname for redirect reference
-      const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
-      
-      // Call logout from auth store
-      const { logout } = useAuth.getState();
-      logout();
-      
+      const currentPath =
+        typeof window !== "undefined" ? window.location.pathname : "/";      
+
       // Clear localStorage
       if (typeof window !== "undefined") {
         localStorage.clear();
-        
+
+
+        //comented it out becauase it caused unusual refreshes in the login page, the redirect should be fine
         // Redirect to login page with ref link
-        const loginUrl = `/login?from=${encodeURIComponent(currentPath)}`;
-        window.location.href = loginUrl;
+        // const loginUrl = `/login?from=${encodeURIComponent(currentPath)}`;
+        // window.location.href = loginUrl;
       }
     }
     return Promise.reject(error);
