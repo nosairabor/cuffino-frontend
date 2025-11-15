@@ -48,23 +48,18 @@ const CheckoutSuccessPage = () => {
           </div>
 
           {/* Success Message */}
-          <div className="mb-8">
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          <div className="mb-8 space-y-3">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
               Thank You for Your Order!
             </h1>
-            <p className="text-lg text-gray-600 mb-4">
+            <p className="text-lg text-gray-600">
               Your order has been successfully placed and is being processed.
             </p>
-            {orderId && (
-              <p className="text-sm text-gray-500">
-                Order ID:{" "}
-                <span className="font-mono font-medium">{orderId}</span>
-              </p>
-            )}
+            
           </div>
 
           {/* Order Details */}
-          <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 mb-8">
+          <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 mt-[60px]">
             <h2 className="text-xl font-semibold text-gray-900 mb-4">
               What's Next?
             </h2>
@@ -113,21 +108,21 @@ const CheckoutSuccessPage = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-[60px]" >
             <Link
-              href="/"
+              href="/products"
               className="flex items-center justify-center space-x-2 bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
             >
               <FiHome className="w-5 h-5" />
               <span>Continue Shopping</span>
             </Link>
-            <Link
+            {/* <Link
               href="/products"
               className="flex items-center justify-center space-x-2 bg-white text-primary border-2 border-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors"
             >
               <FiShoppingBag className="w-5 h-5" />
               <span>Browse Products</span>
-            </Link>
+            </Link> */}
           </div>
 
           {/* Additional Info */}

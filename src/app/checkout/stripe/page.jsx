@@ -120,6 +120,7 @@ const PaymentForm = ({ orderId, clientSecret, onPaymentSuccess }) => {
             <div style={{ pointerEvents: "auto" }}>
               <CardElement
                 options={{
+                  hidePostalCode: true,
                   style: {
                     base: {
                       fontSize: "16px",
@@ -308,19 +309,24 @@ const StripePage = () => {
                 <div className="text-center py-8">
                   <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
                     <p className="text-red-800 font-semibold mb-2">
-                      Stripe Configuration Error
+                      Stripe Error
                     </p>
-                    <p className="text-red-600 text-sm">
+                    {/* <p className="text-red-600 text-sm">
                       Stripe publishable key is not set. Please add{" "}
                       <code className="bg-red-100 px-2 py-1 rounded">
                         NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
                       </code>{" "}
                       to your .env.local file and restart the server.
-                    </p>
+                    </p> */}
                   </div>
                 </div>
               ) : clientSecret && orderId && stripePromise ? (
-                <Elements stripe={stripePromise}>
+                <Elements
+                  stripe={stripePromise}
+                  options={{
+                    disableLink: true,
+                  }}
+                >
                   <PaymentForm
                     orderId={orderId}
                     clientSecret={clientSecret}
