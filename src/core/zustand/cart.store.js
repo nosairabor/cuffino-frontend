@@ -44,6 +44,8 @@ const useCart = create(
         });
       },
 
+  
+
       addMeasurementItem: (measurementData) => {
         console.log("Cart store - adding measurement item:", measurementData);
         set((state) => {

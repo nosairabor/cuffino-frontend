@@ -12,14 +12,6 @@ const ProductCard = ({ product, utilityClassName }) => {
 
   console.log("image is", imageUrlLink);
 
-  const { addToCart } = useCart();
-
-  const handleAddToCart = (e) => {
-    e.preventDefault(); // Prevent navigation to product detail
-    addToCart(product, 1);
-    toast.success(`${name} added to cart!`);
-  };
-
   return (
     <div className={`group `} key={prdId}>
       <div className="relative overflow-hidden duration-500">
@@ -32,16 +24,6 @@ const ProductCard = ({ product, utilityClassName }) => {
             alt=""
           />
         </Link>
-        <div className="absolute -bottom-20 group-hover:bottom-3 start-3 end-3 duration-500">
-          <button
-            onClick={handleAddToCart}
-            className={`py-2 px-5 inline-block font-semibold tracking-wide align-middle duration-500 text-base text-center linearGradientBackground text-primary w-full rounded-md hover:bg-opacity-90 ${
-              utilityClassName && "!w-[240px] md:!w-[270px] !h-auto"
-            }`}
-          >
-            Add to Cart
-          </button>
-        </div>
       </div>
       <div className="flex flex-col pt-3">
         <p className="text-lg font-semibold">{name}</p>
