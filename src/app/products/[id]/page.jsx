@@ -21,6 +21,7 @@ import MeasurementFormModal from "@/components/modals/MeasurementFormModal";
 import { CartServices } from "@/services/cart";
 import useAuth from "@/core/zustand/auth.store";
 import { useQueryClient } from "@tanstack/react-query";
+import useUtility from "@/core/zustand/utility";
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -35,7 +36,7 @@ const ProductDetailPage = () => {
   const [hasCompletedMeasurement, setHasCompletedMeasurement] = useState(false);
   const [savedMeasurementData, setSavedMeasurementData] = useState(null);
   const [isAddedToCart, setIsAddedToCart] = useState(false);
-  const { addToCart } = useCart();
+  const { setTotalCartItems } = useUtility();
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
@@ -129,7 +130,7 @@ const ProductDetailPage = () => {
         user?.userId
       );
 
-      console.log("Adding to cart with data:", measurementDataToSend);
+      setTotalCartItems(response?.data?.totalItems);
 
       // Invalidate cart query to refetch cart data
       queryClient.invalidateQueries({ queryKey: ["getCart", user?.userId] });
