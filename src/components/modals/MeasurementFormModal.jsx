@@ -7,10 +7,7 @@ import Modal from "./index";
 import FormikControl from "../formik/formikControl";
 import Button from "../button";
 import { TextError } from "../utils";
-import useCart from "@/core/zustand/cart.store";
 import { toast } from "sonner";
-import useAuth from "@/core/zustand/auth.store";
-import { CartServices } from "@/services/cart";
 
 const MeasurementFormModal = ({
   isVisible,
@@ -21,10 +18,8 @@ const MeasurementFormModal = ({
   productImage,
   quantity,
   onMeasurementComplete,
+  onSave,
 }) => {
-  const { addMeasurementItem } = useCart();
-  const { user } = useAuth();
-
   const initialValues = {
     bust: "",
     waist: "",
@@ -87,17 +82,12 @@ const MeasurementFormModal = ({
 
   const onSubmit = async (values, { setSubmitting }) => {
     try {
-      if (!user?.userId) {
-        toast.error("Please login to add item to cart");
-        return;
-      }
+      // Use the current quantity prop value (latest value)
+      const currentQuantity = quantity && quantity > 0 ? quantity : 1;
+
       const measurementData = {
         productId: parseInt(productId),
-        quantity: quantity,
-        // price: productPrice,
-        // UI display properties (not sent in API payload)
-        // productName: productName,
-        // productImage: productImage,
+        quantity: currentQuantity,
         measurement: {
           bust: parseFloat(values.bust) || 0,
           waist: parseFloat(values.waist) || 0,
@@ -120,26 +110,23 @@ const MeasurementFormModal = ({
         measurementId: values.measurementProfileId || 0,
         customizations: values.customizations || [],
       };
-      const response = await CartServices.addToCart(
-        measurementData,
-        user?.userId
-      );
 
-      console.log("Adding measurement data:", measurementData);
-      // addMeasurementItem(measurementData);
-      toast.success("Item with measurements added to cart!");
+      // Save measurements to parent component
+      if (onSave) {
+        onSave(measurementData);
+      }
 
       // Notify parent component that measurement is complete
       if (onMeasurementComplete) {
         onMeasurementComplete();
       }
 
+      toast.success("Measurements saved successfully!");
+
       onClose();
     } catch (error) {
-      toast.error(
-        error?.response?.data?.message || "Failed to add item to cart"
-      );
-      console.error("Error adding to cart:", error);
+      toast.error("Failed to save measurements");
+      console.error("Error saving measurements:", error);
     } finally {
       setSubmitting(false);
     }

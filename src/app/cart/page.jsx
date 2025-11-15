@@ -38,6 +38,13 @@ const CartPage = () => {
   const queryClient = useQueryClient();
   const { clientSecret, setClientSecret, orderId, setOrderId } = useUtility();
 
+  // Refetch cart when page becomes visible
+  useEffect(() => {
+    if (user?.userId) {
+      queryClient.invalidateQueries({ queryKey: ["getCart", user?.userId] });
+    }
+  }, [user?.userId, queryClient]);
+
   // Removed demo items - cart should only show actual user items
 
   const handleQuantityChange = (productId, newQuantity) => {
@@ -50,6 +57,9 @@ const CartPage = () => {
       const response = await CartServices.getCart(user?.userId);
       return response?.data;
     },
+    refetchOnWindowFocus: true,
+    refetchOnMount: true,
+    enabled: !!user?.userId,
   });
 
   const deleteCartItem = useMutation({
@@ -400,7 +410,9 @@ const CartPage = () => {
             </span>
           </div>
           <div className="md:flex md:justify-between md:items-center mb-4">
-            <span className="text-lg font-semibold text-gray-900">Total Discount: </span>
+            <span className="text-lg font-semibold text-gray-900">
+              Total Discount:{" "}
+            </span>
             <span className="text-base md:text-sm text-gray-600">
               {totalDiscount === null ? (
                 <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
@@ -410,7 +422,9 @@ const CartPage = () => {
             </span>
           </div>
           <div className="flex justify-between items-center ">
-            <span className="text-lg font-semibold text-gray-900">Grand Total:</span>
+            <span className="text-lg font-semibold text-gray-900">
+              Grand Total:
+            </span>
             <span className="text-base md:text-sm text-gray-600">
               {totalAmount === null ? (
                 <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>

@@ -18,6 +18,9 @@ import { ProductServices } from "@/services/product";
 import { useParams, useRouter } from "next/navigation";
 import { ClipLoader } from "react-spinners";
 import MeasurementFormModal from "@/components/modals/MeasurementFormModal";
+import { CartServices } from "@/services/cart";
+import useAuth from "@/core/zustand/auth.store";
+import { useQueryClient } from "@tanstack/react-query";
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -30,7 +33,11 @@ const ProductDetailPage = () => {
   const [isMeasurementModalVisible, setIsMeasurementModalVisible] =
     useState(false);
   const [hasCompletedMeasurement, setHasCompletedMeasurement] = useState(false);
+  const [savedMeasurementData, setSavedMeasurementData] = useState(null);
+  const [isAddedToCart, setIsAddedToCart] = useState(false);
   const { addToCart } = useCart();
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
 
   // Mock product data - in a real app, this would come from an API
   const product = {
@@ -87,6 +94,55 @@ const ProductDetailPage = () => {
     const newQuantity = quantity + increment;
     if (newQuantity >= 1) {
       setQuantity(newQuantity);
+      // Reset added to cart status when quantity changes
+      setIsAddedToCart(false);
+    }
+  };
+
+  const handleSaveMeasurements = (measurementData) => {
+    setSavedMeasurementData(measurementData);
+    // Reset added to cart status when measurements are updated
+    setIsAddedToCart(false);
+  };
+
+  const handleAddToCart = async () => {
+    if (!user?.userId) {
+      toast.error("Please login to add item to cart");
+      return;
+    }
+
+    if (!hasCompletedMeasurement || !savedMeasurementData) {
+      toast.error("Please complete measurements first");
+      setIsMeasurementModalVisible(true);
+      return;
+    }
+
+    try {
+      // Use the current quantity from state, not from savedMeasurementData
+      const measurementDataToSend = {
+        ...savedMeasurementData,
+        quantity: quantity,
+      };
+
+      const response = await CartServices.addToCart(
+        measurementDataToSend,
+        user?.userId
+      );
+
+      console.log("Adding to cart with data:", measurementDataToSend);
+
+      // Invalidate cart query to refetch cart data
+      queryClient.invalidateQueries({ queryKey: ["getCart", user?.userId] });
+
+      toast.success("Item added to cart successfully!");
+
+      // Mark as added to cart
+      setIsAddedToCart(true);
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message || "Failed to add item to cart"
+      );
+      console.error("Error adding to cart:", error);
     }
   };
 
@@ -290,9 +346,10 @@ const ProductDetailPage = () => {
                     <input
                       type="number"
                       value={quantity}
-                      onChange={(e) =>
-                        setQuantity(parseInt(e.target.value) || 1)
-                      }
+                      onChange={(e) => {
+                        setQuantity(parseInt(e.target.value) || 1);
+                        setIsAddedToCart(false);
+                      }}
                       className="w-20 h-10 border border-gray-300 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-primary"
                       min="1"
                     />
@@ -312,15 +369,30 @@ const ProductDetailPage = () => {
                       onClick={() => setIsMeasurementModalVisible(true)}
                       className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
                     >
-                      Add to Cart
+                      Add Measurements
                     </button>
-                  ) : (
+                  ) : isAddedToCart ? (
                     <div className="space-y-3">
                       <button
                         onClick={() => router.push("/cart")}
                         className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
                       >
                         View Cart
+                      </button>
+                      {/* <button
+                        onClick={() => setIsMeasurementModalVisible(true)}
+                        className="w-full bg-gray-500 text-white py-2 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors text-sm"
+                      >
+                        Update Measurements
+                      </button> */}
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <button
+                        onClick={handleAddToCart}
+                        className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+                      >
+                        Add to Cart
                       </button>
                       {/* <button
                         onClick={() => setIsMeasurementModalVisible(true)}
@@ -419,6 +491,7 @@ const ProductDetailPage = () => {
         productImage={result?.images?.[0]?.imageUrl}
         quantity={quantity}
         onMeasurementComplete={() => setHasCompletedMeasurement(true)}
+        onSave={handleSaveMeasurements}
       />
     </>
   );
