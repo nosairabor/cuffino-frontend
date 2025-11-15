@@ -238,7 +238,7 @@ const ProductDetailPage = () => {
                 </div>
 
                 {/* Height Selection */}
-                <div>
+                {/* <div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-1">
                     Height *
                   </h3>
@@ -254,7 +254,7 @@ const ProductDetailPage = () => {
                       </option>
                     ))}
                   </select>
-                </div>
+                </div> */}
 
                 {/* Color Selection */}
                 {/* <div>

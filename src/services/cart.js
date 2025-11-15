@@ -7,6 +7,6 @@ export const CartServices = {
   updateCart: (userId, cartItemId, payload) =>
     axiosInstance.put(`/cart/${userId}/items/${cartItemId}`, payload),
   deleteCartItem: (userId, cartItemId) =>
-    axiosInstance.delete(`/cart/${userId}/items/${cartItemId}/delete`),
+    axiosInstance.delete(`/cart/${userId}/items/${cartItemId}`),
   clearCart: (userId) => axiosInstance.delete(`/cart/${userId}clear`),
 };
