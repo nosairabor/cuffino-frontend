@@ -35,6 +35,7 @@ export default function Signup() {
     username: "",
     email: "",
     password: "",
+    confirmPassword: "",
     address: "",
     // acceptTerms: false,
   };
@@ -50,6 +51,9 @@ export default function Signup() {
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*:;'><.,/?}{[\]\-_+=])(?=.{8,})/,
         "Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character"
       ),
+    confirmPassword: Yup.string()
+      .required("Please confirm your password")
+      .oneOf([Yup.ref("password")], "Passwords must match"),
     address: Yup.string().required("Please enter your address"),
 
     // acceptTerms: Yup.bool().oneOf(
@@ -60,7 +64,8 @@ export default function Signup() {
 
   const mutation = useMutation({
     mutationFn: async (values) => {
-      return AuthServices.register_user({ ...values, role: "customer" });
+      const { confirmPassword, ...submitValues } = values;
+      return AuthServices.register_user({ ...submitValues, role: "customer" });
     },
     onSuccess: (data) => {
       setRegisterEmail(data?.data?.data?.email);
@@ -162,6 +167,20 @@ export default function Signup() {
                             type="password"
                             label=""
                             name="password"
+                            placeholder=""
+                            className=" !w-full"
+                          />
+                        </div>
+
+                        <div>
+                          <p className="text-base md:text-lg pb-1 font-normal">
+                            Confirm Password: <span className="text-red-500">*</span>
+                          </p>
+                          <FormikControl
+                            control="input"
+                            type="password"
+                            label=""
+                            name="confirmPassword"
                             placeholder=""
                             className=" !w-full"
                           />

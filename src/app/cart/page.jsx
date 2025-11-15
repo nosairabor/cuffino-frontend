@@ -7,8 +7,6 @@ import { FiTrash2, FiMinus, FiPlus } from "react-icons/fi";
 import { Playfair_Display } from "next/font/google";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
-import useCart from "@/core/zustand/cart.store";
-import useCheckout from "@/core/zustand/checkout.store";
 import useUtility from "@/core/zustand/utility";
 import { IoChevronBack } from "react-icons/io5";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
@@ -26,10 +24,8 @@ const playFair = Playfair_Display({
 });
 
 const CartPage = () => {
-  const { items, total, removeFromCart, updateQuantity, clearCart } = useCart();
-  const { initializeCheckout, processOrder, clearCheckout } = useCheckout();
+  // Note: Using API-based cart management instead of local cart store
   const router = useRouter();
-  const [isProcessing, setIsProcessing] = useState(false);
   const [totalAmount, setTotalAmount] = useState(null);
   const [taxAmount, setTaxAmount] = useState(null);
   const [shippingCost, setShippingCost] = useState(null);
@@ -47,8 +43,31 @@ const CartPage = () => {
 
   // Removed demo items - cart should only show actual user items
 
-  const handleQuantityChange = (productId, newQuantity) => {
-    updateQuantity(productId, newQuantity);
+  const updateCartItem = useMutation({
+    mutationFn: async ({ cartItemId, quantity }) => {
+      const response = await CartServices.updateCart(
+        user?.userId,
+        cartItemId,
+        { quantity }
+      );
+      return response?.data;
+    },
+    onSuccess: (data) => {
+      toast.success("Quantity updated");
+      // Refetch cart data after successful update
+      queryClient.invalidateQueries({ queryKey: ["getCart", user?.userId] });
+    },
+    onError: (error) => {
+      toast.error("Failed to update quantity");
+    },
+  });
+
+  const handleQuantityChange = (cartItemId, newQuantity) => {
+    if (newQuantity < 1) {
+      toast.error("Quantity must be at least 1");
+      return;
+    }
+    updateCartItem.mutate({ cartItemId, quantity: newQuantity });
   };
 
   const getCart = useQuery({
@@ -353,33 +372,48 @@ const CartPage = () => {
               <div className="col-span-2 md:col-span-2 flex justify-center">
                 <div className="flex items-center border rounded-md">
                   <button
-                    // onClick={() =>
-                    //   handleQuantityChange(item.id, item.quantity - 1)
-                    // }
-                    className="p-2 hover:bg-gray-100 transition-colors"
-                    // disabled={item.quantity <= 1}
-                    disabled={true}
+                    onClick={() =>
+                      handleQuantityChange(item?.cartItemId, item?.quantity - 1)
+                    }
+                    className="p-2 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled={item?.quantity <= 1 || updateCartItem.isPending}
                   >
                     <FiMinus size={16} />
                   </button>
                   <input
                     type="number"
                     value={item?.quantity}
-                    // onChange={(e) =>
-                    //   handleQuantityChange(
-                    //     item.id,
-                    //     parseInt(e.target.value) || 1
-                    //   )
-                    // }
+                    onChange={(e) => {
+                      // Allow typing without immediate API call
+                      const value = e.target.value;
+                      if (value === "" || (parseInt(value) >= 1)) {
+                        // Only update if valid, but don't call API yet
+                      }
+                    }}
+                    onBlur={(e) => {
+                      const newQuantity = parseInt(e.target.value) || 1;
+                      if (newQuantity >= 1 && newQuantity !== item?.quantity) {
+                        handleQuantityChange(item?.cartItemId, newQuantity);
+                      } else if (newQuantity < 1) {
+                        // Reset to 1 if invalid
+                        e.target.value = item?.quantity;
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.target.blur();
+                      }
+                    }}
                     className="w-5 md:w-16 text-center border-none focus:outline-none"
                     min="1"
+                    disabled={updateCartItem.isPending}
                   />
                   <button
                     onClick={() =>
-                      handleQuantityChange(item.id, item.quantity + 1)
+                      handleQuantityChange(item?.cartItemId, item?.quantity + 1)
                     }
-                    className="p-2 hover:bg-gray-100 transition-colors"
-                    disabled={true}
+                    className="p-2 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled={updateCartItem.isPending}
                   >
                     <FiPlus size={16} />
                   </button>

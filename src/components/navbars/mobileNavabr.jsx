@@ -7,13 +7,15 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { IoMdClose } from "react-icons/io";
 import { Playfair_Display } from "next/font/google";
 import { FiShoppingCart } from "react-icons/fi";
-import useCart from "@/core/zustand/cart.store";
 import SideBar from "../reusables/sideBar";
 import { FaRegUser } from "react-icons/fa6";
 import { IoSearch } from "react-icons/io5";
 import { ProductServices } from "@/services/product";
+import { CartServices } from "@/services/cart";
 import { useRouter } from "next/navigation";
 import useAuth from "@/core/zustand/auth.store";
+import useUtility from "@/core/zustand/utility";
+import { useQuery } from "@tanstack/react-query";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -25,15 +27,14 @@ const MobileNavbar = ({
   isAuthPage = false,
   isLogoBlack = true,
 }) => {
-  const { getCartItemCount } = useCart();
-  const { loggedIn } = useAuth();
+  const { loggedIn, user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  const count = mounted ? getCartItemCount() : 0;
+  const { totalCartItems, setTotalCartItems } = useUtility();
 
   // Fetch categories from API
   const fetchCategories = async () => {
@@ -60,6 +61,28 @@ const MobileNavbar = ({
       setLoading(false);
     }
   };
+
+  // Fetch cart and update totalCartItems
+  const getCart = useQuery({
+    queryKey: ["getCart", user?.userId],
+    queryFn: async () => {
+      const response = await CartServices.getCart(user?.userId);
+      return response?.data;
+    },
+    refetchOnWindowFocus: true,
+    refetchOnMount: true,
+    enabled: !!user?.userId,
+  });
+
+  // Update totalCartItems when cart data is available
+  useEffect(() => {
+    if (getCart?.data?.items) {
+      setTotalCartItems(getCart?.data?.totalItems || 0);
+    } else if (!user?.userId) {
+      // Reset to 0 if user is not logged in
+      setTotalCartItems(0);
+    }
+  }, [getCart?.data, user?.userId, setTotalCartItems]);
 
   useEffect(() => {
     setMounted(true);
@@ -125,9 +148,9 @@ const MobileNavbar = ({
           >
             <Link href="/cart" className=" relative">
               <FiShoppingCart className="text-xl md:text-2xl" />
-              {count > 0 && (
+                {totalCartItems > 0 && (
                 <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                  {count}
+                  {totalCartItems}
                 </span>
               )}
             </Link>

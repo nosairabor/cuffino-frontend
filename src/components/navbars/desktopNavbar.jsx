@@ -7,12 +7,14 @@ import { Playfair_Display } from "next/font/google";
 import CustomDropdown from "../customDropdown";
 import { FiShoppingCart, FiSearch } from "react-icons/fi";
 import { FaArrowRight } from "react-icons/fa";
-import useCart from "@/core/zustand/cart.store";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import { FaRegUser } from "react-icons/fa";
 import { ProductServices } from "@/services/product";
+import { CartServices } from "@/services/cart";
 import useAuth from "@/core/zustand/auth.store";
+import useUtility from "@/core/zustand/utility";
+import { useQuery } from "@tanstack/react-query";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -31,14 +33,12 @@ const DesktopNavbar = ({
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const searchRef = useRef(null);
-  const { loggedIn } = useAuth();
+  const { loggedIn, user } = useAuth();
 
   const router = useRouter();
-  const { getCartItemCount } = useCart();
+  const { totalCartItems, setTotalCartItems } = useUtility();
   const pathname = usePathname(); // e.g., "/shop"
   const page = pathname.replace("/", "").toLowerCase();
-
-  const count = mounted ? getCartItemCount() : 0;
 
   const isActive = (slug) =>
     page.includes(slug.toLowerCase()) ? "text-[#A86746]" : "";
@@ -76,6 +76,28 @@ const DesktopNavbar = ({
       setLoading(false);
     }
   };
+
+  // Fetch cart and update totalCartItems
+  const getCart = useQuery({
+    queryKey: ["getCart", user?.userId],
+    queryFn: async () => {
+      const response = await CartServices.getCart(user?.userId);
+      return response?.data;
+    },
+    refetchOnWindowFocus: true,
+    refetchOnMount: true,
+    enabled: !!user?.userId,
+  });
+
+  // Update totalCartItems when cart data is available
+  useEffect(() => {
+    if (getCart?.data?.items) {
+      setTotalCartItems(getCart?.data?.totalItems || 0);
+    } else if (!user?.userId) {
+      // Reset to 0 if user is not logged in
+      setTotalCartItems(0);
+    }
+  }, [getCart?.data, user?.userId, setTotalCartItems]);
 
   useEffect(() => {
     setMounted(true);
@@ -163,9 +185,9 @@ const DesktopNavbar = ({
               <Link href="/cart" className="relative">
                 <div className="">
                   <FiShoppingCart size={24} />
-                  {count > 0 && (
+                  {totalCartItems > 0 && (
                     <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                      {count}
+                      {totalCartItems}
                     </span>
                   )}
                 </div>
