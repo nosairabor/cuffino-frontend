@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import Modal from "./index";
@@ -8,6 +8,10 @@ import FormikControl from "../formik/formikControl";
 import Button from "../button";
 import { TextError } from "../utils";
 import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
+import useAuth from "@/core/zustand/auth.store";
+import { UserServices } from "@/services/user";
+import { ClipLoader } from "react-spinners";
 
 const MeasurementFormModal = ({
   isVisible,
@@ -20,6 +24,27 @@ const MeasurementFormModal = ({
   onMeasurementComplete,
   onSave,
 }) => {
+  const { user } = useAuth();
+  const [mode, setMode] = useState("select"); // "select" or "new"
+  const [selectedMeasurementId, setSelectedMeasurementId] = useState(null);
+
+  // Fetch saved measurements
+  const { data: measurementsData, isLoading: isLoadingMeasurements } = useQuery({
+    queryKey: ["userMeasurements", user?.userId],
+    queryFn: () => UserServices.getUserMeasurements(user?.userId),
+    enabled: !!user?.userId && isVisible,
+  });
+
+  const savedMeasurements = measurementsData?.data || [];
+
+  // Reset state when modal opens
+  useEffect(() => {
+    if (isVisible) {
+      setMode("select");
+      setSelectedMeasurementId(null);
+    }
+  }, [isVisible]);
+
   const initialValues = {
     bust: "",
     waist: "",
@@ -79,6 +104,62 @@ const MeasurementFormModal = ({
     additionalProp2: Yup.string(),
     additionalProp3: Yup.string(),
   });
+
+  const handleSelectMeasurement = (measurement) => {
+    setSelectedMeasurementId(measurement.profileId || measurement.measurementId);
+  };
+
+  const handleUseSelectedMeasurement = () => {
+    if (!selectedMeasurementId) {
+      toast.error("Please select a measurement");
+      return;
+    }
+
+    const currentQuantity = quantity && quantity > 0 ? quantity : 1;
+    const selectedMeasurement = savedMeasurements.find(
+      (m) => (m.profileId || m.measurementId) === selectedMeasurementId
+    );
+
+    if (!selectedMeasurement) {
+      toast.error("Selected measurement not found");
+      return;
+    }
+
+    const measurementData = {
+      productId: parseInt(productId),
+      quantity: currentQuantity,
+      measurement: {
+        bust: parseFloat(selectedMeasurement.bust) || 0,
+        waist: parseFloat(selectedMeasurement.waist) || 0,
+        hips: parseFloat(selectedMeasurement.hips) || 0,
+        shoulderWidth: parseFloat(selectedMeasurement.shoulderWidth) || 0,
+        armLength: parseFloat(selectedMeasurement.armLength) || 0,
+        legLength: parseFloat(selectedMeasurement.legLength) || 0,
+        neck: parseFloat(selectedMeasurement.neck) || 0,
+        sleeveLength: parseFloat(selectedMeasurement.sleeveLength) || 0,
+        inseam: parseFloat(selectedMeasurement.inseam) || 0,
+        thigh: parseFloat(selectedMeasurement.thigh) || 0,
+        calf: parseFloat(selectedMeasurement.calf) || 0,
+        additionalNotes: selectedMeasurement.additionalNotes || "",
+        customFields: selectedMeasurement.customFields || {},
+      },
+      measurementId: selectedMeasurementId,
+      customizations: [],
+    };
+
+    // Save measurements to parent component
+    if (onSave) {
+      onSave(measurementData);
+    }
+
+    // Notify parent component that measurement is complete
+    if (onMeasurementComplete) {
+      onMeasurementComplete();
+    }
+
+    toast.success("Measurement selected successfully!");
+    onClose();
+  };
 
   const onSubmit = async (values, { setSubmitting }) => {
     try {
@@ -149,7 +230,156 @@ const MeasurementFormModal = ({
           Size Form
         </h3>
 
+        {/* Mode Toggle */}
+        <div className="flex gap-2 border-b border-gray-200 pb-2">
+          <button
+            type="button"
+            onClick={() => {
+              setMode("select");
+              setSelectedMeasurementId(null);
+            }}
+            className={`flex-1 py-2 px-4 rounded-md font-semibold transition-colors ${
+              mode === "select"
+                ? "bg-primary text-white"
+                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+            }`}
+          >
+            Select Existing
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMode("new");
+              setSelectedMeasurementId(null);
+            }}
+            className={`flex-1 py-2 px-4 rounded-md font-semibold transition-colors ${
+              mode === "new"
+                ? "bg-primary text-white"
+                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+            }`}
+          >
+            Add New
+          </button>
+        </div>
+
         <div className="mt-2 lg:px-3">
+          {/* Select Existing Measurements */}
+          {mode === "select" && (
+            <div className="space-y-4">
+              {isLoadingMeasurements ? (
+                <div className="flex justify-center items-center py-8">
+                  <ClipLoader color="#A86746" size={30} />
+                </div>
+              ) : savedMeasurements.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-gray-500 mb-4">
+                    No saved measurements found.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMode("new")}
+                    className="text-primary hover:underline font-semibold"
+                  >
+                    Create a new measurement
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="space-y-3 max-h-[400px] overflow-y-auto">
+                    {savedMeasurements.map((measurement, index) => {
+                      const measurementId =
+                        measurement.profileId || measurement.measurementId;
+                      const isSelected = selectedMeasurementId === measurementId;
+
+                      return (
+                        <div
+                          key={measurementId || index}
+                          onClick={() => handleSelectMeasurement(measurement)}
+                          className={`border-2 rounded-lg p-4 cursor-pointer transition-all ${
+                            isSelected
+                              ? "border-primary bg-primary/5"
+                              : "border-gray-200 hover:border-primary/50"
+                          }`}
+                        >
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <h4 className="font-semibold text-lg text-gray-900 mb-2">
+                                {measurement.profileName ||
+                                  `Measurement ${index + 1}`}
+                              </h4>
+                              <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
+                                <div>
+                                  <span className="text-gray-500">Bust:</span>{" "}
+                                  <span className="font-medium">
+                                    {measurement.bust}"
+                                  </span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Waist:</span>{" "}
+                                  <span className="font-medium">
+                                    {measurement.waist}"
+                                  </span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Hips:</span>{" "}
+                                  <span className="font-medium">
+                                    {measurement.hips}"
+                                  </span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">
+                                    Shoulder:
+                                  </span>{" "}
+                                  <span className="font-medium">
+                                    {measurement.shoulderWidth}"
+                                  </span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Arm:</span>{" "}
+                                  <span className="font-medium">
+                                    {measurement.armLength}"
+                                  </span>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Leg:</span>{" "}
+                                  <span className="font-medium">
+                                    {measurement.legLength}"
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              className={`ml-4 w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                                isSelected
+                                  ? "border-primary bg-primary"
+                                  : "border-gray-300"
+                              }`}
+                            >
+                              {isSelected && (
+                                <div className="w-2 h-2 rounded-full bg-white" />
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="pt-4">
+                    <Button
+                      className="bg-primary text-white w-full rounded-md"
+                      onClick={handleUseSelectedMeasurement}
+                      disable={!selectedMeasurementId}
+                    >
+                      Use Selected Measurement
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* Add New Measurement Form */}
+          {mode === "new" && (
           <Formik
             initialValues={initialValues}
             validationSchema={validationSchema}
@@ -385,6 +615,7 @@ const MeasurementFormModal = ({
               );
             }}
           </Formik>
+          )}
         </div>
       </div>
     </Modal>
