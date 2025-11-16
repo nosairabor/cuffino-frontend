@@ -120,7 +120,7 @@ const PaymentForm = ({ orderId, clientSecret, onPaymentSuccess }) => {
             <div style={{ pointerEvents: "auto" }}>
               <CardElement
                 options={{
-                  hidePostalCode: true,
+                  // hidePostalCode: true,
                   style: {
                     base: {
                       fontSize: "16px",
@@ -216,14 +216,12 @@ const StripePage = () => {
     // Start polling for order status
     checkOrderStatus(orderId)
       .then((order) => {
-        setIsPolling(false);
+        router.replace(`/checkout/success?orderId=${orderId}`);
         toast.success("Payment successful!");
-        router.push(`/checkout/success?orderId=${orderId}`);
       })
       .catch((error) => {
-        setIsPolling(false);
+        router.replace(`/checkout/cancel?orderId=${orderId}`);
         toast.error(error.message || "Payment failed");
-        router.push(`/checkout/cancel?orderId=${orderId}`);
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paymentCompleted, orderId, checkOrderStatus]); // router is stable, doesn't need to be in deps
@@ -250,7 +248,7 @@ const StripePage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // Empty dependency array - only run once on mount
 
-  if (isPolling) {
+  if (isPolling || paymentCompleted) {
     return (
       <div className="">
         {/* Header with Navbar */}

@@ -17,6 +17,7 @@ import useAuth from "@/core/zustand/auth.store";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CartServices } from "@/services/cart";
 import { OrdersServices } from "@/services/orders";
+import Button from "@/components/button";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -30,6 +31,7 @@ const CartPage = () => {
   const [taxAmount, setTaxAmount] = useState(null);
   const [shippingCost, setShippingCost] = useState(null);
   const [totalDiscount, setTotalDiscount] = useState(null);
+  const [createOrderLoader, setCreateOrderLoader] = useState(false);
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const { clientSecret, setClientSecret, orderId, setOrderId } = useUtility();
@@ -45,17 +47,16 @@ const CartPage = () => {
 
   const updateCartItem = useMutation({
     mutationFn: async ({ cartItemId, quantity }) => {
-      const response = await CartServices.updateCart(
-        user?.userId,
-        cartItemId,
-        { quantity }
-      );
+      const response = await CartServices.updateCart(user?.userId, cartItemId, {
+        quantity,
+      });
       return response?.data;
     },
     onSuccess: (data) => {
       toast.success("Quantity updated");
       // Refetch cart data after successful update
       queryClient.invalidateQueries({ queryKey: ["getCart", user?.userId] });
+      createOrder();
     },
     onError: (error) => {
       toast.error("Failed to update quantity");
@@ -105,12 +106,14 @@ const CartPage = () => {
       return;
     }
     try {
+      setCreateOrderLoader(true); //starts loader, disables the checkout button until the order is created
       if (getCart?.data?.items.length === 0) return;
       const response = await OrdersServices.convertToOrder(user?.userId); //convert order
       const responseII = await OrdersServices.createOrder(response?.data); //create Order
 
       setOrderId(responseII?.data?.orderId);
       setTotalAmount(responseII?.data?.totalAmount);
+      setCreateOrderLoader(false); //stops loader, enables the checkout button
     } catch (error) {
       toast.error("Failed to create order");
     }
@@ -386,7 +389,7 @@ const CartPage = () => {
                     onChange={(e) => {
                       // Allow typing without immediate API call
                       const value = e.target.value;
-                      if (value === "" || (parseInt(value) >= 1)) {
+                      if (value === "" || parseInt(value) >= 1) {
                         // Only update if valid, but don't call API yet
                       }
                     }}
@@ -424,7 +427,7 @@ const CartPage = () => {
               <div className="col-span-2 md:col-span-2 text-center">
                 <span className="font-semibold text-gray-900">
                   {/* ${calculateItemTotal(item.price, item.quantity)} */}$
-                  {item?.itemTotal}
+                  {item?.itemTotal.toFixed(2)}
                 </span>
               </div>
             </div>
@@ -439,7 +442,7 @@ const CartPage = () => {
               {taxAmount === null ? (
                 <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
               ) : (
-                `$${taxAmount}`
+                `$${taxAmount.toFixed(2)}`
               )}
             </span>
           </div>
@@ -451,7 +454,7 @@ const CartPage = () => {
               {totalDiscount === null ? (
                 <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
               ) : (
-                `$${totalDiscount}`
+                `$${totalDiscount.toFixed(2)}`
               )}
             </span>
           </div>
@@ -460,28 +463,31 @@ const CartPage = () => {
               Grand Total:
             </span>
             <span className="text-base md:text-sm text-gray-600">
-              {totalAmount === null ? (
+              {!totalAmount ? (
                 <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
               ) : (
-                `$${totalAmount}`
+                `$${totalAmount.toFixed(2)}`
               )}
             </span>
           </div>
         </div>
 
         {/* Checkout Button */}
-        <div className="flex justify-center">
-          <button
-            onClick={() => initiatePayment.mutate()}
-            disabled={!orderId}
-            className={`px-12 py-4 rounded-md font-semibold text-lg transition-colors ${
-              initiatePayment?.isPending
-                ? "bg-gray-400 text-gray-200 cursor-not-allowed"
-                : "bg-primary text-white hover:bg-opacity-90"
-            }`}
-          >
-            {initiatePayment?.isPending ? "Processing..." : "Checkout"}
-          </button>
+        <div className="flex justify-center ">
+          <div className="">
+            <Button
+              type="button"
+              onClick={() => initiatePayment.mutate()}
+              disable={!orderId || initiatePayment?.isPending || createOrderLoader}
+              className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${
+                initiatePayment?.isPending
+                  ? "bg-gray-400 text-gray-200 cursor-not-allowed"
+                  : "bg-primary text-white hover:bg-opacity-90"
+              }`}
+            >
+              {initiatePayment?.isPending ? "Processing..." : "Checkout"}
+            </Button>
+          </div>
         </div>
       </div>
 
