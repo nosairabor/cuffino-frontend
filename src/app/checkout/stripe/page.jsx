@@ -17,6 +17,7 @@ import useAuth from "@/core/zustand/auth.store";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
 import Footer from "@/components/footer";
+import axiosInstance from "@/core/api/api";
 
 // Initialize Stripe
 const stripePublishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
@@ -215,8 +216,9 @@ const StripePage = () => {
 
     // Start polling for order status
     checkOrderStatus(orderId)
-      .then((order) => {
+      .then(async (order) => {
         router.replace(`/checkout/success?orderId=${orderId}`);
+        await axiosInstance.delete(`/cart/${user?.userId}/clear`);
         toast.success("Payment successful!");
       })
       .catch((error) => {

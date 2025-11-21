@@ -32,6 +32,7 @@ const CartPage = () => {
   const [shippingCost, setShippingCost] = useState(null);
   const [totalDiscount, setTotalDiscount] = useState(null);
   const [createOrderLoader, setCreateOrderLoader] = useState(false);
+  const [currentOrderId, setCurrentOrderId] = useState(null);
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const { clientSecret, setClientSecret, orderId, setOrderId } = useUtility();
@@ -111,21 +112,23 @@ const CartPage = () => {
       const response = await OrdersServices.convertToOrder(user?.userId); //convert order
       const responseII = await OrdersServices.createOrder(response?.data); //create Order
 
-      setOrderId(responseII?.data?.orderId);
+      setCurrentOrderId(responseII?.data?.orderId);
       setTotalAmount(responseII?.data?.totalAmount);
       setCreateOrderLoader(false); //stops loader, enables the checkout button
+      setOrderId(responseII?.data?.orderId); //order id is stored in zustand, what i use for other pages
     } catch (error) {
       toast.error("Failed to create order");
     }
   };
 
   const getOrder = useQuery({
-    queryKey: ["getOrders", orderId],
+    queryKey: ["getOrders", currentOrderId],
     queryFn: async () => {
-      const response = await OrdersServices.getOrder(orderId);
+      // if (!getCart?.data?.cartId) return;
+      const response = await OrdersServices.getOrder(currentOrderId);
       return response?.data;
     },
-    enabled: !!orderId,
+    enabled: !!currentOrderId,
   });
 
   const initiatePayment = useMutation({
@@ -155,7 +158,7 @@ const CartPage = () => {
 
   useEffect(() => {
     createOrder();
-  }, []);
+  }, [getCart?.data?.cartId]);
 
   // Update state when order data is available
   useEffect(() => {
@@ -296,9 +299,50 @@ const CartPage = () => {
       </div>
 
       {/* Cart Content */}
-      <div className="bg-gray-50 min-h-screen md:px-9 lg:px-[100px] 2xl:px-[100px] py-12">
-        {/* Cart Header */}
-        {/* <div className="flex justify-between items-center mb-8">
+      {getCart?.isPending ? (
+        <div className="flex justify-center items-center h-screen">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+        </div>
+      ) : getCart?.data?.items.length === 0 ? (
+        <div className="bg-gray-50 py-[90px] flex items-center justify-center">
+          <div className="text-center">
+            <div className="mb-6">
+              <div className="mx-auto w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mb-4">
+                <svg
+                  className="w-10 h-10 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Your cart is empty
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Add some beautiful African prints to get started!
+            </p>
+            <div className="pt-4">
+              <Link
+                href="/products"
+                className="bg-primary text-white px-6 py-3  rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+              >
+                Continue Shopping
+              </Link>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="bg-gray-50 min-h-screen md:px-9 lg:px-[100px] 2xl:px-[100px] py-12">
+          {/* Cart Header */}
+          {/* <div className="flex justify-between items-center mb-8">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Cart</h1>
             <Link href="/products" className="text-primary hover:underline">
@@ -313,183 +357,197 @@ const CartPage = () => {
           </Link>
         </div> */}
 
-        {/* Warning Message */}
-        <div className="border-2 border-red-500 bg-red-50 mx-4 md:mx-0 p-4 mb-8 rounded-md">
-          <p className="text-red-700 text-sm">
-            Kindly note that production timeline would be X -Y working days.
-            Ensure accurate size/ measurement have been provided on selected
-            order. If unsure of sizing, please refer to Sizing Chart.
-          </p>
-        </div>
-
-        {/* Cart Items */}
-        <div className="bg-white rounded-lg shadow-sm border mb-8">
-          {/* Table Header */}
-          <div className="grid grid-cols-9 md:grid-cols-12 gap-4 p-6 border-b bg-gray-50 font-semibold text-gray-700">
-            <div className="col-span-3 md:col-span-6">PRODUCT</div>
-            <div className="col-span-2 md:col-span-2 text-center">PRICE</div>
-            <div className="col-span-2 md:col-span-2 text-center">QTY</div>
-            <div className="col-span-2 md:col-span-2 text-center">TOTAL</div>
+          {/* Warning Message */}
+          <div className="border-2 border-red-500 bg-red-50 mx-4 md:mx-0 p-4 mb-8 rounded-md">
+            <p className="text-red-700 text-sm">
+              Kindly note that production timeline would be X -Y working days.
+              Ensure accurate size/ measurement have been provided on selected
+              order. If unsure of sizing, please refer to Sizing Chart.
+            </p>
           </div>
 
           {/* Cart Items */}
-          {cartItems?.map((item) => (
-            <div
-              key={item.id}
-              className="grid grid-cols-9 md:grid-cols-12 gap-4 py-6 px-3 md:px-6 md:py-6 border-b items-center text-sm md:text-base"
-            >
-              {/* Product Info */}
-              <div className="col-span-3 md:col-span-6 flex items-center space-x-1 md:space-x-4">
-                <button
-                  onClick={() => deleteCartItem.mutate(item?.cartItemId)}
-                  className="text-red-500 hover:text-red-700 transition-colors"
-                  disabled={deleteCartItem.isLoading}
-                >
-                  <FiTrash2 size={20} />
-                </button>
-                <div className="flex md:flex-row flex-col items-center gap-x-4">
-                  <div className="relative w-20 h-20 rounded-md overflow-hidden">
-                    <Image
-                      src={item?.images[0]?.imageUrl || ""}
-                      alt={item?.images[0]?.altText || "Product image"}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold pt-1 md:pt-0 text-gray-900">
-                      {item?.productName}
-                    </h3>
-                  </div>
-                </div>
-              </div>
-
-              {/* Price */}
-              <div className="col-span-2 md:col-span-2 text-center">
-                <span className="font-medium text-gray-900">
-                  ${item?.unitPrice}
-                </span>
-              </div>
-
-              {/* Quantity */}
-              <div className="col-span-2 md:col-span-2 flex justify-center">
-                <div className="flex items-center border rounded-md">
-                  <button
-                    onClick={() =>
-                      handleQuantityChange(item?.cartItemId, item?.quantity - 1)
-                    }
-                    className="p-2 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    disabled={item?.quantity <= 1 || updateCartItem.isPending}
-                  >
-                    <FiMinus size={16} />
-                  </button>
-                  <input
-                    type="number"
-                    value={item?.quantity}
-                    onChange={(e) => {
-                      // Allow typing without immediate API call
-                      const value = e.target.value;
-                      if (value === "" || parseInt(value) >= 1) {
-                        // Only update if valid, but don't call API yet
-                      }
-                    }}
-                    onBlur={(e) => {
-                      const newQuantity = parseInt(e.target.value) || 1;
-                      if (newQuantity >= 1 && newQuantity !== item?.quantity) {
-                        handleQuantityChange(item?.cartItemId, newQuantity);
-                      } else if (newQuantity < 1) {
-                        // Reset to 1 if invalid
-                        e.target.value = item?.quantity;
-                      }
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.target.blur();
-                      }
-                    }}
-                    className="w-5 md:w-16 text-center border-none focus:outline-none"
-                    min="1"
-                    disabled={updateCartItem.isPending}
-                  />
-                  <button
-                    onClick={() =>
-                      handleQuantityChange(item?.cartItemId, item?.quantity + 1)
-                    }
-                    className="p-2 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    disabled={updateCartItem.isPending}
-                  >
-                    <FiPlus size={16} />
-                  </button>
-                </div>
-              </div>
-
-              {/* Total */}
-              <div className="col-span-2 md:col-span-2 text-center">
-                <span className="font-semibold text-gray-900">
-                  {/* ${calculateItemTotal(item.price, item.quantity)} */}$
-                  {item?.itemTotal.toFixed(2)}
-                </span>
-              </div>
+          <div className="bg-white rounded-lg shadow-sm border mb-8">
+            {/* Table Header */}
+            <div className="grid grid-cols-9 md:grid-cols-12 gap-4 p-6 border-b bg-gray-50 font-semibold text-gray-700">
+              <div className="col-span-3 md:col-span-6">PRODUCT</div>
+              <div className="col-span-2 md:col-span-2 text-center">PRICE</div>
+              <div className="col-span-2 md:col-span-2 text-center">QTY</div>
+              <div className="col-span-2 md:col-span-2 text-center">TOTAL</div>
             </div>
-          ))}
-        </div>
 
-        {/* Cart Summary */}
-        <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
-          <div className="md:flex md:justify-between md:items-center mb-4">
-            <span className="text-lg font-semibold text-gray-900">Taxes: </span>
-            <span className="text-base md:text-sm text-gray-600">
-              {taxAmount === null ? (
-                <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
-              ) : (
-                `$${taxAmount.toFixed(2)}`
-              )}
-            </span>
-          </div>
-          <div className="md:flex md:justify-between md:items-center mb-4">
-            <span className="text-lg font-semibold text-gray-900">
-              Total Discount:{" "}
-            </span>
-            <span className="text-base md:text-sm text-gray-600">
-              {totalDiscount === null ? (
-                <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
-              ) : (
-                `$${totalDiscount.toFixed(2)}`
-              )}
-            </span>
-          </div>
-          <div className="flex justify-between items-center ">
-            <span className="text-lg font-semibold text-gray-900">
-              Grand Total:
-            </span>
-            <span className="text-base md:text-sm text-gray-600">
-              {!totalAmount ? (
-                <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
-              ) : (
-                `$${totalAmount.toFixed(2)}`
-              )}
-            </span>
-          </div>
-        </div>
+            {/* Cart Items */}
+            {cartItems?.map((item) => (
+              <div
+                key={item.id}
+                className="grid grid-cols-9 md:grid-cols-12 gap-4 py-6 px-3 md:px-6 md:py-6 border-b items-center text-sm md:text-base"
+              >
+                {/* Product Info */}
+                <div className="col-span-3 md:col-span-6 flex items-center space-x-1 md:space-x-4">
+                  <button
+                    onClick={() => deleteCartItem.mutate(item?.cartItemId)}
+                    className="text-red-500 hover:text-red-700 transition-colors"
+                    disabled={deleteCartItem.isLoading}
+                  >
+                    <FiTrash2 size={20} />
+                  </button>
+                  <div className="flex md:flex-row flex-col items-center gap-x-4">
+                    <div className="relative w-20 h-20 rounded-md overflow-hidden">
+                      <Image
+                        src={item?.images[0]?.imageUrl || ""}
+                        alt={item?.images[0]?.altText || "Product image"}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold pt-1 md:pt-0 text-gray-900">
+                        {item?.productName}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
 
-        {/* Checkout Button */}
-        <div className="flex justify-center ">
-          <div className="">
-            <Button
-              type="button"
-              onClick={() => initiatePayment.mutate()}
-              disable={!orderId || initiatePayment?.isPending || createOrderLoader}
-              className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${
-                initiatePayment?.isPending
-                  ? "bg-gray-400 text-gray-200 cursor-not-allowed"
-                  : "bg-primary text-white hover:bg-opacity-90"
-              }`}
-            >
-              {initiatePayment?.isPending ? "Processing..." : "Checkout"}
-            </Button>
+                {/* Price */}
+                <div className="col-span-2 md:col-span-2 text-center">
+                  <span className="font-medium text-gray-900">
+                    ${item?.unitPrice}
+                  </span>
+                </div>
+
+                {/* Quantity */}
+                <div className="col-span-2 md:col-span-2 flex justify-center">
+                  <div className="flex items-center border rounded-md">
+                    <button
+                      onClick={() =>
+                        handleQuantityChange(
+                          item?.cartItemId,
+                          item?.quantity - 1
+                        )
+                      }
+                      className="p-2 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      disabled={item?.quantity <= 1 || updateCartItem.isPending}
+                    >
+                      <FiMinus size={16} />
+                    </button>
+                    <input
+                      type="number"
+                      value={item?.quantity}
+                      onChange={(e) => {
+                        // Allow typing without immediate API call
+                        const value = e.target.value;
+                        if (value === "" || parseInt(value) >= 1) {
+                          // Only update if valid, but don't call API yet
+                        }
+                      }}
+                      onBlur={(e) => {
+                        const newQuantity = parseInt(e.target.value) || 1;
+                        if (
+                          newQuantity >= 1 &&
+                          newQuantity !== item?.quantity
+                        ) {
+                          handleQuantityChange(item?.cartItemId, newQuantity);
+                        } else if (newQuantity < 1) {
+                          // Reset to 1 if invalid
+                          e.target.value = item?.quantity;
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.target.blur();
+                        }
+                      }}
+                      className="w-5 md:w-16 text-center border-none focus:outline-none"
+                      min="1"
+                      disabled={updateCartItem.isPending}
+                    />
+                    <button
+                      onClick={() =>
+                        handleQuantityChange(
+                          item?.cartItemId,
+                          item?.quantity + 1
+                        )
+                      }
+                      className="p-2 hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      disabled={updateCartItem.isPending}
+                    >
+                      <FiPlus size={16} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Total */}
+                <div className="col-span-2 md:col-span-2 text-center">
+                  <span className="font-semibold text-gray-900">
+                    {/* ${calculateItemTotal(item.price, item.quantity)} */}$
+                    {item?.itemTotal.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Cart Summary */}
+          <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
+            <div className="md:flex md:justify-between md:items-center mb-4">
+              <span className="text-lg font-semibold text-gray-900">
+                Taxes:{" "}
+              </span>
+              <span className="text-base md:text-sm text-gray-600">
+                {taxAmount === null ? (
+                  <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
+                ) : (
+                  `$${taxAmount.toFixed(2)}`
+                )}
+              </span>
+            </div>
+            <div className="md:flex md:justify-between md:items-center mb-4">
+              <span className="text-lg font-semibold text-gray-900">
+                Total Discount:{" "}
+              </span>
+              <span className="text-base md:text-sm text-gray-600">
+                {totalDiscount === null ? (
+                  <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
+                ) : (
+                  `$${totalDiscount.toFixed(2)}`
+                )}
+              </span>
+            </div>
+            <div className="flex justify-between items-center ">
+              <span className="text-lg font-semibold text-gray-900">
+                Grand Total:
+              </span>
+              <span className="text-base md:text-sm text-gray-600">
+                {!totalAmount ? (
+                  <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
+                ) : (
+                  `$${totalAmount}`
+                )}
+              </span>
+            </div>
+          </div>
+
+          {/* Checkout Button */}
+          <div className="flex justify-center ">
+            <div className="">
+              <Button
+                type="button"
+                onClick={() => initiatePayment.mutate()}
+                disable={
+                  !currentOrderId || initiatePayment?.isPending || createOrderLoader
+                }
+                className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${
+                  initiatePayment?.isPending
+                    ? "bg-gray-400 text-gray-200 cursor-not-allowed"
+                    : "bg-primary text-white hover:bg-opacity-90"
+                }`}
+              >
+                {initiatePayment?.isPending ? "Processing..." : "Checkout"}
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Footer */}
       <Footer />
