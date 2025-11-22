@@ -18,35 +18,35 @@ const steps = [
     title: "Share Your Measurements",
     description:
       "Enter your exact body measurements using our easy-to-follow guide. This ensures your garment is tailored to fit you perfectly—no guessing, no standard sizes.",
-    icon: "measurement-icon",
+    icon: "/assets/images/howItworks/measure.svg",
   },
   {
     id: 2,
     title: "Choose Your Fabric",
     description:
       "Browse our curated collection of high-quality fabrics sourced from trusted suppliers. From bold prints to elegant solids, select the fabric that best matches your style.",
-    icon: "fabric-icon",
+    icon: "/assets/images/howItworks/fabric.svg",
   },
   {
     id: 3,
     title: "Select Your Style",
     description:
       "Pick from a wide range of modern and traditional designs, or customize a look that's uniquely yours.",
-    icon: "style-icon",
+    icon: "/assets/images/howItworks/select.svg",
   },
   {
     id: 4,
     title: "Crafted by Skilled Nigerian Tailors",
     description:
       "Your order is assigned to an experienced tailor in Nigeria who brings your vision to life with expert craftsmanship and attention to detail.",
-    icon: "tailor-icon",
+    icon: "/assets/images/howItworks/tailor.svg",
   },
   {
     id: 5,
     title: "Shipped to Your Doorstep",
     description:
       "Once complete, your custom garment is carefully packaged and shipped directly to your doorstep.",
-    icon: "delivery-icon",
+    icon: "/assets/images/howItworks/shipped.svg",
   },
 ];
 
@@ -143,9 +143,11 @@ export default function HowItWorks() {
                 {/* Icon */}
                 <div className="flex-shrink-0">
                   <div className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 flex items-center justify-center">
-                    <img
-                      src=""
+                    <Image
+                      src={step.icon}
                       alt={`${step.title} icon`}
+                      width={48}
+                      height={48}
                       className="w-full h-full object-contain"
                     />
                   </div>
