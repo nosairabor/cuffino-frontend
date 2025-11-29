@@ -168,35 +168,71 @@ export default function HowItWorks() {
         </div>
       </div>
 
-      {/* Bottom Section - Two Images and Text Banner */}
+      {/* Bottom Section - Five Images Grid and Text Banner */}
       <div className="px-6 md:px-[100px] lg:px-[100px] 2xl:px-[100px] pb-[60px] md:pb-[80px]">
-        {/* Two Images */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-8 md:mb-12">
-          {/* Crafting Image */}
-          <div className="relative">
-            <img
-              src=""
-              alt="Person crafting garment in workshop"
-              className="w-full h-auto rounded-lg"
-            />
+        {/* Five Images Grid - 3 on top, 2 on bottom */}
+        <div className="mb-8 md:mb-12">
+          {/* Top Row - 3 Images */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-4 md:mb-6">
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/measure.png"
+                alt="Person measuring with tape"
+                width={1000}
+                height={1000}
+                className="w-full h-[250px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/fabric.png"
+                alt="Stacked colorful fabrics"
+                width={1000}
+                height={1000}
+                className="w-full h-[250px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/select.png"
+                alt="Person in styled garment"
+                width={1000}
+                height={1000}
+                className="w-full h-[250px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
           </div>
 
-          {/* Delivery Image */}
-          <div className="relative">
-            <img
-              src=""
-              alt="Delivery person with packages"
-              className="w-full h-auto rounded-lg"
-            />
+          {/* Bottom Row - 2 Images */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/tailor.png"
+                alt="Skilled Nigerian tailor crafting garment"
+                width={1000}
+                height={1000}
+                className="w-full h-[300px] md:h-[400px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/shipped.png"
+                alt="Delivery person shipping packages"
+                width={600}
+                height={400}
+                className="w-full h-[300px] md:h-[400px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
           </div>
         </div>
 
         {/* Text Banner */}
-        <div className="bg-[#F5F5DC] py-4 rounded-lg">
-          <div className="text-center flex items-center justify-evenly">
+        <div className="bg-[#F5F5DC] py-6 md:py-8 rounded-lg shadow-sm">
+          <div className="text-center flex flex-wrap items-center justify-center gap-4 md:gap-8 lg:gap-12">
             {Array.from({ length: 4 }).map((_, index) => (
               <p
-                className={`${playFair.className} text-[#A86746] text-sm font-medium italic`}
+                key={index}
+                className={`${playFair.className} text-[#A86746] text-sm md:text-base lg:text-lg font-medium italic`}
               >
                 Custom Fit for Now
               </p>
