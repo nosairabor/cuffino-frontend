@@ -17,7 +17,9 @@ import useAuth from "@/core/zustand/auth.store";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CartServices } from "@/services/cart";
 import { OrdersServices } from "@/services/orders";
+import { UserServices } from "@/services/user";
 import Button from "@/components/button";
+import AddressConfirmationModal from "@/components/modals/AddressConfirmationModal";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -33,9 +35,10 @@ const OrderCheckoutPage = () => {
   const [totalDiscount, setTotalDiscount] = useState(null);
   const [createOrderLoader, setCreateOrderLoader] = useState(false);
   const [currentOrderId, setCurrentOrderId] = useState(null);
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
   const queryClient = useQueryClient();
   const { clientSecret, setClientSecret, orderId, setOrderId } = useUtility();
+  const [isAddressModalVisible, setIsAddressModalVisible] = useState(false);
 
   // Refetch cart when page becomes visible
   useEffect(() => {
@@ -64,30 +67,47 @@ const OrderCheckoutPage = () => {
     enabled: !!orderId,
   });
 
-  const initiatePayment = useMutation({
-    mutationFn: async () => {
-      if (!orderId) return;
-      try {
-        const response = await OrdersServices.initiatePayment(orderId, {
-          paymentMethod: "CARD",
-          successUrl: `https://yourapp.com/payment/success?orderId=${orderId}`,
-          cancelUrl: `https://yourapp.com/payment/cancel?orderId=${orderId}`,
-          returnUrl: `https://yourapp.com/payment/return?orderId=${orderId}`,
-        });
-        return response?.data;
-      } catch (error) {
-        // toast.error("Failed to initiate order");
-      }
+  // Address update mutation
+  const updateAddressMutation = useMutation({
+    mutationFn: async (newAddress) => {
+      const response = await UserServices.updateUser(
+        { address: newAddress },
+        user?.userId
+      );
+      return response?.data;
     },
     onSuccess: (data) => {
-      toast.success("Order initiated successfully");
-      setClientSecret(data?.clientSecret);
-      router.push("/checkout/stripe");
+      if (data) {
+        setUser(data);
+      }
+      toast.success("Address updated successfully");
     },
     onError: (error) => {
-      toast.error("Failed to initiate order");
+      toast.error(error?.response?.data?.message || "Failed to update address");
     },
   });
+
+  const handleAddressConfirm = async (newAddress) => {
+    setIsAddressModalVisible(false);
+
+    // If address was updated, update it first
+    if (newAddress) {
+      try {
+        await updateAddressMutation.mutateAsync(newAddress);
+      } catch (error) {
+        console.error("Error updating address:", error);
+        return; // Don't proceed if address update fails
+      }
+    }
+
+    // Navigate to payment confirmation page
+    router.push("/checkout/payment-confirm");
+  };
+
+  const handlePayNowClick = () => {
+    // Open address confirmation modal instead of directly initiating payment
+    setIsAddressModalVisible(true);
+  };
 
   //   useEffect(() => {
   //     createOrder();
@@ -113,21 +133,24 @@ const OrderCheckoutPage = () => {
           <DesktopNavbar textColor={`!text-black`} />
         </div>
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
-        <div className="flex justify-between items-center pt-10 px-5 md:px-8 lg:px-[100px] ">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 pt-6 sm:pt-10 px-5 md:px-8 lg:px-[100px]">
           <Link
             href="/cart"
-            className="  text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center "
+            className="text-lg sm:text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center"
           >
             <IoChevronBack className="font-black" />
             <p>Cart</p>
           </Link>
-          <Link href="/products" className="text-primary hover:underline">
+          <Link
+            href="/products"
+            className="text-sm sm:text-base text-primary hover:underline"
+          >
             Continue shopping
           </Link>
         </div>
       </div>
       <div className="">
-        <h2 className="text-3xl font-semibold pt-10 pb-5 text-center">
+        <h2 className="text-2xl sm:text-3xl font-semibold pt-6 sm:pt-10 pb-4 sm:pb-5 text-center px-4">
           Your Order
         </h2>
 
@@ -137,12 +160,12 @@ const OrderCheckoutPage = () => {
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
           </div>
         ) : getOrder?.data?.items.length === 0 ? (
-          <div className="bg-gray-50 py-[90px] flex items-center justify-center">
-            <div className="text-center">
+          <div className="bg-gray-50 py-12 sm:py-[90px] flex items-center justify-center px-4">
+            <div className="text-center max-w-md">
               <div className="mb-6">
-                <div className="mx-auto w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mb-4">
+                <div className="mx-auto w-16 h-16 sm:w-20 sm:h-20 bg-gray-200 rounded-full flex items-center justify-center mb-4">
                   <svg
-                    className="w-10 h-10 text-gray-400"
+                    className="w-8 h-8 sm:w-10 sm:h-10 text-gray-400"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -156,16 +179,16 @@ const OrderCheckoutPage = () => {
                   </svg>
                 </div>
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
                 No order found
               </h2>
-              <p className="text-gray-600 mb-6">
+              <p className="text-gray-600 mb-6 text-sm sm:text-base">
                 Add some beautiful African prints to get started!
               </p>
               <div className="pt-4">
                 <Link
                   href="/products"
-                  className="bg-primary text-white px-6 py-3  rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+                  className="inline-block bg-primary text-white px-6 py-3 rounded-md font-semibold hover:bg-opacity-90 transition-colors text-sm sm:text-base"
                 >
                   Continue Shopping
                 </Link>
@@ -173,7 +196,7 @@ const OrderCheckoutPage = () => {
             </div>
           </div>
         ) : (
-          <div className="bg-white min-h-screen md:px-9 lg:px-[100px] 2xl:px-[100px] py-12">
+          <div className="bg-white min-h-screen px-4 sm:px-6 md:px-9 lg:px-[100px] 2xl:px-[100px] py-6 sm:py-12">
             {/* Cart Header */}
             {/* <div className="flex justify-between items-center mb-8">
           <div>
@@ -191,66 +214,57 @@ const OrderCheckoutPage = () => {
         </div> */}
 
             {/* Warning Message */}
-            {/* <div className="border-2 border-red-500 bg-red-50 mx-4 md:mx-0 p-4 mb-8 rounded-md">
-            <p className="text-red-700 text-sm">
-              Kindly note that production timeline would be X -Y working days.
-              Ensure accurate size/ measurement have been provided on selected
-              order. If unsure of sizing, please refer to Sizing Chart.
-            </p>
-          </div> */}
+            <div className="border-2 border-amber-500 bg-amber-50 p-3 sm:p-4 mb-6 sm:mb-8 rounded-md">
+              <p className="text-amber-700 text-xs sm:text-sm leading-relaxed">
+                Kindly note that production timeline would be X -Y working days.
+                Ensure accurate size/ measurement have been provided on selected
+                order. If unsure of sizing, please refer to Sizing Chart.
+              </p>
+            </div>
 
             {/* Cart Items */}
 
-            <div className="bg-white rounded-lg shadow-sm border mb-8">
+            <div className="bg-white rounded-lg shadow-sm border mb-6 sm:mb-8">
               {/* Table Header */}
-              <div className=" gap-4 p-6 border-b bg-gray-50 font-semibold text-gray-700">
-                <div className="col-span-3 md:col-span-6 text-primary">
+              <div className="gap-4 p-4 sm:p-6 border-b bg-gray-50 font-semibold text-gray-700">
+                <div className="col-span-3 md:col-span-6 text-primary text-sm sm:text-base">
                   PRODUCT
                 </div>
-                {/* <div className="col-span-2 md:col-span-2 text-center">PRICE</div>
-                <div className="col-span-2 md:col-span-2 text-center">QTY</div>
-                <div className="col-span-2 md:col-span-2 text-center">TOTAL</div> */}
               </div>
 
               {/* Cart Items */}
               {orderItems?.map((item) => (
                 <div
                   key={item?.orderItemId}
-                  className=" gap-4 py-6 px-3 md:px-6 md:py-6 border-b items-center text-sm md:text-base"
+                  className="gap-4 py-4 sm:py-6 px-3 sm:px-6 border-b items-center text-sm sm:text-base"
                 >
                   {/* Product Info */}
-                  <div className="flex items-center space-x-1 md:space-x-4 ">
-                    <div className="flex md:flex-row flex-col items-center gap-x-4">
-                      <div className="relative w-20 h-20 rounded-md overflow-hidden">
-                        <Image
-                          src={item?.productImages[0]?.imageUrl || ""}
-                          alt={
-                            item?.productImages[0]?.altText || "Product image"
-                          }
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold pt-1 md:pt-0 text-primary">
-                          {`${item?.productName} ${" "} ${" "} x${
-                            item?.quantity
-                          }`}
-                        </h3>
-                      </div>
+                  <div className="flex items-center space-x-2 sm:space-x-4">
+                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden flex-shrink-0">
+                      <Image
+                        src={item?.productImages[0]?.imageUrl || ""}
+                        alt={item?.productImages[0]?.altText || "Product image"}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="font-semibold text-primary text-sm sm:text-base break-words">
+                        {`${item?.productName} x${item?.quantity}`}
+                      </h3>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Cart Summary */}
-            <div className="bg-white shadow-sm p-1 bg-[#F8F8F8] !rounded-[10px] mb-20">
-              <div className="md:flex md:justify-between md:items-center py-4 px-6 bg-[#F8F8F8] border-b border-[#F9E6D0]">
-                <span className="text-lg font-semibold text-primary">
+            {/* Order Summary */}
+            <div className="bg-white shadow-sm p-1 bg-[#F8F8F8] !rounded-[10px] mb-8 sm:mb-20">
+              <div className="flex justify-between items-center py-3 sm:py-4 px-4 sm:px-6 bg-[#F8F8F8] border-b border-[#F9E6D0]">
+                <span className="text-base sm:text-lg font-semibold text-primary">
                   Taxes:{" "}
                 </span>
-                <span className="text-base md:text-sm text-primary">
+                <span className="text-sm sm:text-base text-primary">
                   {taxAmount === null ? (
                     <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
                   ) : (
@@ -258,11 +272,11 @@ const OrderCheckoutPage = () => {
                   )}
                 </span>
               </div>
-              <div className="md:flex md:justify-between md:items-center py-4 px-6 bg-[#F8F8F8] border-b border-[#F9E6D0]">
-                <span className="text-lg font-semibold text-primary">
+              <div className="flex justify-between items-center py-3 sm:py-4 px-4 sm:px-6 bg-[#F8F8F8] border-b border-[#F9E6D0]">
+                <span className="text-base sm:text-lg font-semibold text-primary">
                   Total Discount:{" "}
                 </span>
-                <span className="text-base md:text-sm text-primary">
+                <span className="text-sm sm:text-base text-primary">
                   {totalDiscount === null ? (
                     <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
                   ) : (
@@ -270,15 +284,15 @@ const OrderCheckoutPage = () => {
                   )}
                 </span>
               </div>
-              <div className="flex justify-between items-center py-4 px-6 bg-[#F8F8F8]">
-                <span className="text-lg font-semibold text-primary">
+              <div className="flex justify-between items-center py-3 sm:py-4 px-4 sm:px-6 bg-[#F8F8F8]">
+                <span className="text-base sm:text-lg font-semibold text-primary">
                   Grand Total:
                 </span>
-                <span className="text-base md:text-sm text-primary">
+                <span className="text-sm sm:text-base text-primary">
                   {!totalAmount ? (
                     <div className="h-4 w-12 bg-gray-300 rounded animate-pulse"></div>
                   ) : (
-                    `$${totalAmount}`
+                    `$${totalAmount.toFixed(2)}`
                   )}
                 </span>
               </div>
@@ -287,21 +301,28 @@ const OrderCheckoutPage = () => {
             {/* Checkout Button */}
 
             {/* terms and conditions */}
-            <div className="bg-[#F8F8F8] rounded-lg mb-20">
-              <div className=" p-6 text-primary flex justify-between text-lg font-semibold border-b border-[#F9E6D0] pb-4">
+            <div className="bg-[#F8F8F8] rounded-lg mb-8 sm:mb-20">
+              <div className="p-4 sm:p-6 text-primary flex justify-between items-center text-base sm:text-lg font-semibold border-b border-[#F9E6D0] pb-3 sm:pb-4">
                 <p>Payment via</p>
-                <p className="pr-[90px]">Credit Card</p>
+                <p className="sm:pr-[90px]">Credit Card</p>
               </div>
-              <div className="p-6">
-                <p className="text-[#3A2D28] ">
+              <div className="p-4 sm:p-6">
+                <p className="text-[#3A2D28] text-sm sm:text-base">
                   Estimated time to shipping and delivery - 3 months from time
                   of receiving order
                 </p>
               </div>
-              <div className="flex items-center justify-between p-6">
-                <div className="flex items-center">
-                  <input type="checkbox" id="terms" className="mr-2" />
-                  <label htmlFor="terms" className="text-[#3A2D28] ">
+              <div className="flex items-start sm:items-center p-4 sm:p-6">
+                <div className="flex items-start sm:items-center">
+                  <input
+                    type="checkbox"
+                    id="terms"
+                    className="mr-2 mt-1 sm:mt-0 flex-shrink-0"
+                  />
+                  <label
+                    htmlFor="terms"
+                    className="text-[#3A2D28] text-xs sm:text-sm sm:text-base leading-relaxed"
+                  >
                     I have read and agree to the website{" "}
                     <span className="text-primary font-light underline">
                       terms and conditions
@@ -311,29 +332,31 @@ const OrderCheckoutPage = () => {
               </div>
             </div>
 
-            <div className="flex justify-center ">
-              <div className="">
-                <Button
-                  type="button"
-                  onClick={() => initiatePayment.mutate()}
-                  disable={
-                    !orderId || initiatePayment?.isPending || createOrderLoader
-                  }
-                  className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${
-                    initiatePayment?.isPending
-                      ? "bg-gray-400 text-gray-200 cursor-not-allowed"
-                      : "bg-primary text-white hover:bg-opacity-90"
-                  }`}
-                >
-                  {initiatePayment?.isPending ? "Processing..." : "Pay Now"}
-                </Button>
+            <div className="flex justify-center items-center px-4">
+              <div className="sm:w-[400px]">
+              <Button
+                type="button"
+                onClick={handlePayNowClick}
+                disable={!orderId || createOrderLoader}
+                className="w-full sm:w-[400px] px-8 sm:px-12 !py-4 sm:!py-5 rounded-md font-semibold text-base sm:text-lg transition-colors bg-primary text-white hover:bg-opacity-90"
+              >
+                Pay Now
+              </Button>
               </div>
+            
             </div>
           </div>
         )}
       </div>
       {/* Footer */}
       <Footer />
+
+      {/* Address Confirmation Modal */}
+      <AddressConfirmationModal
+        isVisible={isAddressModalVisible}
+        onClose={() => setIsAddressModalVisible(false)}
+        onConfirm={handleAddressConfirm}
+      />
     </div>
   );
 };

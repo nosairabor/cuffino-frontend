@@ -289,9 +289,13 @@ const CartPage = () => {
         </div>
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
         <div className="flex justify-between items-center pt-10 px-5 md:px-8 lg:px-[100px] ">
-          <div>
-            <h1 className="text-2xl md:text-3xl text-primary mb-2">Cart</h1>
-          </div>
+        <Link
+            href="/cart"
+            className="text-lg sm:text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center"
+          >
+            <IoChevronBack className="font-black" />
+            <p>Products</p>
+          </Link>
           <Link href="/products" className="text-primary hover:underline">
             Continue shopping
           </Link>
@@ -358,8 +362,8 @@ const CartPage = () => {
         </div> */}
 
           {/* Warning Message */}
-          <div className="border-2 border-red-500 bg-red-50 mx-4 md:mx-0 p-4 mb-8 rounded-md">
-            <p className="text-red-700 text-sm">
+          <div className="border-2 border-amber-500 bg-amber-50 mx-4 md:mx-0 p-4 mb-8 rounded-md">
+            <p className="text-amber-700 text-sm">
               Kindly note that production timeline would be X -Y working days.
               Ensure accurate size/ measurement have been provided on selected
               order. If unsure of sizing, please refer to Sizing Chart.
@@ -533,13 +537,8 @@ const CartPage = () => {
               <Button
                 type="button"
                 onClick={() => router.push("/checkout/order")}
-                disable={
-                  !currentOrderId || createOrderLoader
-                }
-                className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${
-               
-                    "bg-primary text-white hover:bg-opacity-90"
-                }`}
+                disable={!currentOrderId || createOrderLoader}
+                className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${"bg-primary text-white hover:bg-opacity-90"}`}
               >
                 Checkout
               </Button>
