@@ -8,6 +8,7 @@ import {
   FiSettings,
   FiLogOut,
   FiFileText,
+  FiShoppingBag,
 } from "react-icons/fi";
 
 export default function Usertab() {
@@ -28,12 +29,11 @@ export default function Usertab() {
     <div className="lg:w-1/4 md:w-1/3 md:px-3">
       <div className="relative ">
         <div className="p-6 rounded-md shadow bg-white">
-
           <div className=" border-gray-200 py-6">
             <ul className="list-none sidebar-nav mb-0 pb-0" id="navmenu-nav">
               <li
                 className={`navbar-item account-menu ms-0 ${
-                  pathname === "/user-profile" ? "active" : ""
+                  pathname === "/user-profile" ? "text-primary" : ""
                 }`}
               >
                 <Link
@@ -59,7 +59,7 @@ export default function Usertab() {
 
               <li
                 className={`navbar-item account-menu ms-0 ${
-                  pathname === "/user-measurement" ? "active" : ""
+                  pathname === "/user-measurement" ? "text-primary" : ""
                 }`}
               >
                 <Link
@@ -80,6 +80,32 @@ export default function Usertab() {
                     ></FiFileText>
                   </span>
                   <h6 className="mb-0 font-medium">Measurements</h6>
+                </Link>
+              </li>
+
+              <li
+                className={`navbar-item account-menu ms-0 ${
+                  pathname === "/user-orders" ? "text-primary" : ""
+                }`}
+              >
+                <Link
+                  href="/user-orders"
+                  className={`navbar-link flex items-center py-2 rounded ${
+                    pathname === "/user-orders"
+                      ? "text-primary"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  <span className="me-2 mb-0">
+                    <FiShoppingBag
+                      className={`size-4 ${
+                        pathname === "/user-orders"
+                          ? "text-primary"
+                          : "text-gray-600"
+                      }`}
+                    ></FiShoppingBag>
+                  </span>
+                  <h6 className="mb-0 font-medium">Orders</h6>
                 </Link>
               </li>
 

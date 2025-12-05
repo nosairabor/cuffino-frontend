@@ -131,30 +131,30 @@ const CartPage = () => {
     enabled: !!currentOrderId,
   });
 
-  const initiatePayment = useMutation({
-    mutationFn: async () => {
-      if (!orderId) return;
-      try {
-        const response = await OrdersServices.initiatePayment(orderId, {
-          paymentMethod: "CARD",
-          successUrl: `https://yourapp.com/payment/success?orderId=${orderId}`,
-          cancelUrl: `https://yourapp.com/payment/cancel?orderId=${orderId}`,
-          returnUrl: `https://yourapp.com/payment/return?orderId=${orderId}`,
-        });
-        return response?.data;
-      } catch (error) {
-        // toast.error("Failed to initiate order");
-      }
-    },
-    onSuccess: (data) => {
-      toast.success("Order initiated successfully");
-      setClientSecret(data?.clientSecret);
-      router.push("/checkout/stripe");
-    },
-    onError: (error) => {
-      toast.error("Failed to initiate order");
-    },
-  });
+  // const initiatePayment = useMutation({
+  //   mutationFn: async () => {
+  //     if (!orderId) return;
+  //     try {
+  //       const response = await OrdersServices.initiatePayment(orderId, {
+  //         paymentMethod: "CARD",
+  //         successUrl: `https://yourapp.com/payment/success?orderId=${orderId}`,
+  //         cancelUrl: `https://yourapp.com/payment/cancel?orderId=${orderId}`,
+  //         returnUrl: `https://yourapp.com/payment/return?orderId=${orderId}`,
+  //       });
+  //       return response?.data;
+  //     } catch (error) {
+  //       // toast.error("Failed to initiate order");
+  //     }
+  //   },
+  //   onSuccess: (data) => {
+  //     toast.success("Order initiated successfully");
+  //     setClientSecret(data?.clientSecret);
+  //     router.push("/checkout/stripe");
+  //   },
+  //   onError: (error) => {
+  //     toast.error("Failed to initiate order");
+  //   },
+  // });
 
   useEffect(() => {
     createOrder();
@@ -532,17 +532,16 @@ const CartPage = () => {
             <div className="">
               <Button
                 type="button"
-                onClick={() => initiatePayment.mutate()}
+                onClick={() => router.push("/checkout/order")}
                 disable={
-                  !currentOrderId || initiatePayment?.isPending || createOrderLoader
+                  !currentOrderId || createOrderLoader
                 }
                 className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${
-                  initiatePayment?.isPending
-                    ? "bg-gray-400 text-gray-200 cursor-not-allowed"
-                    : "bg-primary text-white hover:bg-opacity-90"
+               
+                    "bg-primary text-white hover:bg-opacity-90"
                 }`}
               >
-                {initiatePayment?.isPending ? "Processing..." : "Checkout"}
+                Checkout
               </Button>
             </div>
           </div>
