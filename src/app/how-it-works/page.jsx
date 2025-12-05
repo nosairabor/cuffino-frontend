@@ -18,35 +18,35 @@ const steps = [
     title: "Share Your Measurements",
     description:
       "Enter your exact body measurements using our easy-to-follow guide. This ensures your garment is tailored to fit you perfectly—no guessing, no standard sizes.",
-    icon: "measurement-icon",
+    icon: "/assets/images/howItworks/measure.svg",
   },
   {
     id: 2,
     title: "Choose Your Fabric",
     description:
       "Browse our curated collection of high-quality fabrics sourced from trusted suppliers. From bold prints to elegant solids, select the fabric that best matches your style.",
-    icon: "fabric-icon",
+    icon: "/assets/images/howItworks/fabric.svg",
   },
   {
     id: 3,
     title: "Select Your Style",
     description:
       "Pick from a wide range of modern and traditional designs, or customize a look that's uniquely yours.",
-    icon: "style-icon",
+    icon: "/assets/images/howItworks/select.svg",
   },
   {
     id: 4,
     title: "Crafted by Skilled Nigerian Tailors",
     description:
       "Your order is assigned to an experienced tailor in Nigeria who brings your vision to life with expert craftsmanship and attention to detail.",
-    icon: "tailor-icon",
+    icon: "/assets/images/howItworks/tailor.svg",
   },
   {
     id: 5,
     title: "Shipped to Your Doorstep",
     description:
       "Once complete, your custom garment is carefully packaged and shipped directly to your doorstep.",
-    icon: "delivery-icon",
+    icon: "/assets/images/howItworks/shipped.svg",
   },
 ];
 
@@ -143,9 +143,11 @@ export default function HowItWorks() {
                 {/* Icon */}
                 <div className="flex-shrink-0">
                   <div className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 flex items-center justify-center">
-                    <img
-                      src=""
+                    <Image
+                      src={step.icon}
                       alt={`${step.title} icon`}
+                      width={48}
+                      height={48}
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -166,35 +168,71 @@ export default function HowItWorks() {
         </div>
       </div>
 
-      {/* Bottom Section - Two Images and Text Banner */}
+      {/* Bottom Section - Five Images Grid and Text Banner */}
       <div className="px-6 md:px-[100px] lg:px-[100px] 2xl:px-[100px] pb-[60px] md:pb-[80px]">
-        {/* Two Images */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-8 md:mb-12">
-          {/* Crafting Image */}
-          <div className="relative">
-            <img
-              src=""
-              alt="Person crafting garment in workshop"
-              className="w-full h-auto rounded-lg"
-            />
+        {/* Five Images Grid - 3 on top, 2 on bottom */}
+        <div className="mb-8 md:mb-12">
+          {/* Top Row - 3 Images */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-4 md:mb-6">
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/measure.png"
+                alt="Person measuring with tape"
+                width={1000}
+                height={1000}
+                className="w-full h-[250px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/fabric.png"
+                alt="Stacked colorful fabrics"
+                width={1000}
+                height={1000}
+                className="w-full h-[250px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/select.png"
+                alt="Person in styled garment"
+                width={1000}
+                height={1000}
+                className="w-full h-[250px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
           </div>
 
-          {/* Delivery Image */}
-          <div className="relative">
-            <img
-              src=""
-              alt="Delivery person with packages"
-              className="w-full h-auto rounded-lg"
-            />
+          {/* Bottom Row - 2 Images */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/tailor.png"
+                alt="Skilled Nigerian tailor crafting garment"
+                width={1000}
+                height={1000}
+                className="w-full h-[300px] md:h-[400px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="relative group overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src="/assets/images/howItworks/shipped.png"
+                alt="Delivery person shipping packages"
+                width={600}
+                height={400}
+                className="w-full h-[300px] md:h-[400px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
           </div>
         </div>
 
         {/* Text Banner */}
-        <div className="bg-[#F5F5DC] py-4 rounded-lg">
-          <div className="text-center flex items-center justify-evenly">
+        <div className="bg-[#F5F5DC] py-6 md:py-8 rounded-lg shadow-sm">
+          <div className="text-center flex flex-wrap items-center justify-center gap-4 md:gap-8 lg:gap-12">
             {Array.from({ length: 4 }).map((_, index) => (
               <p
-                className={`${playFair.className} text-[#A86746] text-sm font-medium italic`}
+                key={index}
+                className={`${playFair.className} text-[#A86746] text-sm md:text-base lg:text-lg font-medium italic`}
               >
                 Custom Fit for Now
               </p>
