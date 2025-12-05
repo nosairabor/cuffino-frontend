@@ -274,10 +274,10 @@ const ProductDetailPage = () => {
                         : selectedSize
                     }
                     onChange={(e) => setSelectedSize(e.target.value)}
-                    className={`w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-black ${
+                    className={`w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-primary ${
                       hasCompletedMeasurement
-                        ? "border-green-500 bg-green-50 text-green-700"
-                        : "border-gray-300"
+                        ? "border-[#A8674699] text-primary"
+                        : "border-[#A8674699]"
                     }`}
                     placeholder={
                       hasCompletedMeasurement
@@ -340,7 +340,7 @@ const ProductDetailPage = () => {
                   <div className="flex items-center space-x-3">
                     <button
                       onClick={() => handleQuantityChange(-1)}
-                      className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50"
+                      className="w-10 h-10 border border-[#A8674699] text-primary rounded-md flex items-center justify-center hover:bg-gray-50"
                     >
                       -
                     </button>
@@ -351,12 +351,12 @@ const ProductDetailPage = () => {
                         setQuantity(parseInt(e.target.value) || 1);
                         setIsAddedToCart(false);
                       }}
-                      className="w-20 h-10 border border-gray-300 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-primary"
+                      className="w-20 h-10 border border-[#A8674699] rounded-md text-center focus:outline-none focus:ring-2 focus:ring-primary"
                       min="1"
                     />
                     <button
                       onClick={() => handleQuantityChange(1)}
-                      className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50"
+                      className="w-10 h-10 border border-[#A8674699] text-primary rounded-md flex items-center justify-center hover:bg-gray-50"
                     >
                       +
                     </button>

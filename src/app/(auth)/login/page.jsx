@@ -19,6 +19,7 @@ import { useSearchParams } from "next/navigation";
 import { Playfair_Display } from "next/font/google";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
+import { toast } from "sonner";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -50,6 +51,7 @@ export default function Login() {
 
   const mutation = useMutation({
     mutationFn: async (values) => {
+      setLoading(true);
       const response = await AuthServices.login_user({
         username: values.username,
         password: values.password,
@@ -60,9 +62,10 @@ export default function Login() {
       localStorage.setItem("token", data?.token);
       localStorage.setItem("userId", data?.user?.userId);
       setUser(data?.user);
-
+      toast.success("Login successful");
       const from = searchParams.get("from") || "/";
       router.push(from);
+      setLoading(false);
     },
     onError: (error) => {
       const errorMessage =
@@ -71,6 +74,7 @@ export default function Login() {
         "An unexpected error occurred";
 
       setErrorMessage(errorMessage);
+      setLoading(false);
     },
   });
 
@@ -216,7 +220,7 @@ export default function Login() {
                               type="submit"
                               disable={mutation.isLoading || !formik.isValid}
                               loading={
-                                 mutation.isLoading
+                                 loading
                               }
                             >
                               {formik.isSubmitting ? "Login" : "Login"}

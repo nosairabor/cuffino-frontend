@@ -2,7 +2,7 @@
 
 import Select from "react-select";
 
-const CustomSelect = ({ value, placeholder, options, onChange, width }) => {
+const CustomSelect = ({ value, placeholder, options, onChange, width, borderStyle, textColor }) => {
   return (
     <div className="text-sm md:text-base h-8 md:h-10 w-full py-0">
       <Select
@@ -16,11 +16,12 @@ const CustomSelect = ({ value, placeholder, options, onChange, width }) => {
         styles={{
           control: (baseStyles) => ({
             ...baseStyles,
-            border: "1px solid #A86746",
+            border: borderStyle ? `1px solid #DCDFF1 `: `1px solid #A86746 `,
             "&:hover": {
-              border: "1px solid #A86746",
+              border: borderStyle ? `1px solid #DCDFF1 `: `1px solid #A86746 `,
             },
-            color: "#A86746",
+            
+            color: textColor ? "#000" : "#A86746",
             height: "100%",
             minHeight: "unset",
             // minHeight: "12px",
@@ -35,7 +36,7 @@ const CustomSelect = ({ value, placeholder, options, onChange, width }) => {
             ...baseStyles,
             border: "none",
             marginTop: "0px",
-            color: "#A86746",
+            color: textColor ? "#000" : "#A86746",
             width: "100%",
             fontSize: "900",
             marginTop: "5px",
@@ -43,19 +44,21 @@ const CustomSelect = ({ value, placeholder, options, onChange, width }) => {
           placeholder: (baseStyles) => ({
             ...baseStyles,
             border: "none",
-            color: "#A86746",
-            fontSize: "inherit",
+            color: textColor ? "#B9B9B9" : "#A86746",
+            fontSize: textColor ? "14px" : "inherit",
+            paddingLeft: textColor ? "4px" : "0px",
             fontWeight: "400",
           }),
           singleValue: (baseStyles) => ({
             ...baseStyles,
-            color: "#A86746",
+            color: textColor ? "#000" : "#A86746",
             fontWeight: "400",
-            fontSize: "inherit",
+            fontSize: textColor ? "14px" : "inherit",
+            paddingLeft: textColor ? "4px" : "0px",
           }),
           input: (baseStyles) => ({
             ...baseStyles,
-            color: "#A86746",
+            color: textColor ? "#000" : "#A86746",
             padding: "inherit",
           }),
           valueContainer: (base) => ({
@@ -79,15 +82,16 @@ const CustomSelect = ({ value, placeholder, options, onChange, width }) => {
           // the dropdown arrow icon
           dropdownIndicator: (baseStyles) => ({
             ...baseStyles,
-            color: "#A86746",
+            color: textColor ? "#B9B9B9" : "#A86746",
             "&:hover": {
-              color: "#A86746",
+              color: textColor ? "#B9B9B9" : "#A86746",
             },
           }),
           option: (baseStyles, { isFocused }) => ({
             ...baseStyles,
             backgroundColor: isFocused ? "#A86746" : "white",
             color: isFocused ? "white" : "#A86746",
+            fontSize: textColor ? "14px" : "inherit",
             //   "&:hover": {
             //     backgroundColor: "#00013A",
             //     color: "white",
