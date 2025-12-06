@@ -317,7 +317,7 @@ const ProductDetailPage = () => {
                 {/* Size Selection */}
                 <div className="pt-4">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-lg font-semibold text-gray-900">
+                    <h3 className="text-base sm:text-lg font-semibold text-gray-900">
                       Size: (US) *
                     </h3>
                     <Link
@@ -395,8 +395,8 @@ const ProductDetailPage = () => {
                  {/* Customizations */}
                  {selectCustomColor.length > 0 && (
                   <div>
-                    <label className="text-sm md:text-lg font-medium  text-gray-900  block">
-                      {result?.customizations?.[0]?.description || "Color"}
+                    <label className="text-base sm:text-lg font-medium  text-gray-900  block">
+                      {result?.customizations?.[0]?.description}
                     </label>
                     <CustomSelect
                       className="w-full"
@@ -416,8 +416,8 @@ const ProductDetailPage = () => {
 
                 {selectCustomSize.length > 0 && (
                   <div className="pt-4">
-                    <label className="text-sm md:text-lg font-medium text-gray-900  block">
-                      {result?.customizations?.[1]?.description || "Size"}
+                    <label className="text-base sm:text-lg font-medium text-gray-900  block">
+                      {result?.customizations?.[1]?.description}
                     </label>
                     <CustomSelect
                       className="w-full !text-black !border-black"
@@ -437,7 +437,7 @@ const ProductDetailPage = () => {
 
                 {/* Quantity Selector */}
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 pt-4">
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 pt-4">
                     Quantity
                   </h3>
                   <div className="flex items-center space-x-3">
