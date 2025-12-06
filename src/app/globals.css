@@ -87,5 +87,6 @@
 
 /* for ios devices */
 .scrollable-container {
-  -webkit-overflow-scrolling: touch;
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch !important;
 } 
