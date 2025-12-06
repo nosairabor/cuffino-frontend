@@ -240,7 +240,7 @@ const OrderCheckoutPage = () => {
                 >
                   {/* Product Info */}
                   <div className="flex items-center space-x-2 sm:space-x-4">
-                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden flex-shrink-0">
+                    <div className="relative w-20 h-20 sm:h-24 sm:w-24 rounded-md overflow-hidden flex-shrink-0">
                       <Image
                         src={item?.productImages[0]?.imageUrl || ""}
                         alt={item?.productImages[0]?.altText || "Product image"}
