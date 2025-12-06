@@ -83,3 +83,9 @@
 .linearGradientBackground {
     background: linear-gradient(to right, #F8F8F8, #F5F5F5); /* Apply gradient */
 }
+
+
+/* for ios devices */
+.scrollable-container {
+  -webkit-overflow-scrolling: touch;
+} 

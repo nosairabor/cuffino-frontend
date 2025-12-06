@@ -198,19 +198,10 @@ const MeasurementFormModal = ({
         calf: parseFloat(selectedMeasurement.calf) || 0,
         additionalNotes: selectedMeasurement.additionalNotes || "",
         customFields: selectedMeasurement.customFields || {},
-        customizations: [
-          {
-            productCustomizationId: 0,
-            value: "",
-          },
-          {
-            productCustomizationId: 0,
-            value: "",
-          },
-        ],
+        customizations: [],
       },
       measurementId: selectedMeasurementId,
-      // customizations: [],
+      customizations: [],
     };
 
     // Save measurements to parent component
@@ -253,25 +244,10 @@ const MeasurementFormModal = ({
           //   additionalProp2: values.additionalProp2 || "",
           //   additionalProp3: values.additionalProp3 || "",
           // },
-          customizations: [
-            {
-              productCustomizationId: values.customizations[0]?.value
-                ? getProductById?.data?.data?.customizations?.[0]
-                    ?.customizationId || 0
-                : 0,
-              value: values.customizations[0]?.value || "",
-            },
-            {
-              productCustomizationId: values.customizations[1]?.value
-                ? getProductById?.data?.data?.customizations?.[1]
-                    ?.customizationId || 0
-                : 0,
-              value: values.customizations[1]?.value || "",
-            },
-          ],
+          customizations: [],
         },
         measurementId: values.measurementProfileId || 0,
-        customizations: values.customizations || [],
+        customizations: [],
       };
 
       // Save measurements to parent component
@@ -655,99 +631,6 @@ const MeasurementFormModal = ({
                       placeholder="Any additional notes or special requirements"
                       className="w-full"
                     />
-
-                    {/* Custom Fields */}
-                    <div className="space-y-4">
-                      <h4 className="text-lg font-semibold">
-                        Customizations (Optional)
-                      </h4>
-                      {/* <FormikControl
-                        control="input"
-                        type="text"
-                        label="Additional Property 1"
-                        name="additionalProp1"
-                        placeholder="Enter custom field 1"
-                        className="w-full"
-                      /> */}
-                      <div className="mb-3 w-full">
-                        <label className="text-sm md:text-sm pb-1 font-semibold">
-                          {
-                            getProductById?.data?.data?.customizations?.[0]
-                              ?.description
-                          }
-                          {/* <span className="text-danger"> *</span> */}
-                        </label>
-                        <CustomSelect
-                          className="w-full"
-                          options={selectCustomColor}
-                          borderStyle={true}
-                          textColor={true}
-                          onChange={(option) => {
-                            formik.setFieldValue(
-                              "customizations[0].value",
-                              option?.value || ""
-                            );
-                            formik.setFieldValue(
-                              "customizations[0].productCustomizationId",
-                              getProductById?.data?.data?.customizations?.[0]
-                                ?.customizationId || 0
-                            );
-                          }}
-                          value={selectCustomColor.find(
-                            (option) =>
-                              option.value ===
-                              formik.values.customizations[0]?.value
-                          )}
-                        />
-                      </div>
-                      <div className="mb-3 w-full">
-                        <label className="text-sm md:text-sm pb-1 font-semibold">
-                          {
-                            getProductById?.data?.data?.customizations?.[1]
-                              ?.description
-                          }
-                          {/* <span className="text-danger"> *</span> */}
-                        </label>
-                        <CustomSelect
-                          className="w-full !text-black !border-black"
-                          borderStyle={true}
-                          textColor={true}
-                          options={selectCustomSize}
-                          onChange={(option) => {
-                            formik.setFieldValue(
-                              "customizations[1].value",
-                              option?.value || ""
-                            );
-                            formik.setFieldValue(
-                              "customizations[1].productCustomizationId",
-                              getProductById?.data?.data?.customizations?.[1]
-                                ?.customizationId || 0
-                            );
-                          }}
-                          value={selectCustomSize.find(
-                            (option) =>
-                              option.value ===
-                              formik.values.customizations[1]?.value
-                          )}
-                        />
-                      </div>
-                      {/* <FormikControl
-                        control="input"
-                        type="text"
-                        label="Additional Property 2"
-                        name="additionalProp2"
-                        placeholder="Enter custom field 2"
-                        className="w-full"
-                      />
-                      <FormikControl
-                        control="input"
-                        type="text"
-                        label="Additional Property 3"
-                        name="additionalProp3"
-                        placeholder="Enter custom field 3"
-                        className="w-full"
-                      /> */}
-                    </div>
 
                     <div className="pt-2">
                       <Button
