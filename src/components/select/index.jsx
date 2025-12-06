@@ -16,9 +16,9 @@ const CustomSelect = ({ value, placeholder, options, onChange, width, borderStyl
         styles={{
           control: (baseStyles) => ({
             ...baseStyles,
-            border: borderStyle ? `1px solid #DCDFF1 `: `1px solid #A86746 `,
+            border: borderStyle ? `1px solid #A8674699 `: `1px solid #A86746 `,
             "&:hover": {
-              border: borderStyle ? `1px solid #DCDFF1 `: `1px solid #A86746 `,
+              border: borderStyle ? `1px solid #A8674699 `: `1px solid #A86746 `,
             },
             
             color: textColor ? "#000" : "#A86746",
@@ -30,7 +30,7 @@ const CustomSelect = ({ value, placeholder, options, onChange, width, borderStyl
             borderRadius: "8px",
             boxShadow: "none",
             width: `${width}`,
-            padding: "inherit",
+            padding: borderStyle ? "5px 0px 5px 0px" : "inherit",
           }),
           menu: (baseStyles) => ({
             ...baseStyles,
@@ -46,7 +46,7 @@ const CustomSelect = ({ value, placeholder, options, onChange, width, borderStyl
             border: "none",
             color: textColor ? "#B9B9B9" : "#A86746",
             fontSize: textColor ? "14px" : "inherit",
-            paddingLeft: textColor ? "4px" : "0px",
+            paddingLeft: borderStyle ? "4px" : "0px",
             fontWeight: "400",
           }),
           singleValue: (baseStyles) => ({

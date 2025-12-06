@@ -36,7 +36,7 @@ const CustomModal = ({
             )
       }
       
-      className="!w-full max-w-[300px] md:!max-w-[800px]   overflow-y-scroll !h-fit !max-h-[90vh]"
+      className="!w-full max-w-[300px] md:!max-w-[800px] scrollable-container overflow-y-scroll !h-full !max-h-[90vh]"
     >
       <div className="mt-5 w-full">{children}</div>
     </Modal>
