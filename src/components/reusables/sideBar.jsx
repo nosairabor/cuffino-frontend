@@ -60,22 +60,22 @@ const SideBar = ({ isOpen, setIsOpen, categories = [], loading = false }) => {
 
       <hr className="mt-4" />
 
-      <div className="font-bold text-xl ">
+      <div className="font-bold text-lg ">
         <div className="flex items-center justify-between border-b px-6 py-3">
           <Link href="/">Home</Link>
           <div
-            className="bg-[#EFEFEF] pb-1 w-[40px] h-[40px] flex font-medium justify-center 
-            items-center text-3xl"
+            className="bg-[#EFEFEF] pb-1 w-[35px] h-[35px] flex font-medium justify-center 
+            items-center text-2xl"
           >
             +
           </div>
         </div>
         <Link href="/how-it-works">
-          <p className="border-b px-6 py-3">How It Works</p>
+          <p className="border-b px-6 py-3 text-lg">How It Works</p>
         </Link>
         <div
           onClick={() => setOpenDropDown((open) => !open)}
-          className={`flex items-center justify-between px-6 border-b py-3 ${
+          className={`text-lg flex items-center justify-between px-6 border-b py-3 ${
             openDropDown ? "!border-0" : ""
           }`}
         >
@@ -107,7 +107,7 @@ const SideBar = ({ isOpen, setIsOpen, categories = [], loading = false }) => {
 
         {navs.map((item) => (
           <Link key={item.id} href={item?.link}>
-            <p className="border-b px-6 py-3">{item?.title}</p>
+            <p className="text-lg border-b px-6 py-3">{item?.title}</p>
           </Link>
         ))}
       </div>

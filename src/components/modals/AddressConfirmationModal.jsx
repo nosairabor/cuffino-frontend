@@ -3,11 +3,11 @@
 import React, { useState } from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import Modal from "./index";
 import FormikControl from "../formik/formikControl";
 import Button from "../button";
 import { toast } from "sonner";
 import useAuth from "@/core/zustand/auth.store";
+import CustomModal from "./index";
 
 const getValidationSchema = (updateAddress) => {
   if (!updateAddress) return Yup.object({});
@@ -43,16 +43,16 @@ const AddressConfirmationModal = ({ isVisible, onClose, onConfirm }) => {
   };
 
   return (
-    <Modal
+    <CustomModal
       isVisible={isVisible}
       onClose={onClose}
-      customStyles={{
-        overflowY: "scroll",
-        height: "fit-content",
-        width: "90%",
-        maxWidth: "500px",
-        maxHeight: "90vh",
-      }}
+      // customStyles={{
+      //   overflowY: "scroll",
+      //   height: "fit-content",
+      //   width: "90%",
+      //   maxWidth: "800px",
+      //   maxHeight: "90vh",
+      // }}
     >
       <div className="flex flex-col gap-4 px-4 lg:px-0">
         <h3 className="text-xl lg:text-2xl text-center font-semibold text-primary">
@@ -147,7 +147,7 @@ const AddressConfirmationModal = ({ isVisible, onClose, onConfirm }) => {
           )}
         </div>
       </div>
-    </Modal>
+    </CustomModal>
   );
 };
 

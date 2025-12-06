@@ -153,7 +153,7 @@ const Shop = () => {
           {/* Sort by */}
           <div className="pt-[40px] md:pt-[70px] flex flex-col gap-y-3 md:gap-y-0 md:flex-row md:justify-between px-6 md:px-9 lg:px-[100px] 2xl:px-[100px] text-primary">
             <div className="text-base lg:text-xl font-light ">
-              Showing results for {search}
+              Showing results for {category}
             </div>
             <div className="flex items-center gap-x-2">
               <p className="text-base lg:text-lg font-light pt-1 md:pt-0">

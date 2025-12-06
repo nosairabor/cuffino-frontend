@@ -133,7 +133,7 @@ const OrderCheckoutPage = () => {
           <DesktopNavbar textColor={`!text-black`} />
         </div>
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 pt-6 sm:pt-10 px-5 md:px-8 lg:px-[100px]">
+        <div className="flex sm:flex-row justify-between items-center gap-3 sm:gap-0 pt-6 sm:pt-10 px-5 md:px-8 lg:px-[100px]">
           <Link
             href="/cart"
             className="text-lg sm:text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center"
@@ -240,7 +240,7 @@ const OrderCheckoutPage = () => {
                 >
                   {/* Product Info */}
                   <div className="flex items-center space-x-2 sm:space-x-4">
-                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden flex-shrink-0">
+                    <div className="relative w-20 h-20 sm:h-24 sm:w-24 rounded-md overflow-hidden flex-shrink-0">
                       <Image
                         src={item?.productImages[0]?.imageUrl || ""}
                         alt={item?.productImages[0]?.altText || "Product image"}
