@@ -275,6 +275,7 @@ const MeasurementFormModal = ({
     <CustomModal
       isVisible={isVisible}
       onClose={onClose}
+      classProp="!h-[800px] sm:!h-full"
       // customStyles={{
       //   overflowY: "scroll",
       //   height: "fit-content",

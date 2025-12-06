@@ -16,6 +16,7 @@ const CustomModal = ({
   customStyles,
   className = "",
   onClose,
+  classProp = "",
 }) => {
   return (
     <Modal
@@ -36,7 +37,7 @@ const CustomModal = ({
             )
       }
       
-      className="!w-full max-w-[300px] md:!max-w-[800px] scrollable-container overflow-y-scroll !h-full !max-h-[90vh]"
+      className={`!w-full max-w-[300px] md:!max-w-[800px] scrollable-container overflow-y-scroll !h-full !max-h-[90vh] ${classProp}`}
     >
       <div className="mt-5 w-full">{children}</div>
     </Modal>
