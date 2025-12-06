@@ -1,7 +1,7 @@
 // @ts-ignore
-import Rodal from "rodal";
+
 import { classes } from "../utils";
-import "rodal/lib/rodal.css";
+import { Modal } from "antd";
 
 // interface RodalProps {
 //   children: React.ReactNode;
@@ -10,7 +10,7 @@ import "rodal/lib/rodal.css";
 //   className?: string;
 //   onClose: () => void;
 // }
-const Modal = ({
+const CustomModal = ({
   children,
   isVisible,
   customStyles,
@@ -18,16 +18,29 @@ const Modal = ({
   onClose,
 }) => {
   return (
-    <Rodal
-      visible={isVisible}
-      onClose={onClose}
-      customStyles={customStyles}
-      className={classes("rounded-lg p-6", className)}
-      showCloseButton={true}
+    <Modal
+      open={isVisible}
+      closable={true}
+      footer={null}
+      onCancel={onClose} // <-- must be onCancel
+      modalRender={
+        typeof customStyles === "function"
+          ? customStyles
+          : (modal) => (
+              <div
+                className={classes("", className)}
+                style={customStyles}
+              >
+                {modal}
+              </div>
+            )
+      }
+      
+      className="!w-full max-w-[300px] md:!max-w-[800px]   overflow-y-scroll !h-fit !max-h-[90vh]"
     >
-      <div className="mt-5">{children}</div>
-    </Rodal>
+      <div className="mt-5 w-full">{children}</div>
+    </Modal>
   );
 };
 
-export default Modal;
+export default CustomModal;

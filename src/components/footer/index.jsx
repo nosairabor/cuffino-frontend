@@ -110,14 +110,14 @@ export default function Footer({utilityClassName}) {
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center px-6 md:px-0">
             <div className="md:text-start lg:text-center text-sm md:text-base">
               <p className="mb-0">
-                © {new Date().getFullYear()} Cufino. Design & Develop with{" "}
+                © {new Date().getFullYear()} Cuffino. Designed & Developed By{" "}
                 <i className="mdi mdi-heart text-red-600"></i> by{" "}
                 <Link
                   href="https://shreethemes.in/"
                   target="_blank"
                   className="text-reset"
                 >
-                  Shreethemes
+                  Cuffino Technologies
                 </Link>
                 .
               </p>

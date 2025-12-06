@@ -133,7 +133,7 @@ const OrderCheckoutPage = () => {
           <DesktopNavbar textColor={`!text-black`} />
         </div>
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0 pt-6 sm:pt-10 px-5 md:px-8 lg:px-[100px]">
+        <div className="flex sm:flex-row justify-between items-center gap-3 sm:gap-0 pt-6 sm:pt-10 px-5 md:px-8 lg:px-[100px]">
           <Link
             href="/cart"
             className="text-lg sm:text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center"

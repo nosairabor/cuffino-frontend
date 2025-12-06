@@ -461,7 +461,7 @@ const CartPage = () => {
                           e.target.blur();
                         }
                       }}
-                      className="w-5 md:w-16 text-center border-none focus:outline-none"
+                      className="w-8 sm:w-9 md:w-16 text-center border-none focus:outline-none"
                       min="1"
                       disabled={updateCartItem.isPending}
                     />
@@ -493,7 +493,7 @@ const CartPage = () => {
 
           {/* Cart Summary */}
           <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
-            <div className="md:flex md:justify-between md:items-center mb-4">
+            <div className="flex justify-between items-center mb-4">
               <span className="text-lg font-semibold text-gray-900">
                 Taxes:{" "}
               </span>
@@ -505,7 +505,7 @@ const CartPage = () => {
                 )}
               </span>
             </div>
-            <div className="md:flex md:justify-between md:items-center mb-4">
+            <div className="flex justify-between items-center mb-4">
               <span className="text-lg font-semibold text-gray-900">
                 Total Discount:{" "}
               </span>
@@ -533,7 +533,7 @@ const CartPage = () => {
 
           {/* Checkout Button */}
           <div className="flex justify-center ">
-            <div className="">
+            <div className="md:w-[400px]">
               <Button
                 type="button"
                 onClick={() => router.push("/checkout/order")}

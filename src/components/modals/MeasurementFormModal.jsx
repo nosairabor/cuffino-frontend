@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import Modal from "./index";
 import FormikControl from "../formik/formikControl";
 import Button from "../button";
 import { TextError } from "../utils";
@@ -14,6 +13,7 @@ import { UserServices } from "@/services/user";
 import { ClipLoader } from "react-spinners";
 import CustomSelect from "../select";
 import { ProductServices } from "@/services/product";
+import CustomModal from "./index";
 
 const MeasurementFormModal = ({
   isVisible,
@@ -296,16 +296,16 @@ const MeasurementFormModal = ({
   };
 
   return (
-    <Modal
+    <CustomModal
       isVisible={isVisible}
       onClose={onClose}
-      customStyles={{
-        overflowY: "scroll",
-        height: "fit-content",
-        width: "90%",
-        maxWidth: "800px",
-        maxHeight: "90vh",
-      }}
+      // customStyles={{
+      //   overflowY: "scroll",
+      //   height: "fit-content",
+      //   width: "90%",
+      //   maxWidth: "800px",
+      //   maxHeight: "90vh",
+      // }}
     >
       <div className="flex flex-col gap-4 px-4 lg:px-0">
         <h3 className="text-xl lg:text-2xl text-center uppercase font-bold tracking-wider">
@@ -766,7 +766,7 @@ const MeasurementFormModal = ({
           )}
         </div>
       </div>
-    </Modal>
+    </CustomModal>
   );
 };
 
