@@ -5,6 +5,7 @@ export const OrdersServices = {
     axiosInstance.post(`/cart/${userId}/convert-to-order`, payload),
   createOrder: (payload) => axiosInstance.post("/order/add", payload),
   getOrder: (orderId) => axiosInstance.get(`/order/get/${orderId}`),
+  getAllOrders: (userId) => axiosInstance.get(`/order/customer/${userId}`),
   initiatePayment: (orderId, payload) =>
     axiosInstance.post(`/payments/orders/${orderId}/initiate`, payload),
 };

@@ -9,6 +9,7 @@ import { Playfair_Display } from "next/font/google";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import { IoChevronBack } from "react-icons/io5";
+import Image from "next/image";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -30,36 +31,63 @@ const CheckoutSuccessPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <div className=" linearGradientBackground  pb-12">
+      <div className="linearGradientBackground pb-8 sm:pb-12">
         <div className="xl:px-[100px]">
           <DesktopNavbar textColor={`!text-black`} />
         </div>
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-0 lg:px-[100px]" />
+        <div className="flex sm:flex-row justify-end gap-3 sm:gap-0 pt-4 sm:pt-6 md:pt-10 px-5 md:px-8 lg:px-[100px]">
+          <Link
+            href="/products"
+            className="text-xs sm:text-sm md:text-base text-[#3A2D28] underline"
+          >
+            Continue shopping
+          </Link>
+        </div>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 px-4 md:px-8 lg:px-16 xl:px-24 2xl:px-32 py-16">
+      <div className="flex-1 px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24 2xl:px-32 py-8 sm:py-12 md:py-16">
         <div className="max-w-2xl mx-auto text-center">
-          {/* Success Icon */}
-          <div className="mb-8">
-            <div className="mx-auto w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
-              <FiCheckCircle className="w-12 h-12 text-green-600" />
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 px-4">
+            Payment Successful!
+          </h1>
+          <div className="flex justify-center items-center mt-8 sm:mt-12 md:mt-[60px] px-4">
+            <div className="w-full max-w-md sm:max-w-lg md:max-w-xl">
+              <Image
+                src="/assets/images/successPage/success.svg"
+                alt="Success"
+                width={500}
+                height={400}
+                className="w-full h-auto object-contain"
+              />
             </div>
           </div>
 
           {/* Success Message */}
-          <div className="mb-8 space-y-3">
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
-              Thank You for Your Order!
-            </h1>
-            <p className="text-lg text-gray-600">
-              Your order has been successfully placed and is being processed.
+          <div className="mt-8 sm:mt-12 space-y-3 px-4">
+            <p className="text-lg sm:text-2xl text-primary">
+              We've received your payment.
             </p>
-            
+            <div className="pt-4 sm:pt-7 space-y-2 sm:space-y-3">
+              <p className="text-sm sm:text-lg text-[#3A2D28]">
+                Thank you for shopping with Cuffino!
+              </p>
+              <p className="text-sm sm:text-lg text-[#3A2D28]">
+                We'll let you know when your items have been shipped.
+              </p>
+            </div>
+          </div>
+
+          <div className=" sm:text-base md:text-lg text-[#3A2D28] text-center mt-12 sm:mt-16 md:mt-20 -mb-6 sm:-mb-12 px-4">
+            Need our assistance?{" "}
+            <Link href="/contact" className="text-primary underline">
+              Contact us
+            </Link>
           </div>
 
           {/* Order Details */}
-          <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 mt-[60px]">
+          {/* <div className="bg-white rounded-lg shadow-lg p-6 md:p-8 mt-[60px]">
             <h2 className="text-xl font-semibold text-gray-900 mb-4">
               What's Next?
             </h2>
@@ -105,36 +133,11 @@ const CheckoutSuccessPage = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-[60px]" >
-            <Link
-              href="/products"
-              className="flex items-center justify-center space-x-2 bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
-            >
-              <FiHome className="w-5 h-5" />
-              <span>Continue Shopping</span>
-            </Link>
-            {/* <Link
-              href="/products"
-              className="flex items-center justify-center space-x-2 bg-white text-primary border-2 border-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-colors"
-            >
-              <FiShoppingBag className="w-5 h-5" />
-              <span>Browse Products</span>
-            </Link> */}
-          </div>
 
           {/* Additional Info */}
-          <div className="mt-8 p-4 bg-blue-50 rounded-lg">
-            <p className="text-sm text-blue-800">
-              <strong>Need help?</strong> Contact our customer support at{" "}
-              <a href="mailto:support@cuffino.com" className="underline">
-                support@cuffino.com
-              </a>{" "}
-              or call us at +1 (555) 123-4567
-            </p>
-          </div>
         </div>
       </div>
 

@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import Modal from "./index";
 import FormikControl from "../formik/formikControl";
 import Button from "../button";
 import { TextError } from "../utils";
@@ -12,6 +11,9 @@ import { useQuery } from "@tanstack/react-query";
 import useAuth from "@/core/zustand/auth.store";
 import { UserServices } from "@/services/user";
 import { ClipLoader } from "react-spinners";
+import CustomSelect from "../select";
+import { ProductServices } from "@/services/product";
+import CustomModal from "./index";
 
 const MeasurementFormModal = ({
   isVisible,
@@ -27,15 +29,58 @@ const MeasurementFormModal = ({
   const { user } = useAuth();
   const [mode, setMode] = useState("select"); // "select" or "new"
   const [selectedMeasurementId, setSelectedMeasurementId] = useState(null);
+  const [customColors, setCustomColors] = useState([]);
+  const [customSizes, setCustomSizes] = useState([]);
 
   // Fetch saved measurements
-  const { data: measurementsData, isLoading: isLoadingMeasurements } = useQuery({
-    queryKey: ["userMeasurements", user?.userId],
-    queryFn: () => UserServices.getUserMeasurements(user?.userId),
-    enabled: !!user?.userId && isVisible,
+  const { data: measurementsData, isLoading: isLoadingMeasurements } = useQuery(
+    {
+      queryKey: ["userMeasurements", user?.userId],
+      queryFn: () => UserServices.getUserMeasurements(user?.userId),
+      enabled: !!user?.userId && isVisible,
+    }
+  );
+
+  const getProductById = useQuery({
+    queryKey: ["productById", productId],
+    queryFn: () => ProductServices.getProductById(productId),
+    enabled: !!productId,
   });
 
   const savedMeasurements = measurementsData?.data || [];
+
+  // Convert customizationValue string to array of {value, label} objects for dropdown
+  useEffect(() => {
+    if (getProductById?.data) {
+      setCustomColors(
+        getProductById?.data?.data?.customizations?.[0]?.customizationValue?.split(
+          ","
+        ) || []
+      );
+      setCustomSizes(
+        getProductById?.data?.data?.customizations?.[1]?.customizationValue?.split(
+          ","
+        ) || []
+      );
+    }
+    // console.log("CUSTOM COLORShjgh:", getProductById?.data?.data);
+  }, [getProductById?.data]);
+
+  const selectCustomColor = customColors
+    .map((color) => color.trim())
+    .filter((color) => color.length > 0)
+    .map((color) => ({
+      value: color,
+      label: color,
+    }));
+
+  const selectCustomSize = customSizes
+    .map((size) => size.trim())
+    .filter((size) => size.length > 0)
+    .map((size) => ({
+      value: size,
+      label: size,
+    }));
 
   // Reset state when modal opens
   useEffect(() => {
@@ -58,11 +103,20 @@ const MeasurementFormModal = ({
     thigh: "",
     calf: "",
     additionalNotes: "",
-    additionalProp1: "",
-    additionalProp2: "",
-    additionalProp3: "",
+    // additionalProp1: "",
+    // additionalProp2: "",
+    // additionalProp3: "",
     measurementProfileId: 0,
-    customizations: [],
+    customizations: [
+      {
+        productCustomizationId: "", // e.g., "Color"
+        value: "",
+      },
+      {
+        productCustomizationId: "", // e.g., "Size"
+        value: "",
+      },
+    ],
   };
 
   const validationSchema = Yup.object({
@@ -106,7 +160,9 @@ const MeasurementFormModal = ({
   });
 
   const handleSelectMeasurement = (measurement) => {
-    setSelectedMeasurementId(measurement.profileId || measurement.measurementId);
+    setSelectedMeasurementId(
+      measurement.profileId || measurement.measurementId
+    );
   };
 
   const handleUseSelectedMeasurement = () => {
@@ -142,6 +198,7 @@ const MeasurementFormModal = ({
         calf: parseFloat(selectedMeasurement.calf) || 0,
         additionalNotes: selectedMeasurement.additionalNotes || "",
         customFields: selectedMeasurement.customFields || {},
+        customizations: [],
       },
       measurementId: selectedMeasurementId,
       customizations: [],
@@ -182,14 +239,15 @@ const MeasurementFormModal = ({
           thigh: parseFloat(values.thigh) || 0,
           calf: parseFloat(values.calf) || 0,
           additionalNotes: values.additionalNotes || "",
-          customFields: {
-            additionalProp1: values.additionalProp1 || "",
-            additionalProp2: values.additionalProp2 || "",
-            additionalProp3: values.additionalProp3 || "",
-          },
+          // customFields: {
+          //   additionalProp1: values.additionalProp1 || "",
+          //   additionalProp2: values.additionalProp2 || "",
+          //   additionalProp3: values.additionalProp3 || "",
+          // },
+          customizations: [],
         },
         measurementId: values.measurementProfileId || 0,
-        customizations: values.customizations || [],
+        customizations: [],
       };
 
       // Save measurements to parent component
@@ -214,16 +272,17 @@ const MeasurementFormModal = ({
   };
 
   return (
-    <Modal
+    <CustomModal
       isVisible={isVisible}
       onClose={onClose}
-      customStyles={{
-        overflowY: "scroll",
-        height: "fit-content",
-        width: "90%",
-        maxWidth: "800px",
-        maxHeight: "90vh",
-      }}
+      classProp="!h-full"
+      // customStyles={{
+      //   overflowY: "scroll",
+      //   height: "fit-content",
+      //   width: "90%",
+      //   maxWidth: "800px",
+      //   maxHeight: "90vh",
+      // }}
     >
       <div className="flex flex-col gap-4 px-4 lg:px-0">
         <h3 className="text-xl lg:text-2xl text-center uppercase font-bold tracking-wider">
@@ -289,7 +348,8 @@ const MeasurementFormModal = ({
                     {savedMeasurements.map((measurement, index) => {
                       const measurementId =
                         measurement.profileId || measurement.measurementId;
-                      const isSelected = selectedMeasurementId === measurementId;
+                      const isSelected =
+                        selectedMeasurementId === measurementId;
 
                       return (
                         <div
@@ -380,245 +440,217 @@ const MeasurementFormModal = ({
 
           {/* Add New Measurement Form */}
           {mode === "new" && (
-          <Formik
-            initialValues={initialValues}
-            validationSchema={validationSchema}
-            onSubmit={onSubmit}
-            validateOnChange={false}
-            validateOnBlur={false}
-          >
-            {(formik) => {
-              return (
-                <Form className="space-y-[20px]">
-                  {/* Body Measurements */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-8">
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Bust (inches) <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="bust"
-                        placeholder="Enter bust measurement"
-                        className="w-full"
-                        step="0.1"
-                      />
+            <Formik
+              initialValues={initialValues}
+              validationSchema={validationSchema}
+              onSubmit={onSubmit}
+              validateOnChange={false}
+              validateOnBlur={false}
+            >
+              {(formik) => {
+                return (
+                  <Form className="space-y-[20px]">
+                    {/* Body Measurements */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-8">
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Bust (inches) <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="bust"
+                          placeholder="Enter bust measurement"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Waist (inches) <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="waist"
+                          placeholder="Enter waist measurement"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Hips (inches) <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="hips"
+                          placeholder="Enter hips measurement"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Shoulder Width (inches){" "}
+                          <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="shoulderWidth"
+                          placeholder="Enter shoulder width"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Arm Length (inches){" "}
+                          <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="armLength"
+                          placeholder="Enter arm length"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Leg Length (inches){" "}
+                          <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="legLength"
+                          placeholder="Enter leg length"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Neck (inches) <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="neck"
+                          placeholder="Enter neck measurement"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Sleeve Length (inches){" "}
+                          <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="sleeveLength"
+                          placeholder="Enter sleeve length"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Inseam (inches){" "}
+                          <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="inseam"
+                          placeholder="Enter inseam"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Thigh (inches) <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="thigh"
+                          placeholder="Enter thigh measurement"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
+
+                      <div className="">
+                        <p className="text-sm md:text-sm pb-1 font-semibold">
+                          Calf (inches) <span className="text-red-600">*</span>
+                        </p>
+                        <FormikControl
+                          control="input"
+                          type="number"
+                          label=""
+                          name="calf"
+                          placeholder="Enter calf measurement"
+                          className="w-full"
+                          step="0.1"
+                        />
+                      </div>
                     </div>
 
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Waist (inches) <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="waist"
-                        placeholder="Enter waist measurement"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Hips (inches) <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="hips"
-                        placeholder="Enter hips measurement"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Shoulder Width (inches){" "}
-                        <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="shoulderWidth"
-                        placeholder="Enter shoulder width"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Arm Length (inches){" "}
-                        <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="armLength"
-                        placeholder="Enter arm length"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Leg Length (inches){" "}
-                        <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="legLength"
-                        placeholder="Enter leg length"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Neck (inches) <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="neck"
-                        placeholder="Enter neck measurement"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Sleeve Length (inches){" "}
-                        <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="sleeveLength"
-                        placeholder="Enter sleeve length"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Inseam (inches) <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="inseam"
-                        placeholder="Enter inseam"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Thigh (inches) <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="thigh"
-                        placeholder="Enter thigh measurement"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-
-                    <div className="">
-                      <p className="text-sm md:text-sm pb-1 font-semibold">
-                        Calf (inches) <span className="text-red-600">*</span>
-                      </p>
-                      <FormikControl
-                        control="input"
-                        type="number"
-                        label=""
-                        name="calf"
-                        placeholder="Enter calf measurement"
-                        className="w-full"
-                        step="0.1"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Additional Notes */}
-                  <FormikControl
-                    control="input"
-                    type="text"
-                    label="Additional Notes"
-                    name="additionalNotes"
-                    placeholder="Any additional notes or special requirements"
-                    className="w-full"
-                  />
-
-                  {/* Custom Fields */}
-                  <div className="space-y-4">
-                    <h4 className="text-lg font-semibold">Custom Fields</h4>
+                    {/* Additional Notes */}
                     <FormikControl
                       control="input"
                       type="text"
-                      label="Additional Property 1"
-                      name="additionalProp1"
-                      placeholder="Enter custom field 1"
+                      label="Additional Notes"
+                      name="additionalNotes"
+                      placeholder="Any additional notes or special requirements"
                       className="w-full"
                     />
-                    <FormikControl
-                      control="input"
-                      type="text"
-                      label="Additional Property 2"
-                      name="additionalProp2"
-                      placeholder="Enter custom field 2"
-                      className="w-full"
-                    />
-                    <FormikControl
-                      control="input"
-                      type="text"
-                      label="Additional Property 3"
-                      name="additionalProp3"
-                      placeholder="Enter custom field 3"
-                      className="w-full"
-                    />
-                  </div>
 
-                  <div className="pt-2">
-                    <Button
-                      className="bg-primary text-white w-full rounded-md"
-                      type="submit"
-                      disable={formik.isSubmitting}
-                      loading={formik.isSubmitting || formik.isLoading}
-                    >
-                      {formik.isSubmitting ? "Saving..." : "Save"}
-                    </Button>
-                  </div>
-                </Form>
-              );
-            }}
-          </Formik>
+                    <div className="pt-2">
+                      <Button
+                        className="bg-primary text-white w-full rounded-md"
+                        type="submit"
+                        disable={formik.isSubmitting}
+                        loading={formik.isSubmitting || formik.isLoading}
+                      >
+                        {formik.isSubmitting ? "Saving..." : "Save"}
+                      </Button>
+                    </div>
+                  </Form>
+                );
+              }}
+            </Formik>
           )}
         </div>
       </div>
-    </Modal>
+    </CustomModal>
   );
 };
 

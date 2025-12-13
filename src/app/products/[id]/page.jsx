@@ -22,6 +22,7 @@ import { CartServices } from "@/services/cart";
 import useAuth from "@/core/zustand/auth.store";
 import { useQueryClient } from "@tanstack/react-query";
 import useUtility from "@/core/zustand/utility";
+import CustomSelect from "@/components/select";
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -29,6 +30,10 @@ const ProductDetailPage = () => {
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedHeight, setSelectedHeight] = useState("");
   const [selectedColor, setSelectedColor] = useState("");
+  const [selectedSizeCustomization, setSelectedSizeCustomization] =
+    useState("");
+  const [selectedColorCustomization, setSelectedColorCustomization] =
+    useState("");
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
   const [isMeasurementModalVisible, setIsMeasurementModalVisible] =
@@ -101,7 +106,25 @@ const ProductDetailPage = () => {
   };
 
   const handleSaveMeasurements = (measurementData) => {
-    setSavedMeasurementData(measurementData);
+    // Add customizations from product page to measurement data
+    const measurementDataWithCustomizations = {
+      ...measurementData,
+      customizations: [
+        {
+          productCustomizationId: selectedColorCustomization
+            ? result?.customizations?.[0]?.customizationId || 0
+            : 0,
+          value: selectedColorCustomization || "",
+        },
+        {
+          productCustomizationId: selectedSizeCustomization
+            ? result?.customizations?.[1]?.customizationId || 0
+            : 0,
+          value: selectedSizeCustomization || "",
+        },
+      ],
+    };
+    setSavedMeasurementData(measurementDataWithCustomizations);
     // Reset added to cart status when measurements are updated
     setIsAddedToCart(false);
   };
@@ -120,9 +143,24 @@ const ProductDetailPage = () => {
 
     try {
       // Use the current quantity from state, not from savedMeasurementData
+      // Add customizations from product page state
       const measurementDataToSend = {
         ...savedMeasurementData,
         quantity: quantity,
+        customizations: [
+          {
+            productCustomizationId: selectedColorCustomization
+              ? result?.customizations?.[0]?.customizationId || 0
+              : 0,
+            value: selectedColorCustomization || "",
+          },
+          {
+            productCustomizationId: selectedSizeCustomization
+              ? result?.customizations?.[1]?.customizationId || 0
+              : 0,
+            value: selectedSizeCustomization || "",
+          },
+        ],
       };
 
       const response = await CartServices.addToCart(
@@ -173,6 +211,28 @@ const ProductDetailPage = () => {
   });
 
   const result = productById.data;
+
+  // Process customizations for dropdowns
+  const customColors =
+    result?.customizations?.[0]?.customizationValue?.split(",") || [];
+  const customSizes =
+    result?.customizations?.[1]?.customizationValue?.split(",") || [];
+
+  const selectCustomColor = customColors
+    .map((color) => color.trim())
+    .filter((color) => color.length > 0)
+    .map((color) => ({
+      value: color,
+      label: color,
+    }));
+
+  const selectCustomSize = customSizes
+    .map((size) => size.trim())
+    .filter((size) => size.length > 0)
+    .map((size) => ({
+      value: size,
+      label: size,
+    }));
 
   return (
     <>
@@ -234,7 +294,7 @@ const ProductDetailPage = () => {
               {/* Product Info */}
               <div className="pt-7 md:pt-0 space-y-5 md:w-[450px]">
                 <div>
-                  <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+                  <h1 className="text-2xl md:text-3xl font-bold text-black">
                     {result?.name}
                   </h1>
                   <p className="text-xl md:text-2xl font-semibold text-primary pt-4 md:pt-6">
@@ -243,21 +303,21 @@ const ProductDetailPage = () => {
                 </div>
 
                 <div className="">
-                  <p className="text-gray-600 leading-relaxed mb-4">
+                  <p className="text-black leading-relaxed mb-4">
                     {result?.description}
                   </p>
-                  <p className="text-gray-600 pt-2">
+                  {/* <p className="text-gray-600 pt-2">
                     <strong>Fabric:</strong> {product.fabric}
-                  </p>
-                  <p className="text-gray-600">
+                  </p> */}
+                  {/* <p className="text-gray-600">
                     <strong>Custom sizing available</strong>
-                  </p>
+                  </p> */}
                 </div>
 
                 {/* Size Selection */}
                 <div className="pt-4">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-lg font-semibold text-gray-900">
+                    <h3 className="text-base sm:text-lg font-semibold text-gray-900">
                       Size: (US) *
                     </h3>
                     <Link
@@ -274,10 +334,10 @@ const ProductDetailPage = () => {
                         : selectedSize
                     }
                     onChange={(e) => setSelectedSize(e.target.value)}
-                    className={`w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-black ${
+                    className={`w-full p-3 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary placeholder:text-primary ${
                       hasCompletedMeasurement
-                        ? "border-green-500 bg-green-50 text-green-700"
-                        : "border-gray-300"
+                        ? "border-[#A8674699] text-primary"
+                        : "border-[#A8674699]"
                     }`}
                     placeholder={
                       hasCompletedMeasurement
@@ -332,15 +392,58 @@ const ProductDetailPage = () => {
                   </select>
                 </div> */}
 
+                 {/* Customizations */}
+                 {selectCustomColor.length > 0 && (
+                  <div>
+                    <label className="text-base sm:text-lg font-medium  text-gray-900  block">
+                      {result?.customizations?.[0]?.description}
+                    </label>
+                    <CustomSelect
+                      className="w-full"
+                      options={selectCustomColor}
+                      borderStyle={true}
+                      // textColor={true}
+                      onChange={(option) => {
+                        setSelectedColorCustomization(option?.value || "");
+                        setIsAddedToCart(false);
+                      }}
+                      value={selectCustomColor.find(
+                        (option) => option.value === selectedColorCustomization
+                      )}
+                    />
+                  </div>
+                )}
+
+                {selectCustomSize.length > 0 && (
+                  <div className="pt-4">
+                    <label className="text-base sm:text-lg font-medium text-gray-900  block">
+                      {result?.customizations?.[1]?.description}
+                    </label>
+                    <CustomSelect
+                      className="w-full !text-black !border-black"
+                      borderStyle={true}
+                      // textColor={true}
+                      options={selectCustomSize}
+                      onChange={(option) => {
+                        setSelectedSizeCustomization(option?.value || "");
+                        setIsAddedToCart(false);
+                      }}
+                      value={selectCustomSize.find(
+                        (option) => option.value === selectedSizeCustomization
+                      )}
+                    />
+                  </div>
+                )}
+
                 {/* Quantity Selector */}
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900 pt-4">
                     Quantity
                   </h3>
                   <div className="flex items-center space-x-3">
                     <button
                       onClick={() => handleQuantityChange(-1)}
-                      className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50"
+                      className="w-10 h-10 border border-[#A8674699] text-primary rounded-md flex items-center justify-center hover:bg-gray-50"
                     >
                       -
                     </button>
@@ -351,17 +454,19 @@ const ProductDetailPage = () => {
                         setQuantity(parseInt(e.target.value) || 1);
                         setIsAddedToCart(false);
                       }}
-                      className="w-20 h-10 border border-gray-300 rounded-md text-center focus:outline-none focus:ring-2 focus:ring-primary"
+                      className="w-20 h-10 border border-[#A8674699] rounded-md text-center focus:outline-none focus:ring-2 focus:ring-primary"
                       min="1"
                     />
                     <button
                       onClick={() => handleQuantityChange(1)}
-                      className="w-10 h-10 border border-gray-300 rounded-md flex items-center justify-center hover:bg-gray-50"
+                      className="w-10 h-10 border border-[#A8674699] text-primary rounded-md flex items-center justify-center hover:bg-gray-50"
                     >
                       +
                     </button>
                   </div>
                 </div>
+
+               
 
                 {/* Add to Cart Button */}
                 <div className="pt-6">

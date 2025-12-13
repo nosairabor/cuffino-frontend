@@ -131,30 +131,30 @@ const CartPage = () => {
     enabled: !!currentOrderId,
   });
 
-  const initiatePayment = useMutation({
-    mutationFn: async () => {
-      if (!orderId) return;
-      try {
-        const response = await OrdersServices.initiatePayment(orderId, {
-          paymentMethod: "CARD",
-          successUrl: `https://yourapp.com/payment/success?orderId=${orderId}`,
-          cancelUrl: `https://yourapp.com/payment/cancel?orderId=${orderId}`,
-          returnUrl: `https://yourapp.com/payment/return?orderId=${orderId}`,
-        });
-        return response?.data;
-      } catch (error) {
-        // toast.error("Failed to initiate order");
-      }
-    },
-    onSuccess: (data) => {
-      toast.success("Order initiated successfully");
-      setClientSecret(data?.clientSecret);
-      router.push("/checkout/stripe");
-    },
-    onError: (error) => {
-      toast.error("Failed to initiate order");
-    },
-  });
+  // const initiatePayment = useMutation({
+  //   mutationFn: async () => {
+  //     if (!orderId) return;
+  //     try {
+  //       const response = await OrdersServices.initiatePayment(orderId, {
+  //         paymentMethod: "CARD",
+  //         successUrl: `https://yourapp.com/payment/success?orderId=${orderId}`,
+  //         cancelUrl: `https://yourapp.com/payment/cancel?orderId=${orderId}`,
+  //         returnUrl: `https://yourapp.com/payment/return?orderId=${orderId}`,
+  //       });
+  //       return response?.data;
+  //     } catch (error) {
+  //       // toast.error("Failed to initiate order");
+  //     }
+  //   },
+  //   onSuccess: (data) => {
+  //     toast.success("Order initiated successfully");
+  //     setClientSecret(data?.clientSecret);
+  //     router.push("/checkout/stripe");
+  //   },
+  //   onError: (error) => {
+  //     toast.error("Failed to initiate order");
+  //   },
+  // });
 
   useEffect(() => {
     createOrder();
@@ -289,9 +289,13 @@ const CartPage = () => {
         </div>
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
         <div className="flex justify-between items-center pt-10 px-5 md:px-8 lg:px-[100px] ">
-          <div>
-            <h1 className="text-2xl md:text-3xl text-primary mb-2">Cart</h1>
-          </div>
+        <Link
+            href="/cart"
+            className="text-lg sm:text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center"
+          >
+            <IoChevronBack className="font-black" />
+            <p>Products</p>
+          </Link>
           <Link href="/products" className="text-primary hover:underline">
             Continue shopping
           </Link>
@@ -358,8 +362,8 @@ const CartPage = () => {
         </div> */}
 
           {/* Warning Message */}
-          <div className="border-2 border-red-500 bg-red-50 mx-4 md:mx-0 p-4 mb-8 rounded-md">
-            <p className="text-red-700 text-sm">
+          <div className="border-2 border-amber-500 bg-amber-50 mx-4 md:mx-0 p-4 mb-8 rounded-md">
+            <p className="text-amber-700 text-sm">
               Kindly note that production timeline would be X -Y working days.
               Ensure accurate size/ measurement have been provided on selected
               order. If unsure of sizing, please refer to Sizing Chart.
@@ -457,7 +461,7 @@ const CartPage = () => {
                           e.target.blur();
                         }
                       }}
-                      className="w-5 md:w-16 text-center border-none focus:outline-none"
+                      className="w-8 sm:w-9 md:w-16 text-center border-none focus:outline-none"
                       min="1"
                       disabled={updateCartItem.isPending}
                     />
@@ -489,7 +493,7 @@ const CartPage = () => {
 
           {/* Cart Summary */}
           <div className="bg-white rounded-lg shadow-sm border p-6 mb-8">
-            <div className="md:flex md:justify-between md:items-center mb-4">
+            <div className="flex justify-between items-center mb-4">
               <span className="text-lg font-semibold text-gray-900">
                 Taxes:{" "}
               </span>
@@ -501,7 +505,7 @@ const CartPage = () => {
                 )}
               </span>
             </div>
-            <div className="md:flex md:justify-between md:items-center mb-4">
+            <div className="flex justify-between items-center mb-4">
               <span className="text-lg font-semibold text-gray-900">
                 Total Discount:{" "}
               </span>
@@ -529,20 +533,14 @@ const CartPage = () => {
 
           {/* Checkout Button */}
           <div className="flex justify-center ">
-            <div className="">
+            <div className="md:w-[400px]">
               <Button
                 type="button"
-                onClick={() => initiatePayment.mutate()}
-                disable={
-                  !currentOrderId || initiatePayment?.isPending || createOrderLoader
-                }
-                className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${
-                  initiatePayment?.isPending
-                    ? "bg-gray-400 text-gray-200 cursor-not-allowed"
-                    : "bg-primary text-white hover:bg-opacity-90"
-                }`}
+                onClick={() => router.push("/checkout/order")}
+                disable={!currentOrderId || createOrderLoader}
+                className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${"bg-primary text-white hover:bg-opacity-90"}`}
               >
-                {initiatePayment?.isPending ? "Processing..." : "Checkout"}
+                Checkout
               </Button>
             </div>
           </div>
