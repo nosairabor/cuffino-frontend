@@ -8,6 +8,7 @@ import Button from "../button";
 import { toast } from "sonner";
 import useAuth from "@/core/zustand/auth.store";
 import CustomModal from "./index";
+import AutoComplete from "../input/AutoComplete";
 
 const getValidationSchema = (updateAddress) => {
   if (!updateAddress) return Yup.object({});
@@ -96,14 +97,7 @@ const AddressConfirmationModal = ({ isVisible, onClose, onConfirm }) => {
             >
               {(formik) => (
                 <Form className="space-y-4">
-                  <FormikControl
-                    control="input"
-                    type="text"
-                    label="New Address"
-                    name="address"
-                    placeholder="Enter your new address"
-                    className="w-full"
-                  />
+                  <AutoComplete form={formik} name="address" />
 
                   <div className="flex gap-3 pt-2">
                     {/* <Button

@@ -3,14 +3,14 @@ import { Autocomplete, useJsApiLoader } from "@react-google-maps/api";
 
 const libraries = ["places"];
 
-const AddressAutocomplete = ({ form }) => {
+const AddressAutocomplete = ({ form, name = "address" }) => {
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY || "",
     libraries,
   });
 
   const autocompleteRef = useRef(null);
-  const [inputValue, setInputValue] = useState(form.values.homeAddress || "");
+  const [inputValue, setInputValue] = useState(form.values[name] || "");
 
   const handlePlaceSelect = () => {
     if (!autocompleteRef.current) return;
@@ -32,10 +32,10 @@ const AddressAutocomplete = ({ form }) => {
         component.types.includes("postal_code")
       )?.long_name || "";
     setInputValue(address);
-    form.setFieldValue("homeAddress", address);
-    form.setFieldValue("city", city);
-    form.setFieldValue("state", state);
-    form.setFieldValue("zipCode", zipCode.replace(" ", ""));
+    form.setFieldValue(name, address);
+    form.setFieldValue(`${name}City`, city);
+    form.setFieldValue(`${name}State`, state);
+    form.setFieldValue(`${name}ZipCode`, zipCode.replace(" ", ""));
   };
 
   if (!isLoaded) return <p>Loading...</p>;
@@ -55,7 +55,7 @@ const AddressAutocomplete = ({ form }) => {
         className="mt-3 p-2 border rounded w-full"
         value={inputValue}
         onChange={(e) => {
-          form.setFieldValue("homeAddress", e.target.value);
+          form.setFieldValue(name, e.target.value);
           setInputValue(e.target.value);
         }}
       />

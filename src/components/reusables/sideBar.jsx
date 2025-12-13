@@ -14,14 +14,24 @@ const playFair = Playfair_Display({
 
 const navs = [
   {
+    id: 0,
+    title: "Home",
+    link: "/",
+  },
+  {
     id: 1,
-    title: "Shop",
-    link: "/shop",
+    title: "How It Works",
+    link: "/how-it-works",
   },
   {
     id: 2,
-    title: "Product",
-    link: "/products",
+    title: "Collection",
+    link: "/shop?category=all",
+  },
+  {
+    id: 3,
+    title: "Shop",
+    link: "/shop",
   },
   {
     id: 4,
