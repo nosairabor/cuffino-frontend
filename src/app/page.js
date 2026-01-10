@@ -205,7 +205,7 @@ export default function Home() {
           <div
             className={`${playFair.className} leading-tight font-[500] text-[40px] text-white flex flex-col items-center`}
           >
-            <h2 className="uppercase">Custom African Prints</h2>
+            <h2 className="uppercase">Custom African Fashion</h2>
             <h2 className="uppercase">Just for you</h2>
           </div>
           <div className="flex justify-center">

@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { Playfair_Display } from "next/font/google";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
+import AutoComplete from "@/components/input/AutoComplete";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -148,14 +149,7 @@ export default function Signup() {
                           <p className="text-base md:text-lg pb-1 font-normal">
                             Address: <span className="text-red-500">*</span>
                           </p>
-                          <FormikControl
-                            control="input"
-                            type="text"
-                            label=""
-                            name="address"
-                            placeholder=""
-                            className=" !w-full"
-                          />
+                         <AutoComplete form={formik} name="address" />
                         </div>
 
                         <div>

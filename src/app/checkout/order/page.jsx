@@ -19,7 +19,7 @@ import { CartServices } from "@/services/cart";
 import { OrdersServices } from "@/services/orders";
 import { UserServices } from "@/services/user";
 import Button from "@/components/button";
-import AddressConfirmationModal from "@/components/modals/AddressConfirmationModal";
+import AddressFormModal from "@/components/modals/AddressFormModal";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -38,7 +38,8 @@ const OrderCheckoutPage = () => {
   const { user, setUser } = useAuth();
   const queryClient = useQueryClient();
   const { clientSecret, setClientSecret, orderId, setOrderId } = useUtility();
-  const [isAddressModalVisible, setIsAddressModalVisible] = useState(false);
+  const [selectedAddressId, setSelectedAddressId] = useState(null);
+  const [showAddAddressModal, setShowAddAddressModal] = useState(false);
 
   // Refetch cart when page becomes visible
   useEffect(() => {
@@ -48,6 +49,27 @@ const OrderCheckoutPage = () => {
   }, [user?.userId, queryClient]);
 
   // Removed demo items - cart should only show actual user items
+
+  // Fetch user's delivery addresses
+  const { data: addresses, isLoading: isLoadingAddresses } = useQuery({
+    queryKey: ["addresses", user?.userId],
+    queryFn: async () => {
+      const res = await UserServices.getUsersAddresses(user?.userId);
+      return res?.data || [];
+    },
+    enabled: !!user?.userId,
+    onSuccess: (data) => {
+      // Set default address as selected initially
+      if (data && data.length > 0 && !selectedAddressId) {
+        const defaultAddress = data.find(addr => addr.isDefault);
+        if (defaultAddress) {
+          setSelectedAddressId(defaultAddress.addressId);
+        } else {
+          setSelectedAddressId(data[0].addressId);
+        }
+      }
+    },
+  });
 
   const handleQuantityChange = (cartItemId, newQuantity) => {
     if (newQuantity < 1) {
@@ -67,46 +89,39 @@ const OrderCheckoutPage = () => {
     enabled: !!orderId,
   });
 
-  // Address update mutation
-  const updateAddressMutation = useMutation({
-    mutationFn: async (newAddress) => {
-      const response = await UserServices.updateUser(
-        { address: newAddress },
-        user?.userId
-      );
+  // Order shipment address update mutation
+  const updateOrderShipmentMutation = useMutation({
+    mutationFn: async (addressId) => {
+      const response = await OrdersServices.updateOrderShipmentAddress(orderId, {
+        addressId: addressId,
+      });
       return response?.data;
     },
     onSuccess: (data) => {
-      if (data) {
-        setUser(data);
-      }
-      toast.success("Address updated successfully");
+      toast.success("Delivery address updated successfully");
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "Failed to update address");
+      toast.error(error?.response?.data?.message || "Failed to update delivery address");
     },
   });
 
-  const handleAddressConfirm = async (newAddress) => {
-    setIsAddressModalVisible(false);
-
-    // If address was updated, update it first
-    if (newAddress) {
-      try {
-        await updateAddressMutation.mutateAsync(newAddress);
-      } catch (error) {
-        console.error("Error updating address:", error);
-        return; // Don't proceed if address update fails
-      }
-    }
-
-    // Navigate to payment confirmation page
-    router.push("/checkout/payment-confirm");
+  const handleAddressSelect = (addressId) => {
+    setSelectedAddressId(addressId);
   };
 
-  const handlePayNowClick = () => {
-    // Open address confirmation modal instead of directly initiating payment
-    setIsAddressModalVisible(true);
+  const handlePayNowClick = async () => {
+    if (!selectedAddressId) {
+      toast.error("Please select a delivery address");
+      return;
+    }
+
+    try {
+      await updateOrderShipmentMutation.mutateAsync(selectedAddressId);
+      // Navigate to payment confirmation page
+      router.push("/checkout/payment-confirm");
+    } catch (error) {
+      console.error("Error updating order shipment address:", error);
+    }
   };
 
   //   useEffect(() => {
@@ -298,6 +313,103 @@ const OrderCheckoutPage = () => {
               </div>
             </div>
 
+            {/* Delivery Address Selection */}
+            <div className="bg-white shadow-sm p-4 sm:p-6 mb-6 sm:mb-8 rounded-lg">
+              <h3 className="text-lg font-semibold text-primary mb-4">Delivery Address</h3>
+
+              {isLoadingAddresses ? (
+                <div className="flex justify-center items-center py-4">
+                  <div className="animate-spin rounded-full h-6 w-6 border-t-2 border-b-2 border-primary"></div>
+                </div>
+              ) : addresses && addresses.length > 0 ? (
+                <div className="space-y-3">
+                  <p className="text-gray-700 text-sm mb-3">Select your delivery address:</p>
+                  {addresses.map((address) => (
+                    <div
+                      key={address.addressId}
+                      className={`border rounded-lg p-3 cursor-pointer transition-all ${
+                        selectedAddressId === address.addressId
+                          ? "border-primary bg-primary/5"
+                          : "border-gray-200 hover:border-gray-300"
+                      }`}
+                      onClick={() => handleAddressSelect(address.addressId)}
+                    >
+                      <div className="flex items-start">
+                        <input
+                          type="radio"
+                          name="deliveryAddress"
+                          checked={selectedAddressId === address.addressId}
+                          onChange={() => handleAddressSelect(address.addressId)}
+                          className="mt-1 mr-3 text-primary focus:ring-primary"
+                        />
+                        <div className="flex-1">
+                          <div className="font-medium text-gray-900 text-sm">
+                            {address.streetAddress}
+                          </div>
+                          {address.addressLine2 && (
+                            <div className="text-xs text-gray-600">
+                              {address.addressLine2}
+                            </div>
+                          )}
+                          <div className="text-xs text-gray-500">
+                            {address.city}, {address.state} {address.postalCode}
+                            {address.country && `, ${address.country}`}
+                          </div>
+                          {address.label && (
+                            <div className="text-xs text-gray-500 mt-1 italic">
+                              {address.label}
+                            </div>
+                          )}
+                          {address.isDefault && (
+                            <span className="inline-block mt-1 py-0.5 px-2 text-xs font-semibold bg-primary text-white rounded">
+                              Default
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-6">
+                  <div className="mb-3">
+                    <svg
+                      className="mx-auto h-8 w-8 text-gray-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                    </svg>
+                  </div>
+                  <p className="text-gray-500 text-sm mb-3">
+                    No delivery addresses found. Add one to continue.
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-4">
+                <Button
+                  type="button"
+                  className="w-full sm:w-auto bg-gray-200 text-gray-700 rounded"
+                  onClick={() => setShowAddAddressModal(true)}
+                >
+                  Add New Address
+                </Button>
+              </div>
+            </div>
+
             {/* Checkout Button */}
 
             {/* terms and conditions */}
@@ -337,10 +449,10 @@ const OrderCheckoutPage = () => {
               <Button
                 type="button"
                 onClick={handlePayNowClick}
-                disable={!orderId || createOrderLoader}
+                disable={!orderId || !selectedAddressId || createOrderLoader || updateOrderShipmentMutation.isLoading}
                 className="w-full sm:w-[400px] px-8 sm:px-12 !py-4 sm:!py-5 rounded-md font-semibold text-base sm:text-lg transition-colors bg-primary text-white hover:bg-opacity-90"
               >
-                Pay Now
+                {updateOrderShipmentMutation.isLoading ? "Updating Address..." : "Pay Now"}
               </Button>
               </div>
             
@@ -351,11 +463,32 @@ const OrderCheckoutPage = () => {
       {/* Footer */}
       <Footer />
 
-      {/* Address Confirmation Modal */}
-      <AddressConfirmationModal
-        isVisible={isAddressModalVisible}
-        onClose={() => setIsAddressModalVisible(false)}
-        onConfirm={handleAddressConfirm}
+      {/* Add Address Modal */}
+      <AddressFormModal
+        isVisible={showAddAddressModal}
+        onClose={() => setShowAddAddressModal(false)}
+        onSubmit={async (values, actions) => {
+          try {
+            await UserServices.addAddress(user.userId, {
+              streetAddress: values.streetAddress,
+              addressLine2: values.addressLine2 || "",
+              city: values.city,
+              state: values.state,
+              postalCode: values.postalCode,
+              country: values.country,
+              label: values.label || "",
+              isDefault: values.isDefault,
+            });
+            // Refetch addresses
+            queryClient.invalidateQueries({ queryKey: ["addresses", user.userId] });
+            setShowAddAddressModal(false);
+            actions.setSubmitting(false);
+          } catch (err) {
+            actions.setSubmitting(false);
+            throw err;
+          }
+        }}
+        submitLabel="Add Address"
       />
     </div>
   );

@@ -109,6 +109,30 @@ export default function Usertab() {
 
               <li className="navbar-item account-menu ms-0">
                 <Link
+                  href="/user-delivery-address"
+                  className={`navbar-link flex items-center py-2 rounded ${
+                    isActive("user-delivery-address")
+                      ? "text-primary"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  <span className="me-2 mb-0">
+                    <FiShoppingBag
+                      className={`size-4 ${
+                        isActive("user-delivery-address")
+                          ? "text-primary"
+                          : "text-gray-600"
+                      }`}
+                    ></FiShoppingBag>
+                  </span>
+                  <h6 className={`mb-0 font-medium ${isActive("user-delivery-address")}`}>
+                    Delivery Address
+                  </h6>
+                </Link>
+              </li>
+
+              <li className="navbar-item account-menu ms-0">
+                <Link
                   href="/user-setting"
                   className={`navbar-link flex items-center py-2 rounded ${
                     isActive("user-setting")
