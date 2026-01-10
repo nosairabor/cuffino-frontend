@@ -3,7 +3,8 @@ import { Autocomplete, useJsApiLoader } from "@react-google-maps/api";
 
 const libraries = ["places"];
 
-const AddressAutocomplete = ({ form, name = "address" }) => {
+const AddressAutocomplete = ({ form, name = "streetAddress", fieldNames = {} }) => {
+  const { city = "city", state = "state", postalCode = "postalCode" } = fieldNames;
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_API_KEY || "",
     libraries,
@@ -19,23 +20,24 @@ const AddressAutocomplete = ({ form, name = "address" }) => {
     if (!place || !place.address_components) return;
 
     const address = place.formatted_address || "";
-    const city =
+    const cityValue =
       place.address_components.find((component) =>
         component.types.includes("locality")
       )?.long_name || "";
-    const state =
+    const stateValue =
       place.address_components.find((component) =>
         component.types.includes("administrative_area_level_1")
       )?.long_name || "";
-    const zipCode =
+    const postalCodeValue =
       place.address_components.find((component) =>
         component.types.includes("postal_code")
       )?.long_name || "";
+
     setInputValue(address);
     form.setFieldValue(name, address);
-    form.setFieldValue(`${name}City`, city);
-    form.setFieldValue(`${name}State`, state);
-    form.setFieldValue(`${name}ZipCode`, zipCode.replace(" ", ""));
+    form.setFieldValue(city, cityValue);
+    form.setFieldValue(state, stateValue);
+    form.setFieldValue(postalCode, postalCodeValue.replace(" ", ""));
   };
 
   if (!isLoaded) return <p>Loading...</p>;
@@ -46,7 +48,7 @@ const AddressAutocomplete = ({ form, name = "address" }) => {
       onPlaceChanged={handlePlaceSelect}
       options={{
         types: ["address"],
-        componentRestrictions: { country: "ca" },
+        componentRestrictions: { country: ["ca", "us", "uk"] },
       }}
     >
       <input
