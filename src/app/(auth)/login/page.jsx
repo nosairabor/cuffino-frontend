@@ -214,9 +214,9 @@ export default function Login() {
                      </div> */}
 
                         <div className=" flex justify-center pt-8">
-                          <div className="w-full !max-w-[600px]">
+                          <div className="">
                             <Button
-                              className="bg-[#A86746] text-white rounded-lg !text-base"
+                              className="bg-[#A86746] text-white rounded-lg !text-base !w-full"
                               type="submit"
                               disable={mutation.isLoading || !formik.isValid}
                               loading={

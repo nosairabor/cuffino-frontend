@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { IoChevronBack } from "react-icons/io5";
+import { IoChevronBack, IoTrashOutline } from "react-icons/io5";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import Footer from "@/components/footer";
 import Image from "next/image";
@@ -18,6 +18,7 @@ import { ProductServices } from "@/services/product";
 import { useParams, useRouter } from "next/navigation";
 import { ClipLoader } from "react-spinners";
 import MeasurementFormModal from "@/components/modals/MeasurementFormModal";
+import ImageCustomizationModal from "@/components/modals/ImageCustomizationModal";
 import { CartServices } from "@/services/cart";
 import useAuth from "@/core/zustand/auth.store";
 import { useQueryClient } from "@tanstack/react-query";
@@ -41,6 +42,9 @@ const ProductDetailPage = () => {
   const [hasCompletedMeasurement, setHasCompletedMeasurement] = useState(false);
   const [savedMeasurementData, setSavedMeasurementData] = useState(null);
   const [isAddedToCart, setIsAddedToCart] = useState(false);
+  const [isImageCustomizationModalVisible, setIsImageCustomizationModalVisible] =
+    useState(false);
+  const [customizationImages, setCustomizationImages] = useState([]);
   const { setTotalCartItems } = useUtility();
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -161,6 +165,8 @@ const ProductDetailPage = () => {
             value: selectedSizeCustomization || "",
           },
         ],
+        // Include uploaded customization images
+        customizationImages: customizationImages,
       };
 
       const response = await CartServices.addToCart(
@@ -466,7 +472,62 @@ const ProductDetailPage = () => {
                   </div>
                 </div>
 
-               
+                {/* Image Customization Section */}
+                <div className="pt-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-base sm:text-lg font-semibold text-gray-900">
+                      Image Customization
+                    </h3>
+                    {customizationImages.length > 0 && (
+                      <span className="text-sm text-gray-500">
+                        {customizationImages.length} image(s) added
+                      </span>
+                    )}
+                  </div>
+                  
+                  <button
+                    type="button"
+                    onClick={() => setIsImageCustomizationModalVisible(true)}
+                    className="w-full border-2 border-dashed border-primary text-primary py-3 px-6 rounded-md font-medium hover:bg-primary/5 transition-colors"
+                  >
+                    + Add Image Customization
+                  </button>
+
+                  {/* Display uploaded customization images */}
+                  {customizationImages.length > 0 && (
+                    <div className="mt-4 space-y-3">
+                      {customizationImages.map((item, index) => (
+                        <div
+                          key={index}
+                          className="flex items-start gap-3 p-3 border border-gray-200 rounded-lg bg-gray-50"
+                        >
+                          <img
+                            src={item.imageUrl}
+                            alt={`Customization ${index + 1}`}
+                            className="w-16 h-16 object-cover rounded-md"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm font-medium text-gray-900">
+                              {item.imageType === "CUSTOMIZATION_REFERENCE"
+                                ? "Reference Image"
+                                : "Inspiration"}
+                            </p>
+                            <p className="text-sm text-gray-600 truncate">
+                              {item.description}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            className="text-red-500 hover:text-red-700 p-1"
+                            title="Delete customization"
+                          >
+                            <IoTrashOutline size={20} />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
                 {/* Add to Cart Button */}
                 <div className="pt-6">
@@ -598,6 +659,16 @@ const ProductDetailPage = () => {
         quantity={quantity}
         onMeasurementComplete={() => setHasCompletedMeasurement(true)}
         onSave={handleSaveMeasurements}
+      />
+
+      {/* Image Customization Modal */}
+      <ImageCustomizationModal
+        isVisible={isImageCustomizationModalVisible}
+        onClose={() => setIsImageCustomizationModalVisible(false)}
+        onUploaded={(uploadedItem) => {
+          setCustomizationImages((prev) => [...prev, uploadedItem]);
+          setIsAddedToCart(false);
+        }}
       />
     </>
   );

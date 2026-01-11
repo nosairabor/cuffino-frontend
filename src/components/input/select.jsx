@@ -42,7 +42,7 @@ const SelectField = (props) => {
           id={name}
           {...rest}
           className=
-            {`sharp-sans text-black opacity-60 font-bold w-full py-[2px] px-2 rounded-[3px] text-[14px] placeholder:text-[10px] placeholder:text-[#B9B9B] bg-placeholder border border-[#E6ECF7] focus:outline-none  relative font-medium min-h-[44px] focus:shadow-[0_0_3px_#E6ECF7] max-h-[44px] pr-[42px] disabled:cursor-not-allowed
+            {`sharp-sans text-black opacity-60 font-bold w-full py-[2px] px-2 rounded-[3px] text-[14px] placeholder:text-[10px] placeholder:text-[#B9B9B] bg-placeholder border border-[#DCDFF1] focus:outline-none  relative font-medium min-h-[44px] focus:shadow-[0_0_3px_#E6ECF7] max-h-[44px] pr-[42px] disabled:cursor-not-allowed
             ${className}`}
         
         >

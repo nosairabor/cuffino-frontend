@@ -2,7 +2,7 @@ import axiosInstance from "@/core/api/api";
 
 export const CartServices = {
   addToCart: (payload, userId) =>
-    axiosInstance.post(`/cart/${userId}/add`, payload),
+    axiosInstance.post(`/cart/${userId}/add/json`, payload),
   getCart: (userId) => axiosInstance.get(`/cart/${userId}`),
   updateCart: (userId, cartItemId, payload) =>
     axiosInstance.put(`/cart/${userId}/items/${cartItemId}`, payload),
