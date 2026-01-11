@@ -19,13 +19,13 @@ const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
   const [isUploading, setIsUploading] = useState(false);
 
   const initialValues = {
-    image: null,
+    file: null,
     imageType: "",
     description: "",
   };
 
   const validationSchema = Yup.object({
-    image: Yup.mixed()
+    file: Yup.mixed()
       .required("Please select an image")
       .test("fileType", "Only image files are allowed", (value) => {
         if (!value) return false;
@@ -39,7 +39,7 @@ const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
     setIsUploading(true);
     try {
       // Validate that image is a File object
-      if (!(values.image instanceof File)) {
+      if (!(values.file instanceof File)) {
         toast.error("Please select a valid image file");
         setIsUploading(false);
         setSubmitting(false);
@@ -48,14 +48,15 @@ const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
 
       // Create FormData for multipart/form-data request
       const formData = new FormData();
-      formData.append("images", values.image);
-      formData.append("imageTypes", values.imageType);
-      formData.append("descriptions", values.description);
+      formData.append("file", values.file);
+      formData.append("imageType", values.imageType);
+      formData.append("description", values.description);
 
       const response = await ImageServices.uploadCustomizationImage(formData);
 
       // Expected response: { imageUrl, imageType, description, message }
       const uploadedItem = {
+        id: response.data.imageId,
         imageUrl: response.data.imageUrl,
         imageType: response.data.imageType || values.imageType,
         description: response.data.description || values.description,
@@ -107,7 +108,7 @@ const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
                 <p className="text-sm md:text-sm pb-2 font-semibold">
                   Upload Image <span className="text-red-600">*</span>
                 </p>
-                <FormikControl control="dropzone" name="image" maxFiles={1} />
+                <FormikControl control="dropzone" name="file" maxFiles={1} />
               </div>
 
               {/* Image Type Select */}
