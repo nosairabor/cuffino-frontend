@@ -74,7 +74,6 @@ export default function AddressFormModal({
                     className="w-full border rounded px-3 py-2"
                     value={formik.values.city}
                     onChange={formik.handleChange}
-                    readOnly
                   />
                 </div>
                 <div>
@@ -86,7 +85,6 @@ export default function AddressFormModal({
                     className="w-full border rounded px-3 py-2"
                     value={formik.values.state}
                     onChange={formik.handleChange}
-                    readOnly
                   />
                 </div>
               </div>
@@ -101,7 +99,6 @@ export default function AddressFormModal({
                     className="w-full border rounded px-3 py-2"
                     value={formik.values.postalCode}
                     onChange={formik.handleChange}
-                    readOnly
                   />
                 </div>
                 <div>

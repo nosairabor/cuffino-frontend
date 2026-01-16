@@ -121,7 +121,7 @@ export default function UserDeliveryAddresses() {
                   type="button"
                   className="bg-red-100 text-red-600 rounded px-3"
                   onClick={() => handleDelete(address.addressId)}
-                  loading={loadingAction && deleteMutation.variables === address.id}
+                  loading={loadingAction && deleteMutation.variables === address.addressId}
                   disable={loadingAction}
                 >
                   Delete
@@ -130,8 +130,8 @@ export default function UserDeliveryAddresses() {
                   <Button
                     type="button"
                     className="bg-primary text-white rounded px-3"
-                    onClick={() => handleSetDefault(address.id)}
-                    loading={loadingAction && setDefaultMutation.variables === address.id}
+                    onClick={() => handleSetDefault(address.addressId)}
+                    loading={loadingAction && setDefaultMutation.variables === address.addressId}
                     disable={loadingAction}
                   >
                     Set as Default
