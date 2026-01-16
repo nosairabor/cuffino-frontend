@@ -552,12 +552,12 @@ const CartPage = () => {
 
           {/* Checkout Button */}
           <div className="flex justify-center ">
-            <div className="md:w-[400px]">
+            <div className="w-full flex justify-center">
               <Button
                 type="button"
                 onClick={() => router.push("/checkout/order")}
                 disable={!currentOrderId || createOrderLoader}
-                className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${"bg-primary text-white hover:bg-opacity-90"}`}
+                className={`px-12 !py-5  rounded-md font-semibold min-w-[250px] lg:!min-w-[400px] text-lg transition-colors ${"bg-primary text-white hover:bg-opacity-90"}`}
               >
                 Checkout
               </Button>

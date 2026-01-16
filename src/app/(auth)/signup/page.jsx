@@ -197,9 +197,9 @@ export default function Signup() {
                         {errorMessage && <TextError>{errorMessage}</TextError>}
 
                         <div className=" flex justify-center pt-8">
-                          <div className="w-full !max-w-[600px]">
+                          <div className="">
                             <Button
-                              className="bg-[#A86746] text-white rounded-lg !text-base"
+                              className="bg-[#A86746] text-white rounded-lg !text-base min-w-[290px] lg:!min-w-[600px]"
                               type="submit"
                               disable={mutation.isLoading || !formik.isValid}
                               loading={mutation.isLoading}
