@@ -25,6 +25,7 @@ import useAuth from "@/core/zustand/auth.store";
 import { useQueryClient } from "@tanstack/react-query";
 import useUtility from "@/core/zustand/utility";
 import CustomSelect from "@/components/select";
+import useUtilityII from "@/core/zustand/utilityII";
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -55,6 +56,8 @@ const ProductDetailPage = () => {
   const { setTotalCartItems } = useUtility();
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const { customizationImagesCustom, setCustomizationImagesCustom } =
+    useUtilityII();
 
   // Mock product data - in a real app, this would come from an API
   const product = {
@@ -495,7 +498,7 @@ const ProductDetailPage = () => {
                           }
                           className="w-full text-primary text-sm font-medium hover:underline"
                         >
-                          View Customizations ({customizationImages.length})
+                          View Customizations ({customizationImagesCustom?.length})
                         </button>
                       </div>
                     )}
@@ -658,8 +661,10 @@ const ProductDetailPage = () => {
         onClose={() => setIsViewCustomizationsModalVisible(false)}
         customizationImages={customizationImages}
         onDelete={(imageId) => {
-          setCustomizationImages((prev) =>
-            prev.filter((item) => item.id !== imageId)
+          setCustomizationImagesCustom((prev) =>
+            prev.filter(
+              (item) => item.imageId !== imageId
+            )
           );
         }}
       />

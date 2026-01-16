@@ -8,6 +8,8 @@ import Button from "../button";
 import { toast } from "sonner";
 import CustomModal from "./index";
 import { ImageServices } from "@/services/images";
+import useUtility from "@/core/zustand/utility";
+import useUtilityII from "@/core/zustand/utilityII";
 
 const imageTypeOptions = [
   { key: "Select image type", value: "", $isDisabled: true },
@@ -17,6 +19,7 @@ const imageTypeOptions = [
 
 const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
   const [isUploading, setIsUploading] = useState(false);
+  const { customizationImagesCustom, setCustomizationImagesCustom } = useUtilityII();
 
   const initialValues = {
     file: null,
@@ -56,12 +59,18 @@ const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
 
       // Expected response: { imageUrl, imageType, description, message }
       const uploadedItem = {
-        id: response.data.imageId,
+        imageId: response?.data.imageId,
+        // imageUrl: response.data.imageUrl,
+        // imageType: response.data.imageType || values.imageType,
+        // description: response.data.description || values.description,
+      };
+      const uploadedItem_ForTheView_CustomizationsModal = {
+        imageId: response?.data.imageId,
         imageUrl: response.data.imageUrl,
         imageType: response.data.imageType || values.imageType,
         description: response.data.description || values.description,
       };
-
+      setCustomizationImagesCustom((prev) => [...prev, uploadedItem_ForTheView_CustomizationsModal]);
       toast.success(response.data.message || "Image uploaded successfully!");
 
       // Pass uploaded item back to parent
