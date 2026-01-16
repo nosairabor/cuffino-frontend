@@ -417,7 +417,7 @@ const CartPage = () => {
                         {item?.productName}
                       </h3>
                       <p
-                        className="text-primary text-xs lg:text-sm flex justify-center items-center underline"
+                        className="text-primary cursor-pointer text-xs lg:text-sm flex justify-center items-center underline"
                         onClick={() => {
                           setIsViewCustomizationsModalVisible(true),
                             setCustomizationImagesCustom(
