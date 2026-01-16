@@ -48,7 +48,7 @@ const AddressAutocomplete = ({ form, name = "streetAddress", fieldNames = {} }) 
       onPlaceChanged={handlePlaceSelect}
       options={{
         types: ["address"],
-        componentRestrictions: { country: ["ca", "us", "uk"] },
+        componentRestrictions: { country: ["us"] },
       }}
     >
       <input
