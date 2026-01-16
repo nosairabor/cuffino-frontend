@@ -143,6 +143,9 @@ const DesktopNavbar = ({
           </Link>
 
           <div className=" xl:ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
+          <div className={`font-normal text-lg ${isActive("home")}`}>
+              <Link href="/">Home</Link>
+            </div>
             <div className={`font-normal text-lg ${isActive("how-it-works")}`}>
               <Link href="/how-it-works">How It Works</Link>
             </div>
@@ -152,9 +155,9 @@ const DesktopNavbar = ({
             <div className={`font-normal text-lg ${isActive("shop")}`}>
               <Link href="/shop">Shop</Link>
             </div>
-            <div className={`font-normal text-lg ${isActive("products")}`}>
+            {/* <div className={`font-normal text-lg ${isActive("products")}`}>
               <Link href="/products">Products</Link>
-            </div>
+            </div> */}
             {/* <div className={`font-normal text-lg ${isActive("pages")}`}>
               <Link href="">Pages</Link>
             </div> */}

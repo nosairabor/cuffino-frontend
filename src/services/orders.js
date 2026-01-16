@@ -8,4 +8,6 @@ export const OrdersServices = {
   getAllOrders: (userId) => axiosInstance.get(`/order/customer/${userId}`),
   initiatePayment: (orderId, payload) =>
     axiosInstance.post(`/payments/orders/${orderId}/initiate`, payload),
+  updateOrderShipmentAddress: (orderId, payload) =>
+    axiosInstance.put(`/order/${orderId}/shipping-address`, payload),
 };

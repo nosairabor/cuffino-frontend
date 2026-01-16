@@ -48,7 +48,7 @@ const MobileNavbar = ({
         const categoryItems = categoryData.map((category) => ({
           id: category.categoryId,
           name: category.categoryName,
-          link: `/shop?category=${category.categoryId}`,
+          link: `/shop?category=${category.categoryName}`,
         }));
 
         setCategories(categoryItems);

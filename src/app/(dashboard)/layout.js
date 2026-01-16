@@ -19,6 +19,7 @@ const pageTitleMap = {
   "/user-setting": "Settings",
   "/user-measurement": "Measurements",
   "/user-orders": "Orders",
+  "/user-delivery-address": "Delivery Address"
 };
 
 const DashboardLayout = ({ children }) => {
