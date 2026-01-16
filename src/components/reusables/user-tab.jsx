@@ -11,6 +11,7 @@ import {
   FiFileText,
   FiShoppingBag,
 } from "react-icons/fi";
+import { FaMapLocationDot } from "react-icons/fa6";
 
 export default function Usertab() {
   const [file, setFile] = useState("/images/client/16.jpg");
@@ -117,13 +118,13 @@ export default function Usertab() {
                   }`}
                 >
                   <span className="me-2 mb-0">
-                    <FiShoppingBag
+                    <FaMapLocationDot 
                       className={`size-4 ${
                         isActive("user-delivery-address")
                           ? "text-primary"
                           : "text-gray-600"
                       }`}
-                    ></FiShoppingBag>
+                    />
                   </span>
                   <h6 className={`mb-0 font-medium ${isActive("user-delivery-address")}`}>
                     Delivery Address
