@@ -11,7 +11,7 @@ import {
   FiFileText,
   FiShoppingBag,
 } from "react-icons/fi";
-import { FaMapLocationDot } from "react-icons/fa6";
+import { GrMapLocation } from "react-icons/gr";
 
 export default function Usertab() {
   const [file, setFile] = useState("/images/client/16.jpg");
@@ -118,7 +118,7 @@ export default function Usertab() {
                   }`}
                 >
                   <span className="me-2 mb-0">
-                    <FaMapLocationDot 
+                    <GrMapLocation 
                       className={`size-4 ${
                         isActive("user-delivery-address")
                           ? "text-primary"

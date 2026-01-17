@@ -15,9 +15,12 @@ import { useEffect, useState } from "react";
 import SearchIcon from "@/components/reusables/searchIcon";
 import { useRef } from "react";
 import useUtility from "@/core/zustand/utility";
+import useAuth from "@/core/zustand/auth.store";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ProductServices } from "@/services/product";
+import { UserServices } from "@/services/user";
+import CompleteProfilePromptModal from "@/components/modals/CompleteProfilePromptModal";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -168,7 +171,9 @@ export default function Home() {
   const searchRef = useRef(null);
   const [placeholder, setPlaceholder] = useState("");
   const [isFocused, setIsFocused] = useState(false);
+  const [showProfilePrompt, setShowProfilePrompt] = useState(false);
   const { search, setSearch } = useUtility();
+  const { user, profilePromptDismissed, setProfilePromptDismissed } = useAuth();
 
   const router = useRouter();
 
@@ -194,6 +199,62 @@ export default function Home() {
   });
   const allProducts = getAllProducts?.data;
   console.log("all products are", allProducts);
+
+  // Check if user has delivery addresses
+  const { data: addressesData, isLoading: isLoadingAddresses } = useQuery({
+    queryKey: ["addresses", user?.userId],
+    queryFn: async () => {
+      const res = await UserServices.getUsersAddresses(user?.userId);
+      return res?.data;
+    },
+    enabled: !!user?.userId,
+  });
+
+  // Check if user has measurements
+  const { data: measurementsData, isLoading: isLoadingMeasurements } = useQuery({
+    queryKey: ["userMeasurements", user?.userId],
+    queryFn: () => UserServices.getUserMeasurements(user?.userId),
+    enabled: !!user?.userId,
+  });
+
+  const hasAddress = addressesData && addressesData.length > 0;
+  const hasMeasurement = measurementsData?.data && measurementsData.data.length > 0;
+
+  // Show profile prompt for logged in users who haven't completed their profile
+  useEffect(() => {
+    if (
+      user?.userId &&
+      !profilePromptDismissed &&
+      !isLoadingAddresses &&
+      !isLoadingMeasurements
+    ) {
+      // Only show if user is missing address OR measurements
+      const profileIncomplete = !hasAddress || !hasMeasurement;
+      if (profileIncomplete) {
+        // Small delay to ensure page loads first
+        const timer = setTimeout(() => {
+          setShowProfilePrompt(true);
+        }, 1000);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [
+    user?.userId,
+    profilePromptDismissed,
+    hasAddress,
+    hasMeasurement,
+    isLoadingAddresses,
+    isLoadingMeasurements,
+  ]);
+
+  const handleSkipProfilePrompt = () => {
+    setProfilePromptDismissed(true);
+    setShowProfilePrompt(false);
+  };
+
+  const handleCloseProfilePrompt = () => {
+    setShowProfilePrompt(false);
+  };
 
   return (
     <div className="">
@@ -470,6 +531,15 @@ export default function Home() {
       </div>
 
       <Footer />
+
+      {/* Profile Completion Prompt Modal */}
+      <CompleteProfilePromptModal
+        isVisible={showProfilePrompt}
+        onClose={handleCloseProfilePrompt}
+        hasAddress={hasAddress}
+        hasMeasurement={hasMeasurement}
+        onSkip={handleSkipProfilePrompt}
+      />
     </div>
   );
 }
