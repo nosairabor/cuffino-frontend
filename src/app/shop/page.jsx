@@ -153,7 +153,7 @@ const Shop = () => {
           {/* Sort by */}
           <div className="pt-[40px] md:pt-[70px] flex flex-col gap-y-3 md:gap-y-0 md:flex-row md:justify-between px-6 md:px-9 lg:px-[100px] 2xl:px-[100px] text-primary">
             <div className="text-base lg:text-xl font-light ">
-              Showing results for {category}
+              Showing results for {search ? `"${search}"` : category || "all products"}
             </div>
             <div className="flex items-center gap-x-2">
               <p className="text-base lg:text-lg font-light pt-1 md:pt-0">
@@ -172,11 +172,41 @@ const Shop = () => {
           {/* products */}
           <div className="w-full pt-7 md:px-9 lg:px-[100px] 2xl:px-[100px]">
             <div className=" flex flex-col justify-center items-center">
-              <div className="w-full px-6 md:px-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
-                {results?.map((item) => (
-                  <ProductCard key={item?.productId} product={item} />
-                ))}
-              </div>
+              {!results || results.length === 0 ? (
+                <div className="w-full px-6 md:px-0 py-16 text-center">
+                  <div className="max-w-md mx-auto">
+                    <div className="w-24 h-24 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
+                      <svg
+                        className="w-12 h-12 text-gray-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                        />
+                      </svg>
+                    </div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                      No items found
+                    </h3>
+                    <p className="text-gray-500">
+                      {search
+                        ? `We couldn't find any products matching "${search}". Try adjusting your search terms.`
+                        : "We couldn't find any products. Please try a different category or filter."}
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="w-full px-6 md:px-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 pt-6">
+                  {results.map((item) => (
+                    <ProductCard key={item?.productId} product={item} />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
