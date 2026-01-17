@@ -14,6 +14,7 @@ const StatusBadge = ({ status }) => {
     processing: { bg: "bg-blue-50", text: "text-blue-700", dot: "bg-blue-500" },
     shipped: { bg: "bg-purple-50", text: "text-purple-700", dot: "bg-purple-500" },
     delivered: { bg: "bg-green-50", text: "text-green-700", dot: "bg-green-500" },
+    paid: { bg: "bg-green-50", text: "text-green-700", dot: "bg-green-500" },
     cancelled: { bg: "bg-red-50", text: "text-red-700", dot: "bg-red-500" },
   };
 

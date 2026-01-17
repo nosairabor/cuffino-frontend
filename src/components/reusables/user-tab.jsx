@@ -17,7 +17,7 @@ const navItems = [
   { href: "/user-profile", label: "Profile", icon: FiUser, slug: "user-profile" },
   { href: "/user-measurement", label: "Measurements", icon: FiFileText, slug: "user-measurement" },
   { href: "/user-orders", label: "Orders", icon: FiShoppingBag, slug: "user-orders" },
-  { href: "/user-delivery-address", label: "Delivery Address", icon: FaMapLocationDot, slug: "user-delivery-address" },
+  { href: "/user-delivery-address", label: "Delivery Address", icon: GrMapLocation, slug: "user-delivery-address" },
   { href: "/user-setting", label: "Settings", icon: FiSettings, slug: "user-setting" },
 ];
 

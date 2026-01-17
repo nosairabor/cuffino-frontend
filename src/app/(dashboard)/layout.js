@@ -72,7 +72,7 @@ const DashboardLayout = ({ children }) => {
   return (
     <div className="min-h-screen bg-gray-50/50">
       {/* Header Section */}
-      <div className="bg-gradient-to-br from-[#FDF8F4] via-[#FEF6EF] to-[#FDF8F4]">
+      <div className="linearGradientBackground">
         <div className="xl:px-[100px]">
           <DesktopNavbar textColor={`!text-black`} />
         </div>
@@ -81,14 +81,14 @@ const DashboardLayout = ({ children }) => {
         {/* Breadcrumb & Title */}
         <div className="px-5 md:px-8 lg:px-[100px] pt-8 pb-10 lg:pt-12 lg:pb-14">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+          {/* <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
             <Link href="/" className="hover:text-primary transition-colors flex items-center gap-1">
               <IoHomeOutline className="w-4 h-4" />
               <span>Home</span>
             </Link>
             <span>/</span>
             <span className="text-gray-700">{pageTitle}</span>
-          </div>
+          </div> */}
           
           {/* Page Title */}
           <div className="flex items-center gap-3">
@@ -106,7 +106,7 @@ const DashboardLayout = ({ children }) => {
       </div>
 
       {/* Main Content Section */}
-      <section className="relative pb-16 lg:pb-24">
+      <section className="relative py-16 lg:py-24">
         <div className="px-4 md:px-8 lg:px-[100px] xl:px-[120px] -mt-2">
           <div className="flex flex-col md:flex-row gap-6 lg:gap-8">
             {/* Sidebar */}
