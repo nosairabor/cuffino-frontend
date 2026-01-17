@@ -649,6 +649,7 @@ const ProductDetailPage = () => {
       <ImageCustomizationModal
         isVisible={isImageCustomizationModalVisible}
         onClose={() => setIsImageCustomizationModalVisible(false)}
+        currentImageCount={customizationImages.length}
         onUploaded={(uploadedItem) => {
           setCustomizationImages((prev) => [...prev, uploadedItem]);
           setIsAddedToCart(false);
