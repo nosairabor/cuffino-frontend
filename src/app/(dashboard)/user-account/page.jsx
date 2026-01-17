@@ -3,140 +3,166 @@
 import React from "react";
 import Link from "next/link";
 import { userFvtItem, userOrder } from "@/app/data/data";
-import { FiTrash2 } from "react-icons/fi";
+import { FiTrash2, FiShoppingBag, FiHeart, FiChevronRight, FiPackage } from "react-icons/fi";
+
+// Status Badge Component
+const StatusBadge = ({ status }) => {
+  const statusStyles = {
+    Delivered: "bg-green-50 text-green-700",
+    Processing: "bg-blue-50 text-blue-700",
+    Canceled: "bg-red-50 text-red-700",
+  };
+
+  const dotStyles = {
+    Delivered: "bg-green-500",
+    Processing: "bg-blue-500",
+    Canceled: "bg-red-500",
+  };
+
+  return (
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${statusStyles[status] || "bg-gray-50 text-gray-700"}`}>
+      <span className={`w-1.5 h-1.5 rounded-full ${dotStyles[status] || "bg-gray-500"}`}></span>
+      {status}
+    </span>
+  );
+};
 
 export default function UserAccount() {
   return (
-    <>
-      <h5 className="text-lg font-semibold mb-6">My Orders</h5>
-      <div className="relative overflow-x-auto shadow rounded-md">
-        <table className="w-full text-start text-gray-600">
-          <thead className="text-sm uppercase bg-slate-50 bg-gray-50">
-                    <tr className="text-start">
-                      <th
-                        scope="col"
-                        className="px-2 py-3 text-start"
-                        style={{ minWidth: "104px" }}
-                      >
-                        Order no.
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-2 py-3 text-start"
-                        style={{ minWidth: "140px" }}
-                      >
-                        Date
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-2 py-3 text-start"
-                        style={{ minWidth: "120px" }}
-                      >
-                        Status
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-2 py-3 text-start"
-                        style={{ minWidth: "140px" }}
-                      >
-                        Total
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-2 py-3 text-start"
-                        style={{ minWidth: "100px" }}
-                      >
-                        Action
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {userOrder.map((item, index) => {
-                      return (
-                        <tr
-                          className="bg-white bg-white text-start"
-                          key={index}
-                        >
-                          <th className="px-2 py-3 text-start" scope="row">
-                            {item.no}
-                          </th>
-                          <td className="px-2 py-3 text-start">{item.date}</td>
-                          {item.status === "Delivered" && (
-                            <td className="px-2 py-3 text-start text-green-600">
-                              Delivered
-                            </td>
-                          )}
-                          {item.status === "Processing" && (
-                            <td className="px-2 py-3 text-start text-slate-400">
-                              Processing
-                            </td>
-                          )}
-                          {item.status === "Canceled" && (
-                            <td className="px-2 py-3 text-start text-red-600">
-                              Canceled
-                            </td>
-                          )}
-                          <td className="px-2 py-3 text-start">
-                            {item.total}
-                            <span className="text-slate-400">{item.item}</span>
-                          </td>
-                          <td className="px-2 py-3 text-start">
-                            <Link href="#" className="text-primary">
-                              View <i className="mdi mdi-chevron-right"></i>
-                            </Link>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-        </table>
+    <div className="space-y-6">
+      {/* Recent Orders Section */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-gray-100">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <FiShoppingBag className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <h2 className="text-lg font-semibold text-gray-900">Recent Orders</h2>
+                <p className="text-sm text-gray-500">Your latest order activity</p>
+              </div>
+            </div>
+            <Link href="/user-orders" className="text-sm font-medium text-primary hover:text-primary/80 flex items-center gap-1">
+              View All
+              <FiChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="bg-gray-50 border-b border-gray-100">
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Order</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Total</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider"></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {userOrder && userOrder.length > 0 ? (
+                userOrder.map((item, index) => (
+                  <tr key={index} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center">
+                          <FiPackage className="w-4 h-4 text-gray-500" />
+                        </div>
+                        <span className="font-medium text-gray-900">#{item.no}</span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-gray-600">{item.date}</td>
+                    <td className="px-6 py-4">
+                      <StatusBadge status={item.status} />
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="font-medium text-gray-900">{item.total}</span>
+                      <span className="text-gray-400 text-sm ml-1">{item.item}</span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <Link href="#" className="text-primary hover:text-primary/80 font-medium text-sm flex items-center gap-1">
+                        View
+                        <FiChevronRight className="w-4 h-4" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={5} className="px-6 py-12 text-center">
+                    <div className="w-12 h-12 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-3">
+                      <FiPackage className="w-6 h-6 text-gray-400" />
+                    </div>
+                    <p className="text-gray-500">No orders yet</p>
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <h5 className="text-lg font-semibold my-6">My favourite Items</h5>
+      {/* Favorites Section */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-gray-100">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center">
+                <FiHeart className="w-5 h-5 text-red-500" />
+              </div>
+              <div>
+                <h2 className="text-lg font-semibold text-gray-900">Favorite Items</h2>
+                <p className="text-sm text-gray-500">Items you've saved for later</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <div className="rounded-md shadow p-6 py-0">
-        <ul>
-          {userFvtItem.map((item, index) => {
-                    return (
-                      <li
-                        className="flex justify-between items-center py-6 border-t first-of-type:border-0 border-gray-100 dark:border-gray-700"
-                        key={index}
-                      >
-                        <div className="flex items-center">
-                          <img
-                            src={item.image}
-                            width={64}
-                            height={83}
-                            className="rounded shadow w-16"
-                            alt=""
-                          />
+        <div className="p-6">
+          {userFvtItem && userFvtItem.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {userFvtItem.map((item, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-4 p-4 rounded-xl border border-gray-100 hover:border-gray-200 transition-all"
+                >
+                  <div className="w-16 h-20 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                    <img
+                      src={item.image}
+                      alt="Product"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
 
-                          <div className="ms-4">
-                            <Link
-                              href=""
-                              className="font-semibold hover:text-primary"
-                            >
-                              Ladies Top
-                            </Link>
-                            <p className="text-green-600 text-sm mt-1">
-                              $16.00 <del className="text-red-600">$21.00</del>
-                            </p>
-                          </div>
-                        </div>
+                  <div className="flex-1 min-w-0">
+                    <Link href="" className="font-medium text-gray-900 hover:text-primary truncate block">
+                      Ladies Top
+                    </Link>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="text-primary font-semibold">$16.00</span>
+                      <span className="text-gray-400 text-sm line-through">$21.00</span>
+                    </div>
+                  </div>
 
-                        <div>
-                          <Link
-                            href=""
-                            className="size-9 inline-flex items-center justify-center tracking-wide align-middle duration-500 text-base text-center bg-red-600/5 hover:bg-red-600 text-red-600 hover:text-white rounded-full"
-                          >
-                            <FiTrash2 className="h-4 w-4"></FiTrash2>
-                          </Link>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
+                  <button className="w-9 h-9 rounded-lg bg-red-50 hover:bg-red-100 flex items-center justify-center transition-colors flex-shrink-0">
+                    <FiTrash2 className="w-4 h-4 text-red-600" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <div className="w-16 h-16 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                <FiHeart className="w-8 h-8 text-gray-400" />
+              </div>
+              <h3 className="text-lg font-medium text-gray-900 mb-1">No favorites yet</h3>
+              <p className="text-sm text-gray-500">Items you save will appear here.</p>
+            </div>
+          )}
+        </div>
       </div>
-    </>
+    </div>
   );
 }

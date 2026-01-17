@@ -334,7 +334,7 @@ const ProductDetailPage = () => {
                 <div className="pt-4">
                   <div className="flex items-center justify-between mb-1">
                     <h3 className="text-base sm:text-lg font-semibold text-gray-900">
-                      Size: (US) *
+                      Measurements <span className="text-red-600">*</span>
                     </h3>
                     <Link
                       href="/products/size-chart"
@@ -515,18 +515,12 @@ const ProductDetailPage = () => {
 
                 {/* Add to Cart Button */}
                 <div className="pt-6">
-                  {!hasCompletedMeasurement ? (
-                    <button
-                      onClick={() => setIsMeasurementModalVisible(true)}
-                      className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
-                    >
-                      Add Measurements
-                    </button>
-                  ) : isAddedToCart ? (
+                  { isAddedToCart ? (
                     <div className="space-y-3">
                       <button
+                        disabled={!hasCompletedMeasurement}
                         onClick={() => router.push("/cart")}
-                        className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+                        className={`w-full ${!hasCompletedMeasurement ? "bg-gray-500" : "bg-primary"} text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors`}
                       >
                         View Cart
                       </button>
@@ -540,8 +534,9 @@ const ProductDetailPage = () => {
                   ) : (
                     <div className="space-y-3">
                       <button
+                        disabled={!hasCompletedMeasurement}
                         onClick={handleAddToCart}
-                        className="w-full bg-primary text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors"
+                        className={`w-full ${!hasCompletedMeasurement ? "bg-gray-300 cursor-not-allowed" : "bg-primary"} text-white py-3 px-6 rounded-md font-semibold hover:bg-opacity-90 transition-colors`}
                       >
                         Add to Cart
                       </button>
@@ -649,6 +644,7 @@ const ProductDetailPage = () => {
       <ImageCustomizationModal
         isVisible={isImageCustomizationModalVisible}
         onClose={() => setIsImageCustomizationModalVisible(false)}
+        currentImageCount={customizationImages.length}
         onUploaded={(uploadedItem) => {
           setCustomizationImages((prev) => [...prev, uploadedItem]);
           setIsAddedToCart(false);

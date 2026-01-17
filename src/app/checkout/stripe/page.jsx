@@ -39,6 +39,7 @@ const PaymentForm = ({ orderId, clientSecret, onPaymentSuccess }) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState(null);
   const { user } = useAuth();
+  const { setTotalCartItems } = useUtility();
 
   // Debug: Check if Stripe is loaded
   useEffect(() => {
@@ -219,6 +220,7 @@ const StripePage = () => {
       .then(async (order) => {
         router.replace(`/checkout/success?orderId=${orderId}`);
         await axiosInstance.delete(`/cart/${user?.userId}/clear`);
+        setTotalCartItems(0);
         toast.success("Payment successful!");
       })
       .catch((error) => {

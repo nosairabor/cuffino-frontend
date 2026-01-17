@@ -5,7 +5,28 @@ import Image from "next/image";
 import { useQuery } from "@tanstack/react-query";
 import useAuth from "@/core/zustand/auth.store";
 import { OrdersServices } from "@/services/orders";
-import { FiX } from "react-icons/fi";
+import { FiX, FiShoppingBag, FiChevronRight, FiPackage, FiCalendar } from "react-icons/fi";
+
+// Status badge component
+const StatusBadge = ({ status }) => {
+  const statusConfig = {
+    pending: { bg: "bg-yellow-50", text: "text-yellow-700", dot: "bg-yellow-500" },
+    processing: { bg: "bg-blue-50", text: "text-blue-700", dot: "bg-blue-500" },
+    shipped: { bg: "bg-purple-50", text: "text-purple-700", dot: "bg-purple-500" },
+    delivered: { bg: "bg-green-50", text: "text-green-700", dot: "bg-green-500" },
+    paid: { bg: "bg-green-50", text: "text-green-700", dot: "bg-green-500" },
+    cancelled: { bg: "bg-red-50", text: "text-red-700", dot: "bg-red-500" },
+  };
+
+  const config = statusConfig[status?.toLowerCase()] || statusConfig.pending;
+
+  return (
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${config.bg} ${config.text}`}>
+      <span className={`w-1.5 h-1.5 rounded-full ${config.dot}`}></span>
+      {status || "Pending"}
+    </span>
+  );
+};
 
 export default function UserOrders() {
   const { user } = useAuth();
@@ -17,7 +38,6 @@ export default function UserOrders() {
     queryKey: ["getAllOrders", user?.userId],
     queryFn: async () => {
       const response = await OrdersServices.getAllOrders(user?.userId);
-      // Handle both array response and wrapped response
       return Array.isArray(response?.data) ? response.data : response?.data?.data || [];
     },
     enabled: !!user?.userId,
@@ -50,7 +70,7 @@ export default function UserOrders() {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
       year: "numeric",
-      month: "long",
+      month: "short",
       day: "numeric",
     });
   };
@@ -62,90 +82,117 @@ export default function UserOrders() {
     }).format(amount);
   };
 
-  return (
-    <>
-      <div className="bg-white shadow rounded-lg p-6">
-        <h2 className="text-xl font-semibold mb-6 text-primary">My Orders</h2>
-
-        {isLoading ? (
-          <div className="text-center py-8">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary mx-auto"></div>
-            <p className="text-gray-500 mt-4">Loading orders...</p>
-          </div>
-        ) : orders.length === 0 ? (
-          <div className="text-center py-8">
-            <div className="mx-auto w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mb-4">
-              <svg
-                className="w-10 h-10 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                />
-              </svg>
+  // Skeleton loader
+  const OrderSkeleton = () => (
+    <div className="space-y-4">
+      {[1, 2, 3].map((i) => (
+        <div key={i} className="bg-white rounded-xl border border-gray-100 p-5 animate-pulse">
+          <div className="flex justify-between items-start">
+            <div className="space-y-3">
+              <div className="h-5 w-32 bg-gray-200 rounded"></div>
+              <div className="h-4 w-24 bg-gray-200 rounded"></div>
             </div>
-            <p className="text-gray-500">No orders found.</p>
-            <p className="text-sm text-gray-400 mt-2">
-              Your order history will appear here.
+            <div className="h-6 w-20 bg-gray-200 rounded-full"></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      {/* Header Card */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="flex items-center gap-3 mb-1">
+          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+            <FiShoppingBag className="w-5 h-5 text-primary" />
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900">Order History</h2>
+            <p className="text-sm text-gray-500">
+              {orders.length > 0 ? `${orders.length} order${orders.length > 1 ? 's' : ''} found` : 'Track and manage your orders'}
             </p>
           </div>
-        ) : (
-          <div className="space-y-4">
-            {orders.map((order) => (
-              <div
-                key={order.orderId}
-                onClick={() => handleOrderClick(order.orderId)}
-                className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
-              >
-                <div className="flex justify-between items-center">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900">
-                      Order #{order.orderId}
-                    </h3>
-                    <p className="text-sm text-gray-500 mt-1">
-                      {formatDate(order.orderDate)}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-lg font-semibold text-primary">
-                      {formatCurrency(order.totalPrice, order.currency)}
-                    </p>
-                    <p className="text-xs text-gray-500 mt-1">
-                      {order.currency}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        </div>
       </div>
 
-      {/* Order Details Modal */}
+      {/* Orders List */}
+      {isLoading ? (
+        <OrderSkeleton />
+      ) : orders.length === 0 ? (
+        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-12">
+          <div className="text-center">
+            <div className="mx-auto w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+              <FiPackage className="w-10 h-10 text-gray-400" />
+            </div>
+            <h3 className="text-lg font-medium text-gray-900 mb-1">No orders yet</h3>
+            <p className="text-sm text-gray-500 max-w-sm mx-auto">
+              When you place your first order, it will appear here. Start shopping to see your order history.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {orders.map((order) => (
+            <div
+              key={order.orderId}
+              onClick={() => handleOrderClick(order.orderId)}
+              className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 hover:border-primary/30 hover:shadow-md transition-all cursor-pointer group"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-lg bg-primary/5 flex items-center justify-center flex-shrink-0">
+                    <FiPackage className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-semibold text-gray-900">
+                        Order #{order.orderId}
+                      </h3>
+                      <StatusBadge status={order.status} />
+                    </div>
+                    <div className="flex items-center gap-1.5 text-sm text-gray-500">
+                      <FiCalendar className="w-3.5 h-3.5" />
+                      <span>{formatDate(order.orderDate)}</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-4 pl-16 sm:pl-0">
+                  <div className="text-right">
+                    <p className="text-lg font-semibold text-gray-900">
+                      {formatCurrency(order.totalPrice, order.currency)}
+                    </p>
+                    <p className="text-xs text-gray-500">{order.itemCount || ''} items</p>
+                  </div>
+                  <FiChevronRight className="w-5 h-5 text-gray-400 group-hover:text-primary transition-colors" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Order Details Modal - keeping inner content as requested */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           onClick={closeModal}
         >
           <div
-            className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-2xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
-              <h2 className="text-2xl font-semibold text-primary">
+            <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center rounded-t-2xl">
+              <h2 className="text-xl font-semibold text-gray-900">
                 Order Details
               </h2>
               <button
                 onClick={closeModal}
-                className="text-gray-500 hover:text-gray-700 transition-colors"
+                className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
               >
-                <FiX size={24} />
+                <FiX size={18} />
               </button>
             </div>
 
@@ -253,7 +300,7 @@ export default function UserOrders() {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
 

@@ -2,69 +2,92 @@
 
 import React from "react";
 import Link from "next/link";
-import { FiEdit, FiMapPin, FiPhone } from "react-icons/fi";
+import { FiEdit2, FiMapPin, FiPhone, FiFileText, FiUser } from "react-icons/fi";
+
+// Address Card Component
+const AddressCard = ({ title, icon: Icon, name, address, phone, iconBg }) => (
+  <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+    <div className="p-5 border-b border-gray-100 flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${iconBg}`}>
+          <Icon className="w-5 h-5 text-white" />
+        </div>
+        <h3 className="font-semibold text-gray-900">{title}</h3>
+      </div>
+      <button className="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
+        <FiEdit2 className="w-4 h-4 text-gray-600" />
+      </button>
+    </div>
+    <div className="p-5">
+      <div className="flex items-center gap-3 mb-4">
+        <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+          <FiUser className="w-5 h-5 text-gray-500" />
+        </div>
+        <p className="font-medium text-gray-900">{name}</p>
+      </div>
+      
+      <div className="space-y-3">
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center flex-shrink-0">
+            <FiMapPin className="w-4 h-4 text-gray-400" />
+          </div>
+          <p className="text-sm text-gray-600 leading-relaxed">{address}</p>
+        </div>
+        
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center flex-shrink-0">
+            <FiPhone className="w-4 h-4 text-gray-400" />
+          </div>
+          <p className="text-sm text-gray-600">{phone}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+);
 
 export default function UserBilling() {
   return (
-    <>
-      <div className="p-6 rounded-md shadow bg-white">
-        <h6 className="text-gray-500 mb-0">
-          The following addresses will be used on the checkout page by default.
-        </h6>
-        <div className="grid lg:grid-cols-2 grid-cols-1 gap-6 mt-6">
-          <div className="">
-            <div className="flex items-center mb-4 justify-between">
-              <h5 className="text-xl font-medium">Billing Address:</h5>
-              <Link href="#" className="text-primary text-lg">
-                <FiEdit className="size-4"></FiEdit>
-              </Link>
-            </div>
-            <div className="pt-4 border-t border-gray-200">
-              <p className="text-lg font-medium mb-2">Jesus Zamora</p>
-
-              <ul className="list-none">
-                <li className="flex ms-0">
-                  <FiMapPin className="size-4 me-2 mt-1"></FiMapPin>
-                  <p className="text-gray-500">
-                    C/54 Northwest Freeway, Suite 558, <br /> Houston, USA 485
-                  </p>
-                </li>
-
-                <li className="flex ms-0 mt-1">
-                  <FiPhone className="size-4 me-2 mt-1"></FiPhone>
-                  <p className="text-gray-500">+123 897 5468</p>
-                </li>
-              </ul>
-            </div>
+    <div className="space-y-6">
+      {/* Header Card */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+            <FiFileText className="w-5 h-5 text-primary" />
           </div>
-
-          <div className="">
-            <div className="flex items-center mb-4 justify-between">
-              <h5 className="text-xl font-medium">Shipping Address:</h5>
-              <Link href="#" className="text-primary text-lg">
-                <FiEdit className="size-4"></FiEdit>
-              </Link>
-            </div>
-            <div className="pt-4 border-t border-gray-200">
-              <p className="text-lg font-medium mb-2">Jesus Zamora</p>
-
-              <ul className="list-none">
-                <li className="flex ms-0">
-                  <FiMapPin className="size-4 me-2 mt-1"></FiMapPin>
-                  <p className="text-gray-500">
-                    C/54 Northwest Freeway, Suite 558, <br /> Houston, USA 485
-                  </p>
-                </li>
-
-                <li className="flex ms-0 mt-1">
-                  <FiPhone className="size-4 me-2 mt-1"></FiPhone>
-                  <p className="text-gray-500">+123 897 5468</p>
-                </li>
-              </ul>
-            </div>
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900">Billing Information</h2>
+            <p className="text-sm text-gray-500">Default addresses for checkout</p>
           </div>
         </div>
       </div>
-    </>
+
+      {/* Address Cards Grid */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        <AddressCard
+          title="Billing Address"
+          icon={FiFileText}
+          iconBg="bg-primary"
+          name="Jesus Zamora"
+          address="C/54 Northwest Freeway, Suite 558, Houston, USA 485"
+          phone="+123 897 5468"
+        />
+        
+        <AddressCard
+          title="Shipping Address"
+          icon={FiMapPin}
+          iconBg="bg-green-500"
+          name="Jesus Zamora"
+          address="C/54 Northwest Freeway, Suite 558, Houston, USA 485"
+          phone="+123 897 5468"
+        />
+      </div>
+
+      {/* Info Banner */}
+      <div className="bg-blue-50 rounded-xl p-4">
+        <p className="text-sm text-blue-700">
+          These addresses will be used as defaults during checkout. You can always choose a different address when placing an order.
+        </p>
+      </div>
+    </div>
   );
 }

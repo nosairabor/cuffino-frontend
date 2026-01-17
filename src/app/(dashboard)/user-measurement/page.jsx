@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
-import { IoAddCircleOutline } from "react-icons/io5";
-import { FiTrash2 } from "react-icons/fi";
+import { IoAddCircleOutline, IoChevronDown } from "react-icons/io5";
+import { FiTrash2, FiFileText, FiPlus } from "react-icons/fi";
 import FormikControl from "@/components/formik/formikControl";
 import Button from "@/components/button";
 import { toast } from "sonner";
@@ -26,6 +26,14 @@ const validationSchema = Yup.object({
   thigh: Yup.string().required("Thigh measurement is required"),
   calf: Yup.string().required("Calf measurement is required"),
 });
+
+// Measurement stat display component
+const MeasurementStat = ({ label, value }) => (
+  <div className="bg-gray-50 rounded-lg p-3 text-center">
+    <p className="text-xs text-gray-500 mb-1">{label}</p>
+    <p className="text-lg font-semibold text-gray-900">{value}"</p>
+  </div>
+);
 
 export default function UserMeasurement() {
   const { user } = useAuth();
@@ -135,353 +143,247 @@ export default function UserMeasurement() {
   const measurementsList = measurements?.data || [];
 
   return (
-    <>
+    <div className="space-y-6">
       {/* Add New Measurement Form */}
-      <div className="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 className="text-xl font-semibold mb-6 text-primary">
-          Add New Measurement
-        </h2>
-        <p className="text-sm text-gray-500 mb-6">
-          To ensure proper fitting, please enter accurate body measurement in
-          "inches"
-        </p>
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        {/* Header */}
+        <div className="p-6 border-b border-gray-100">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+              <FiPlus className="w-5 h-5 text-primary" />
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">
+                Add New Measurement
+              </h2>
+              <p className="text-sm text-gray-500">
+                Enter measurements in inches for accurate fitting
+              </p>
+            </div>
+          </div>
+        </div>
 
-        <Formik
-          initialValues={initialValues}
-          validationSchema={validationSchema}
-          onSubmit={handleSubmit}
-        >
-          {(formik) => (
-            <Form className="space-y-6">
-              <div className="mb-6">
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Measurement Name"
-                  name="profileName"
-                  placeholder="Enter measurement name (e.g., Default, Summer 2024)"
-                  required
-                  className="w-full"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Bust"
-                  name="bust"
-                  placeholder="Enter bust measurement"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Waist"
-                  name="waist"
-                  placeholder="Enter waist measurement"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Hips"
-                  name="hips"
-                  placeholder="Enter hips measurement"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Shoulder Width"
-                  name="shoulderWidth"
-                  placeholder="Enter shoulder width"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Arm Length"
-                  name="armLength"
-                  placeholder="Enter arm length"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Leg Length"
-                  name="legLength"
-                  placeholder="Enter leg length"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Neck"
-                  name="neck"
-                  placeholder="Enter neck measurement"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Sleeve Length"
-                  name="sleeveLength"
-                  placeholder="Enter sleeve length"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Inseam"
-                  name="inseam"
-                  placeholder="Enter inseam measurement"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Thigh"
-                  name="thigh"
-                  placeholder="Enter thigh measurement"
-                  required
-                  className="w-full"
-                />
-                <FormikControl
-                  control="input"
-                  type="text"
-                  label="Calf"
-                  name="calf"
-                  placeholder="Enter calf measurement"
-                  required
-                  className="w-full"
-                />
-              </div>
-
-              {/* Additional Notes Section */}
-              <div className="bg-gray-50 rounded-lg p-4">
-                <button
-                  type="button"
-                  onClick={() => setShowNoteForTailor(!showNoteForTailor)}
-                  className="flex items-center justify-between w-full text-left"
-                >
-                  <span className="text-lg font-medium text-primary">
-                    Additional Notes
-                  </span>
-                  <IoAddCircleOutline
-                    size={24}
-                    className={`text-primary transition-transform ${
-                      showNoteForTailor ? "rotate-45" : ""
-                    }`}
+        <div className="p-6">
+          <Formik
+            initialValues={initialValues}
+            validationSchema={validationSchema}
+            onSubmit={handleSubmit}
+          >
+            {(formik) => (
+              <Form className="space-y-6">
+                {/* Profile Name */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <FormikControl
+                    control="input"
+                    type="text"
+                    label="Measurement Profile Name"
+                    name="profileName"
+                    placeholder="e.g., Default, Summer 2024, Work Attire"
+                    required
+                    className="w-full"
                   />
-                </button>
-                {showNoteForTailor && (
-                  <div className="mt-4">
-                    <FormikControl
-                      control="input"
-                      type="text"
-                      name="additionalNotes"
-                      placeholder="Enter any additional notes or special instructions"
-                      className="w-full"
+                </div>
+
+                {/* Upper Body Section */}
+                <div className="border border-gray-100 rounded-xl p-5">
+                  <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
+                    <span className="w-6 h-6 rounded bg-primary/10 text-primary text-xs flex items-center justify-center">1</span>
+                    Upper Body
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <FormikControl control="input" type="text" label="Bust" name="bust" placeholder="Bust measurement" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Waist" name="waist" placeholder="Waist measurement" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Shoulder Width" name="shoulderWidth" placeholder="Shoulder width" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Neck" name="neck" placeholder="Neck measurement" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Arm Length" name="armLength" placeholder="Arm length" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Sleeve Length" name="sleeveLength" placeholder="Sleeve length" required className="w-full" />
+                  </div>
+                </div>
+
+                {/* Lower Body Section */}
+                <div className="border border-gray-100 rounded-xl p-5">
+                  <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
+                    <span className="w-6 h-6 rounded bg-primary/10 text-primary text-xs flex items-center justify-center">2</span>
+                    Lower Body
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <FormikControl control="input" type="text" label="Hips" name="hips" placeholder="Hips measurement" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Leg Length" name="legLength" placeholder="Leg length" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Inseam" name="inseam" placeholder="Inseam measurement" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Thigh" name="thigh" placeholder="Thigh measurement" required className="w-full" />
+                    <FormikControl control="input" type="text" label="Calf" name="calf" placeholder="Calf measurement" required className="w-full" />
+                  </div>
+                </div>
+
+                {/* Additional Notes Section */}
+                <div className="border border-gray-100 rounded-xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowNoteForTailor(!showNoteForTailor)}
+                    className="flex items-center justify-between w-full text-left p-4 hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-sm font-medium text-gray-700">Additional Notes for Tailor</span>
+                    <IoChevronDown
+                      size={18}
+                      className={`text-gray-400 transition-transform ${showNoteForTailor ? "rotate-180" : ""}`}
                     />
-                  </div>
-                )}
-              </div>
-
-              {/* Custom Fields Section */}
-              <div className="bg-gray-50 rounded-lg p-4">
-                <button
-                  type="button"
-                  onClick={() => setShowAdditionalField(!showAdditionalField)}
-                  className="flex items-center justify-between w-full text-left"
-                >
-                  <span className="text-lg font-medium text-primary">
-                    Custom Fields (Optional)
-                  </span>
-                  <IoAddCircleOutline
-                    size={24}
-                    className={`text-primary transition-transform ${
-                      showAdditionalField ? "rotate-45" : ""
-                    }`}
-                  />
-                </button>
-                {showAdditionalField && (
-                  <div className="mt-4 space-y-4">
-                    <div>
-                      <label className="text-[14px] font-[600] mb-1 block">
-                        Preferences:
-                      </label>
+                  </button>
+                  {showNoteForTailor && (
+                    <div className="px-4 pb-4">
                       <FormikControl
-                        control="input"
-                        type="text"
-                        name="preferences"
-                        placeholder="Enter preferences"
+                        control="textarea"
+                        name="additionalNotes"
+                        placeholder="Enter any special instructions or notes..."
                         className="w-full"
+                        rows={3}
                       />
                     </div>
-                    <div>
-                      <label className="text-[14px] font-[600] mb-1 block">
-                        Additional Field:
-                      </label>
-                      <FormikControl
-                        control="input"
-                        type="text"
-                        name="additionalField"
-                        placeholder="Enter additional information"
-                        className="w-full"
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
 
-              {/* Submit Button */}
-              <div className="pt-4">
-                <Button
-                  type="submit"
-                  className="bg-primary text-white rounded-lg !text-base w-full md:w-auto md:px-20"
-                  disable={formik.isSubmitting || !formik.isValid}
-                  loading={formik.isSubmitting || addMutation.isLoading}
-                >
-                  Add Measurement
-                </Button>
-              </div>
-            </Form>
-          )}
-        </Formik>
+                {/* Custom Fields Section */}
+                <div className="border border-gray-100 rounded-xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowAdditionalField(!showAdditionalField)}
+                    className="flex items-center justify-between w-full text-left p-4 hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-sm font-medium text-gray-700">Custom Fields (Optional)</span>
+                    <IoChevronDown
+                      size={18}
+                      className={`text-gray-400 transition-transform ${showAdditionalField ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {showAdditionalField && (
+                    <div className="px-4 pb-4 space-y-4">
+                      <FormikControl control="input" type="text" label="Preferences" name="preferences" placeholder="Enter preferences" className="w-full" />
+                      <FormikControl control="input" type="text" label="Additional Field" name="additionalField" placeholder="Enter additional information" className="w-full" />
+                    </div>
+                  )}
+                </div>
+
+                {/* Submit Button */}
+                <div className="flex justify-end pt-2">
+                  <Button
+                    type="submit"
+                    className="bg-primary text-white rounded-lg px-8 py-3 font-medium hover:bg-primary/90 transition-all"
+                    disable={formik.isSubmitting || !formik.isValid}
+                    loading={formik.isSubmitting || addMutation.isLoading}
+                  >
+                    Save Measurement
+                  </Button>
+                </div>
+              </Form>
+            )}
+          </Formik>
+        </div>
       </div>
 
       {/* Measurements List */}
-      <div className="bg-white shadow rounded-lg p-6">
-        <h2 className="text-xl font-semibold mb-6 text-primary">
-          My Measurements
-        </h2>
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-gray-100">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+              <FiFileText className="w-5 h-5 text-primary" />
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">Saved Measurements</h2>
+              <p className="text-sm text-gray-500">
+                {measurementsList.length > 0 ? `${measurementsList.length} profile${measurementsList.length > 1 ? 's' : ''} saved` : 'Your measurement profiles'}
+              </p>
+            </div>
+          </div>
+        </div>
 
-        {isLoading ? (
-          <div className="text-center py-8">
-            <p className="text-gray-500">Loading measurements...</p>
-          </div>
-        ) : measurementsList.length === 0 ? (
-          <div className="text-center py-8">
-            <p className="text-gray-500">No measurements added yet.</p>
-            <p className="text-sm text-gray-400 mt-2">
-              Add your first measurement using the form above.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {measurementsList.map((measurement, index) => (
-              <div
-                key={measurement.profileId || measurement.measurementId || index}
-                className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
-              >
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900">
-                      {measurement.profileName || `Measurement ${index + 1}`}
-                    </h3>
-                    {measurement.createdAt && (
-                      <p className="text-sm text-gray-500 mt-1">
-                        Added: {new Date(measurement.createdAt).toLocaleDateString()}
-                      </p>
-                    )}
+        <div className="p-6">
+          {isLoading ? (
+            <div className="space-y-4">
+              {[1, 2].map((i) => (
+                <div key={i} className="animate-pulse border border-gray-100 rounded-xl p-5">
+                  <div className="h-5 w-32 bg-gray-200 rounded mb-4"></div>
+                  <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+                    {[1, 2, 3, 4, 5, 6].map((j) => (
+                      <div key={j} className="h-16 bg-gray-100 rounded-lg"></div>
+                    ))}
                   </div>
-                  <div className="flex gap-2">
+                </div>
+              ))}
+            </div>
+          ) : measurementsList.length === 0 ? (
+            <div className="text-center py-12">
+              <div className="w-16 h-16 mx-auto bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                <FiFileText className="w-8 h-8 text-gray-400" />
+              </div>
+              <h3 className="text-lg font-medium text-gray-900 mb-1">No measurements yet</h3>
+              <p className="text-sm text-gray-500">Add your first measurement profile using the form above.</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {measurementsList.map((measurement, index) => (
+                <div
+                  key={measurement.profileId || measurement.measurementId || index}
+                  className="border border-gray-100 rounded-xl p-5 hover:border-primary/20 transition-colors"
+                >
+                  <div className="flex justify-between items-start mb-5">
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900">
+                        {measurement.profileName || `Measurement ${index + 1}`}
+                      </h3>
+                      {measurement.createdAt && (
+                        <p className="text-sm text-gray-500 mt-0.5">
+                          Created {new Date(measurement.createdAt).toLocaleDateString()}
+                        </p>
+                      )}
+                    </div>
                     <button
                       onClick={() => handleDelete(measurement.profileId || measurement.measurementId)}
-                      className="p-2 text-red-600 hover:bg-red-50 rounded transition"
+                      className="w-9 h-9 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition-all"
                       disabled={deleteMutation.isLoading}
                     >
                       <FiTrash2 size={18} />
                     </button>
                   </div>
-                </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div>
-                    <p className="text-sm text-gray-500">Bust</p>
-                    <p className="font-medium">{measurement.bust}"</p>
+                  <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+                    <MeasurementStat label="Bust" value={measurement.bust} />
+                    <MeasurementStat label="Waist" value={measurement.waist} />
+                    <MeasurementStat label="Hips" value={measurement.hips} />
+                    <MeasurementStat label="Shoulder" value={measurement.shoulderWidth} />
+                    <MeasurementStat label="Arm" value={measurement.armLength} />
+                    <MeasurementStat label="Neck" value={measurement.neck} />
+                    <MeasurementStat label="Sleeve" value={measurement.sleeveLength} />
+                    <MeasurementStat label="Leg" value={measurement.legLength} />
+                    <MeasurementStat label="Inseam" value={measurement.inseam} />
+                    <MeasurementStat label="Thigh" value={measurement.thigh} />
+                    <MeasurementStat label="Calf" value={measurement.calf} />
                   </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Waist</p>
-                    <p className="font-medium">{measurement.waist}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Hips</p>
-                    <p className="font-medium">{measurement.hips}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Shoulder Width</p>
-                    <p className="font-medium">{measurement.shoulderWidth}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Arm Length</p>
-                    <p className="font-medium">{measurement.armLength}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Leg Length</p>
-                    <p className="font-medium">{measurement.legLength}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Neck</p>
-                    <p className="font-medium">{measurement.neck}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Sleeve Length</p>
-                    <p className="font-medium">{measurement.sleeveLength}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Inseam</p>
-                    <p className="font-medium">{measurement.inseam}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Thigh</p>
-                    <p className="font-medium">{measurement.thigh}"</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Calf</p>
-                    <p className="font-medium">{measurement.calf}"</p>
-                  </div>
-                </div>
 
-                {(measurement.additionalNotes ||
-                  (measurement.customFields && Object.keys(measurement.customFields).length > 0)) && (
-                  <div className="mt-4 pt-4 border-t border-gray-200">
-                    {measurement.additionalNotes && (
-                      <div className="mb-2">
-                        <p className="text-sm text-gray-500">Additional Notes:</p>
-                        <p className="text-sm">{measurement.additionalNotes}</p>
-                      </div>
-                    )}
-                    {measurement.customFields && Object.keys(measurement.customFields).length > 0 && (
-                      <div>
-                        <p className="text-sm text-gray-500 mb-2">Custom Fields:</p>
-                        {Object.entries(measurement.customFields).map(([key, value]) => (
-                          <div key={key} className="mb-1">
-                            <p className="text-sm">
-                              <span className="font-medium capitalize">{key}:</span> {value}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
+                  {(measurement.additionalNotes || (measurement.customFields && Object.keys(measurement.customFields).length > 0)) && (
+                    <div className="mt-4 pt-4 border-t border-gray-100">
+                      {measurement.additionalNotes && (
+                        <div className="mb-3">
+                          <p className="text-xs font-medium text-gray-500 uppercase mb-1">Notes</p>
+                          <p className="text-sm text-gray-700">{measurement.additionalNotes}</p>
+                        </div>
+                      )}
+                      {measurement.customFields && Object.keys(measurement.customFields).length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {Object.entries(measurement.customFields).map(([key, value]) => (
+                            <span key={key} className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
+                              {key}: {value}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 

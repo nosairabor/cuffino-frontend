@@ -8,7 +8,6 @@ import Button from "../button";
 import { toast } from "sonner";
 import CustomModal from "./index";
 import { ImageServices } from "@/services/images";
-import useUtility from "@/core/zustand/utility";
 import useUtilityII from "@/core/zustand/utilityII";
 
 const imageTypeOptions = [
@@ -17,75 +16,103 @@ const imageTypeOptions = [
   { key: "Inspiration", value: "INSPIRATION" },
 ];
 
-const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
+const MAX_IMAGES = 5;
+
+const ImageCustomizationModal = ({ isVisible, onClose, onUploaded, currentImageCount = 0 }) => {
   const [isUploading, setIsUploading] = useState(false);
-  const { customizationImagesCustom, setCustomizationImagesCustom } = useUtilityII();
+  const { setCustomizationImagesCustom } = useUtilityII();
+
+  // Calculate remaining slots
+  const remainingSlots = MAX_IMAGES - currentImageCount;
 
   const initialValues = {
-    file: null,
+    files: null,
     imageType: "",
     description: "",
   };
 
   const validationSchema = Yup.object({
-    file: Yup.mixed()
-      .required("Please select an image")
-      .test("fileType", "Only image files are allowed", (value) => {
-        if (!value) return false;
-        return value && value.type && value.type.startsWith("image/");
-      }),
+    files: Yup.array()
+      .min(1, "Please select at least one image")
+      .max(remainingSlots, `You can only upload ${remainingSlots} more image(s)`)
+      .test("fileTypes", "Only image files are allowed", (files) => {
+        if (!files || files.length === 0) return false;
+        return files.every((file) => file && file.type && file.type.startsWith("image/"));
+      })
+      .required("Please select at least one image"),
     imageType: Yup.string().required("Please select an image type"),
     description: Yup.string().required("Please enter a description"),
   });
 
-  const handleSubmit = async (values, { setSubmitting, resetForm }) => {
+  const handleSubmit = async (values, { setSubmitting, resetForm, setFieldError }) => {
+    // Check if max image limit is reached
+    if (currentImageCount >= MAX_IMAGES) {
+      setFieldError("files", `Maximum of ${MAX_IMAGES} images allowed. Please delete an image before uploading a new one.`);
+      setSubmitting(false);
+      return;
+    }
+
+    // Validate files array
+    if (!values.files || values.files.length === 0) {
+      setFieldError("files", "Please select at least one image");
+      setSubmitting(false);
+      return;
+    }
+
+    // Check if uploading would exceed limit
+    if (currentImageCount + values.files.length > MAX_IMAGES) {
+      setFieldError("files", `You can only upload ${remainingSlots} more image(s)`);
+      setSubmitting(false);
+      return;
+    }
+
     setIsUploading(true);
     try {
-      // Validate that image is a File object
-      if (!(values.file instanceof File)) {
-        toast.error("Please select a valid image file");
-        setIsUploading(false);
-        setSubmitting(false);
-        return;
-      }
-
-      // Create FormData for multipart/form-data request
+      // Create FormData for multipart/form-data request with multiple files
       const formData = new FormData();
-      formData.append("file", values.file);
+      
+      // Append each file
+      values.files.forEach((file) => {
+        formData.append("files", file);
+      });
       formData.append("imageType", values.imageType);
       formData.append("description", values.description);
 
-      const response = await ImageServices.uploadCustomizationImage(formData);
+      const response = await ImageServices.uploadCustomizationImages(formData);
 
-      // Expected response: { imageUrl, imageType, description, message }
-      const uploadedItem = {
-        imageId: response?.data.imageId,
-        // imageUrl: response.data.imageUrl,
-        // imageType: response.data.imageType || values.imageType,
-        // description: response.data.description || values.description,
-      };
-      const uploadedItem_ForTheView_CustomizationsModal = {
-        imageId: response?.data.imageId,
-        imageUrl: response.data.imageUrl,
-        imageType: response.data.imageType || values.imageType,
-        description: response.data.description || values.description,
-      };
-      setCustomizationImagesCustom((prev) => [...prev, uploadedItem_ForTheView_CustomizationsModal]);
-      toast.success(response.data.message || "Image uploaded successfully!");
+      // Expected response: { images: [{ imageId, imageUrl, imageType, description }], message }
+      const uploadedImages = response?.data?.images || [];
+      
+      // Process each uploaded image
+      const uploadedItems = uploadedImages.map((img) => ({
+        imageId: img.imageId,
+      }));
 
-      // Pass uploaded item back to parent
+      const uploadedItems_ForTheView = uploadedImages.map((img) => ({
+        imageId: img.imageId,
+        imageUrl: img.imageUrl,
+        imageType: img.imageType || values.imageType,
+        description: img.description || values.description,
+      }));
+
+      // Update store with all uploaded images
+      setCustomizationImagesCustom((prev) => [...prev, ...uploadedItems_ForTheView]);
+      
+      toast.success(response.data.message || `${uploadedImages.length} image(s) uploaded successfully!`);
+
+      // Pass uploaded items back to parent
       if (onUploaded) {
-        onUploaded(uploadedItem);
+        uploadedItems.forEach((item) => onUploaded(item));
       }
 
       // Reset form and close modal
       resetForm();
       onClose();
     } catch (error) {
-      console.error("Error uploading image:", error);
+      console.error("Error uploading images:", error);
       toast.error(
         error?.response?.data?.message ||
-          "Failed to upload image. Please try again."
+          "Failed to upload images. Please try again."
       );
     } finally {
       setIsUploading(false);
@@ -100,7 +127,11 @@ const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
           Add Image Customization
         </h3>
         <p className="text-center text-gray-600 text-sm">
-          Upload a reference image to help us customize your order
+          Upload reference images to help us customize your order
+        </p>
+        <p className="text-center text-gray-500 text-xs">
+          {currentImageCount} / {MAX_IMAGES} images uploaded
+          {remainingSlots > 0 && ` (${remainingSlots} slot${remainingSlots > 1 ? "s" : ""} remaining)`}
         </p>
 
         <Formik
@@ -112,12 +143,18 @@ const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
         >
           {(formik) => (
             <Form className="space-y-5">
-              {/* Dropzone for image */}
+              {/* Dropzone for multiple images */}
               <div>
                 <p className="text-sm md:text-sm pb-2 font-semibold">
-                  Upload Image <span className="text-red-600">*</span>
+                  Upload Images <span className="text-red-600">*</span>
+                  <span className="text-gray-400 font-normal ml-1">(up to {remainingSlots})</span>
                 </p>
-                <FormikControl control="dropzone" name="file" maxFiles={1} />
+                <FormikControl 
+                  control="dropzone" 
+                  name="files" 
+                  maxFiles={remainingSlots} 
+                  multiple={true}
+                />
               </div>
 
               {/* Image Type Select */}
@@ -162,10 +199,14 @@ const ImageCustomizationModal = ({ isVisible, onClose, onUploaded }) => {
                 <Button
                   type="submit"
                   className="bg-primary text-white rounded-md flex-1"
-                  disable={formik.isSubmitting || isUploading}
+                  disable={formik.isSubmitting || isUploading || currentImageCount >= MAX_IMAGES}
                   loading={formik.isSubmitting || isUploading}
                 >
-                  {isUploading ? "Uploading..." : "Upload"}
+                  {currentImageCount >= MAX_IMAGES
+                    ? "Limit Reached"
+                    : isUploading
+                    ? "Uploading..."
+                    : `Upload ${formik.values.files?.length > 0 ? `(${formik.values.files.length})` : ""}`}
                 </Button>
               </div>
             </Form>
