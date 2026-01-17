@@ -32,7 +32,7 @@ export default function Login() {
 
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, setUser } = useAuth();
+  const { user, setUser, setProfilePromptDismissed } = useAuth();
 
   const initialValues = {
     username: "",
@@ -62,6 +62,7 @@ export default function Login() {
       localStorage.setItem("token", data?.token);
       localStorage.setItem("userId", data?.user?.userId);
       setUser(data?.user);
+      setProfilePromptDismissed(false); // Reset so profile prompt shows
       toast.success("Login successful");
       const from = searchParams.get("from") || "/";
       router.push(from);

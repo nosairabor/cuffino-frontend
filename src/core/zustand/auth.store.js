@@ -13,6 +13,8 @@ const useAuth = create(
       verified: false,
       product: null,
       registerEmail: "",
+      isNewUser: false, // Track if user is newly registered
+      profilePromptDismissed: false, // Track if user dismissed the profile prompt
 
       setLoggedIn: (value) => set({ loggedIn: value }),
       setToken: (token) => set({ token }),
@@ -20,6 +22,8 @@ const useAuth = create(
       setUser: (user) => set({ user, loggedIn: true }),
       setUserRoleType: (role) => set({ role }),
       setRegisterEmail: (registerEmail) => set({ registerEmail }),
+      setIsNewUser: (value) => set({ isNewUser: value }),
+      setProfilePromptDismissed: (value) => set({ profilePromptDismissed: value }),
       
       logout: () => {
         set({
@@ -28,7 +32,9 @@ const useAuth = create(
           user: null,
           role: null,
           verified: false,
-          product: ""
+          product: "",
+          isNewUser: false,
+          profilePromptDismissed: false,
         });
         // if (typeof window !== "undefined") {
         //   window.location.replace("/login");
