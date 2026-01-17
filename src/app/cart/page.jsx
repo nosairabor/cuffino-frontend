@@ -18,6 +18,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CartServices } from "@/services/cart";
 import { OrdersServices } from "@/services/orders";
 import Button from "@/components/button";
+import ViewCustomizationsModal from "@/components/modals/ViewCustomizationsModal";
+import useUtilityII from "@/core/zustand/utilityII";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -33,10 +35,16 @@ const CartPage = () => {
   const [totalDiscount, setTotalDiscount] = useState(null);
   const [createOrderLoader, setCreateOrderLoader] = useState(false);
   const [currentOrderId, setCurrentOrderId] = useState(null);
+  const [customizationImages, setCustomizationImages] = useState([]);
+  const [
+    isViewCustomizationsModalVisible,
+    setIsViewCustomizationsModalVisible,
+  ] = useState(false);
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const { clientSecret, setClientSecret, orderId, setOrderId } = useUtility();
-
+  const { customizationImagesCustom, setCustomizationImagesCustom } =
+    useUtilityII();
   // Refetch cart when page becomes visible
   useEffect(() => {
     if (user?.userId) {
@@ -289,7 +297,7 @@ const CartPage = () => {
         </div>
         <MobileNavbar utilityClassName="px-6 md:px-9 lg:px-[100px]" />
         <div className="flex justify-between items-center pt-10 px-5 md:px-8 lg:px-[100px] ">
-        <Link
+          <Link
             href="/cart"
             className="text-lg sm:text-[22px] lg:text-[33px] text-primary flex gap-x-1 items-center"
           >
@@ -381,9 +389,9 @@ const CartPage = () => {
             </div>
 
             {/* Cart Items */}
-            {cartItems?.map((item) => (
+            {cartItems?.map((item, index) => (
               <div
-                key={item.id}
+                key={item?.cartItemId || index}
                 className="grid grid-cols-9 md:grid-cols-12 gap-4 py-6 px-3 md:px-6 md:py-6 border-b items-center text-sm md:text-base"
               >
                 {/* Product Info */}
@@ -408,6 +416,17 @@ const CartPage = () => {
                       <h3 className="font-semibold pt-1 md:pt-0 text-gray-900">
                         {item?.productName}
                       </h3>
+                      <p
+                        className="text-primary cursor-pointer text-xs lg:text-sm flex justify-center items-center underline"
+                        onClick={() => {
+                          setIsViewCustomizationsModalVisible(true),
+                            setCustomizationImagesCustom(
+                              item?.customizationImages
+                            );
+                        }}
+                      >
+                        View Customizations
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -533,12 +552,12 @@ const CartPage = () => {
 
           {/* Checkout Button */}
           <div className="flex justify-center ">
-            <div className="md:w-[400px]">
+            <div className="w-full flex justify-center">
               <Button
                 type="button"
                 onClick={() => router.push("/checkout/order")}
                 disable={!currentOrderId || createOrderLoader}
-                className={`px-12 !py-5  rounded-md font-semibold text-lg transition-colors ${"bg-primary text-white hover:bg-opacity-90"}`}
+                className={`px-12 !py-5  rounded-md font-semibold min-w-[250px] lg:!min-w-[400px] text-lg transition-colors ${"bg-primary text-white hover:bg-opacity-90"}`}
               >
                 Checkout
               </Button>
@@ -549,6 +568,25 @@ const CartPage = () => {
 
       {/* Footer */}
       <Footer />
+      <ViewCustomizationsModal
+        isVisible={isViewCustomizationsModalVisible}
+        onClose={() => setIsViewCustomizationsModalVisible(false)}
+        // customizationImages={item?.customizationImages}
+        onDelete={(imageId) => {
+          setCustomizationImagesCustom((prev) =>
+            prev.filter(
+              (item) =>
+                item?.imageId !== imageId
+            )
+          );
+          // Invalidate cart query to refetch updated customization images
+          if (user?.userId) {
+            queryClient.invalidateQueries({
+              queryKey: ["getCart", user?.userId],
+            });
+          }
+        }}
+      />
     </div>
   );
 };

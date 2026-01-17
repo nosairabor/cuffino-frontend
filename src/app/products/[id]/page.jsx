@@ -18,11 +18,14 @@ import { ProductServices } from "@/services/product";
 import { useParams, useRouter } from "next/navigation";
 import { ClipLoader } from "react-spinners";
 import MeasurementFormModal from "@/components/modals/MeasurementFormModal";
+import ImageCustomizationModal from "@/components/modals/ImageCustomizationModal";
+import ViewCustomizationsModal from "@/components/modals/ViewCustomizationsModal";
 import { CartServices } from "@/services/cart";
 import useAuth from "@/core/zustand/auth.store";
 import { useQueryClient } from "@tanstack/react-query";
 import useUtility from "@/core/zustand/utility";
 import CustomSelect from "@/components/select";
+import useUtilityII from "@/core/zustand/utilityII";
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -41,9 +44,20 @@ const ProductDetailPage = () => {
   const [hasCompletedMeasurement, setHasCompletedMeasurement] = useState(false);
   const [savedMeasurementData, setSavedMeasurementData] = useState(null);
   const [isAddedToCart, setIsAddedToCart] = useState(false);
+  const [
+    isImageCustomizationModalVisible,
+    setIsImageCustomizationModalVisible,
+  ] = useState(false);
+  const [customizationImages, setCustomizationImages] = useState([]);
+  const [
+    isViewCustomizationsModalVisible,
+    setIsViewCustomizationsModalVisible,
+  ] = useState(false);
   const { setTotalCartItems } = useUtility();
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const { customizationImagesCustom, setCustomizationImagesCustom } =
+    useUtilityII();
 
   // Mock product data - in a real app, this would come from an API
   const product = {
@@ -161,6 +175,8 @@ const ProductDetailPage = () => {
             value: selectedSizeCustomization || "",
           },
         ],
+        // Include uploaded customization images
+        customizationImages: customizationImages,
       };
 
       const response = await CartServices.addToCart(
@@ -392,8 +408,8 @@ const ProductDetailPage = () => {
                   </select>
                 </div> */}
 
-                 {/* Customizations */}
-                 {selectCustomColor.length > 0 && (
+                {/* Customizations */}
+                {selectCustomColor.length > 0 && (
                   <div>
                     <label className="text-base sm:text-lg font-medium  text-gray-900  block">
                       {result?.customizations?.[0]?.description}
@@ -466,7 +482,36 @@ const ProductDetailPage = () => {
                   </div>
                 </div>
 
-               
+                {/* Image Customization Section */}
+                <div className="pt-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-base sm:text-lg font-semibold text-gray-900">
+                      Image Customization
+                    </h3>
+                    {/* View Customizations link */}
+                    {customizationImages.length > 0 && (
+                      <div className="">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setIsViewCustomizationsModalVisible(true)
+                          }
+                          className="w-full text-primary text-sm font-medium hover:underline"
+                        >
+                          View Customizations ({customizationImagesCustom?.length})
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsImageCustomizationModalVisible(true)}
+                    className="w-full border-2 border-dashed border-primary text-primary py-3 px-6 rounded-md font-medium hover:bg-primary/5 transition-colors"
+                  >
+                    + Add Image Customization
+                  </button>
+                </div>
 
                 {/* Add to Cart Button */}
                 <div className="pt-6">
@@ -598,6 +643,31 @@ const ProductDetailPage = () => {
         quantity={quantity}
         onMeasurementComplete={() => setHasCompletedMeasurement(true)}
         onSave={handleSaveMeasurements}
+      />
+
+      {/* Image Customization Modal */}
+      <ImageCustomizationModal
+        isVisible={isImageCustomizationModalVisible}
+        onClose={() => setIsImageCustomizationModalVisible(false)}
+        currentImageCount={customizationImages.length}
+        onUploaded={(uploadedItem) => {
+          setCustomizationImages((prev) => [...prev, uploadedItem]);
+          setIsAddedToCart(false);
+        }}
+      />
+
+      {/* View Customizations Modal */}
+      <ViewCustomizationsModal
+        isVisible={isViewCustomizationsModalVisible}
+        onClose={() => setIsViewCustomizationsModalVisible(false)}
+        customizationImages={customizationImages}
+        onDelete={(imageId) => {
+          setCustomizationImagesCustom((prev) =>
+            prev.filter(
+              (item) => item.imageId !== imageId
+            )
+          );
+        }}
       />
     </>
   );
