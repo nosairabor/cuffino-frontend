@@ -169,6 +169,7 @@ const StripePage = () => {
   const [paymentCompleted, setPaymentCompleted] = useState(false);
   const hasValidated = useRef(false);
   const hasStartedPolling = useRef(false);
+  const { setTotalCartItems } = useUtility();
 
   // Polling function to check order status
   const checkOrderStatus = useCallback(async (orderId) => {
