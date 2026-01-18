@@ -79,7 +79,7 @@ const CheckoutSuccessPage = () => {
             </div>
           </div>
 
-          <div className=" sm:text-base md:text-lg text-[#3A2D28] text-center mt-12 sm:mt-16 md:mt-20 -mb-6 sm:-mb-12 px-4">
+          <div className=" sm:text-base md:text-lg text-[#3A2D28] text-center mt-12 sm:mt-16 md:mt-20 -mb-6 sm:-mb-12 lg:mb-0 px-4">
             Need our assistance?{" "}
             <Link href="/contact" className="text-primary underline">
               Contact us
