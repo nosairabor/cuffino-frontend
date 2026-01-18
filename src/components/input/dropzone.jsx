@@ -160,11 +160,11 @@ const Dropzone = ({
         )}
 
         {/* Show message when limit reached */}
-        {!canAddMore && previews.length > 0 && (
+        {/* {!canAddMore && previews.length > 0 && (
           <p className="text-xs text-gray-500 mt-2">
             Maximum {maxFiles} image{maxFiles > 1 ? "s" : ""} reached
           </p>
-        )}
+        )} */}
       </div>
 
       {fileRejections.length > 0 && (

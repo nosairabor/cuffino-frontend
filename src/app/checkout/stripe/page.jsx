@@ -18,6 +18,7 @@ import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
 import Footer from "@/components/footer";
 import axiosInstance from "@/core/api/api";
+import { useQueryClient } from "@tanstack/react-query";
 
 // Initialize Stripe
 const stripePublishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
@@ -169,6 +170,8 @@ const StripePage = () => {
   const [paymentCompleted, setPaymentCompleted] = useState(false);
   const hasValidated = useRef(false);
   const hasStartedPolling = useRef(false);
+  const { setTotalCartItems } = useUtility();
+  const queryClient = useQueryClient();
 
   // Polling function to check order status
   const checkOrderStatus = useCallback(async (orderId) => {
@@ -218,10 +221,13 @@ const StripePage = () => {
     // Start polling for order status
     checkOrderStatus(orderId)
       .then(async (order) => {
-        router.replace(`/checkout/success?orderId=${orderId}`);
+        // Clear cart and update state BEFORE redirecting
         await axiosInstance.delete(`/cart/${user?.userId}/clear`);
         setTotalCartItems(0);
+        // Invalidate cart query to ensure navbar updates
+        queryClient.invalidateQueries({ queryKey: ["getCart", user?.userId] });
         toast.success("Payment successful!");
+        router.replace(`/checkout/success?orderId=${orderId}`);
       })
       .catch((error) => {
         router.replace(`/checkout/cancel?orderId=${orderId}`);

@@ -445,12 +445,12 @@ const OrderCheckoutPage = () => {
             </div>
 
             <div className="flex justify-center items-center px-4">
-              <div className="sm:w-[400px]">
+              <div className="">
               <Button
                 type="button"
                 onClick={handlePayNowClick}
                 disable={!orderId || !selectedAddressId || createOrderLoader || updateOrderShipmentMutation.isLoading}
-                className="w-full sm:w-[400px] px-8 sm:px-12 !py-4 sm:!py-5 rounded-md font-semibold text-base sm:text-lg transition-colors bg-primary text-white hover:bg-opacity-90"
+                className="bg-[#A86746] text-white rounded-lg !text-base min-w-[290px] lg:!min-w-[600px]"
               >
                 {updateOrderShipmentMutation.isLoading ? "Updating Address..." : "Pay Now"}
               </Button>

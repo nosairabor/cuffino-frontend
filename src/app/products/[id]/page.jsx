@@ -412,7 +412,7 @@ const ProductDetailPage = () => {
                 {selectCustomColor.length > 0 && (
                   <div>
                     <label className="text-base sm:text-lg font-medium  text-gray-900  block">
-                      {result?.customizations?.[0]?.description}
+                      {result?.customizations?.[0]?.description} <span className="text-red-600">*</span>
                     </label>
                     <CustomSelect
                       className="w-full"
@@ -433,7 +433,7 @@ const ProductDetailPage = () => {
                 {selectCustomSize.length > 0 && (
                   <div className="pt-4">
                     <label className="text-base sm:text-lg font-medium text-gray-900  block">
-                      {result?.customizations?.[1]?.description}
+                      {result?.customizations?.[1]?.description} <span className="text-red-600">*</span>
                     </label>
                     <CustomSelect
                       className="w-full !text-black !border-black"
