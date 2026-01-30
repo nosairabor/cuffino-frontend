@@ -86,7 +86,10 @@
 
 
 /* for ios devices */
+/* for ios devices */
 .scrollable-container {
-  overflow-y: scroll;
+  overflow-y: auto;
   -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 } 
