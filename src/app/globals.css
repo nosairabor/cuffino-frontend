@@ -86,10 +86,25 @@
 
 
 /* for ios devices */
-/* for ios devices */
 .scrollable-container {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch !important;
   overscroll-behavior: contain;
   touch-action: pan-y;
-} 
+}
+
+/* Fix iOS Safari modal scroll — scroll must be on .ant-modal-body, not .ant-modal */
+.ant-modal .ant-modal-content {
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ant-modal .ant-modal-content .ant-modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}

@@ -23,7 +23,7 @@ const CustomModal = ({
       open={isVisible}
       closable={true}
       footer={null}
-      onCancel={onClose} // <-- must be onCancel
+      onCancel={onClose}
       modalRender={
         typeof customStyles === "function"
           ? customStyles
@@ -36,8 +36,21 @@ const CustomModal = ({
               </div>
             )
       }
-      
-      className={`!w-full max-w-[300px] md:!max-w-[800px] scrollable-container !max-h-[90vh] ${classProp}`}
+      className={`!w-full max-w-[300px] md:!max-w-[800px] !max-h-[90vh] ${classProp}`}
+      styles={{
+        content: {
+          maxHeight: "90vh",
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+        },
+        body: {
+          flex: 1,
+          minHeight: 0,
+          overflowY: "auto",
+          WebkitOverflowScrolling: "touch",
+        },
+      }}
     >
       <div className="mt-5 w-full">{children}</div>
     </Modal>

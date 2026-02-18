@@ -114,12 +114,17 @@ const SideBar = ({ isOpen, setIsOpen, categories = [], loading = false }) => {
             )}
           </ul>
         </div>
-
-        {navs.map((item) => (
+        <Link href="/shop">
+          <p className="border-b px-6 py-3 text-lg">Shop</p>
+        </Link>
+        <Link href="/aboutus">
+          <p className="border-b px-6 py-3 text-lg">About Us</p>
+        </Link>
+        {/* {navs.map((item) => (
           <Link key={item.id} href={item?.link}>
             <p className="text-lg border-b px-6 py-3">{item?.title}</p>
           </Link>
-        ))}
+        ))} */}
       </div>
     </div>
   );
