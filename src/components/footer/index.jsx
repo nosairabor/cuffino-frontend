@@ -33,14 +33,6 @@ const paymentCart = [
 
 const footerSocial = [
   {
-    icon: FiShoppingCart,
-    link: "https://1.envato.market/Cufino-next",
-  },
-  {
-    icon: FiDribbble,
-    link: "https://dribbble.com/shreethemes",
-  },
-  {
     icon: FiLinkedin,
     link: "http://linkedin.com/company/shreethemes",
   },
@@ -111,7 +103,7 @@ export default function Footer({utilityClassName}) {
             <div className="md:text-start lg:text-center text-sm md:text-base">
               <p className="mb-0">
                 © {new Date().getFullYear()} Cuffino. Designed & Developed By{" "}
-                <i className="mdi mdi-heart text-red-600"></i> by{" "}
+                <i className="mdi mdi-heart text-red-600"></i> {" "}
                 <Link
                   href="https://shreethemes.in/"
                   target="_blank"

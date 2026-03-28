@@ -4,7 +4,7 @@ import Image from "next/image";
 import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import { Playfair_Display } from "next/font/google";
 import Button from "@/components/button";
-import { FaArrowRight } from "react-icons/fa6";
+import { FaArrowRight, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import { MdOutlineMail } from "react-icons/md";
 import Link from "next/link";
 import Footer from "@/components/footer";
@@ -148,22 +148,33 @@ const ourProducts = [
   },
 ];
 
-const productQualities = [
+const testimonials = [
   {
     id: 1,
-    imageUrl: "/assets/images/homePage/productQualities/Frame41.svg",
+    quote:
+      "Cuffino made it easy for me to get my custom trad outfit delivered here without any stress, and it was just how i wanted it. Top-notch!",
+    name: "Adunni",
+    location: "Houston",
+    imageUrl:
+      "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=400&fit=crop&crop=faces&q=80",
   },
   {
     id: 2,
-    imageUrl: "/assets/images/homePage/productQualities/Frame42.svg",
+    quote:
+      "The fit was perfect and the fabric quality exceeded what I expected. Working with the team felt personal from start to finish.",
+    name: "Chioma",
+    location: "Atlanta",
+    imageUrl:
+      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&h=400&fit=crop&crop=faces&q=80",
   },
   {
     id: 3,
-    imageUrl: "/assets/images/homePage/productQualities/Frame43.svg",
-  },
-  {
-    id: 4,
-    imageUrl: "/assets/images/homePage/productQualities/Frame44.svg",
+    quote:
+      "I ordered matching outfits for our family event and everything arrived on time, beautifully sewn. Cuffino is now my go-to.",
+    name: "Kemi",
+    location: "Dallas",
+    imageUrl:
+      "https://images.unsplash.com/photo-1589156191108-c762ff4b96ab?w=400&h=400&fit=crop&crop=faces&q=80",
   },
 ];
 
@@ -172,6 +183,8 @@ export default function Home() {
   const [placeholder, setPlaceholder] = useState("");
   const [isFocused, setIsFocused] = useState(false);
   const [showProfilePrompt, setShowProfilePrompt] = useState(false);
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const { search, setSearch } = useUtility();
   const { user, profilePromptDismissed, setProfilePromptDismissed } = useAuth();
 
@@ -211,14 +224,17 @@ export default function Home() {
   });
 
   // Check if user has measurements
-  const { data: measurementsData, isLoading: isLoadingMeasurements } = useQuery({
-    queryKey: ["userMeasurements", user?.userId],
-    queryFn: () => UserServices.getUserMeasurements(user?.userId),
-    enabled: !!user?.userId,
-  });
+  const { data: measurementsData, isLoading: isLoadingMeasurements } = useQuery(
+    {
+      queryKey: ["userMeasurements", user?.userId],
+      queryFn: () => UserServices.getUserMeasurements(user?.userId),
+      enabled: !!user?.userId,
+    }
+  );
 
   const hasAddress = addressesData && addressesData.length > 0;
-  const hasMeasurement = measurementsData?.data && measurementsData.data.length > 0;
+  const hasMeasurement =
+    measurementsData?.data && measurementsData.data.length > 0;
 
   // Show profile prompt for logged in users who haven't completed their profile
   useEffect(() => {
@@ -256,29 +272,58 @@ export default function Home() {
     setShowProfilePrompt(false);
   };
 
+  const activeTestimonial = testimonials[testimonialIndex];
+  const testimonialCount = testimonials.length;
+  const goPrevTestimonial = () =>
+    setTestimonialIndex((i) => (i - 1 + testimonialCount) % testimonialCount);
+  const goNextTestimonial = () =>
+    setTestimonialIndex((i) => (i + 1) % testimonialCount);
+
+  useEffect(() => {
+    const intervalMs = 6000;
+    const id = setInterval(() => {
+      setTestimonialIndex((i) => (i + 1) % testimonialCount);
+    }, intervalMs);
+    return () => clearInterval(id);
+  }, [testimonialCount]);
+
+  useEffect(() => {
+    const scrollThresholdPx = 200;
+    const onScroll = () => {
+      setShowBackToTop(window.scrollY > scrollThresholdPx);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <div className="">
-      <div className=" relative lg:px-[100px] lg:px-[100px] 2xl:px-[100px] xl:bg-hero bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
-        <DesktopNavbar isLogoBlack={false} />
+      <div className="xl:bg-hero">
+        <div className=" relative lg:px-[100px] bg-black/50  2xl:px-[100px]  bg-center bg-cover bg-no-repeat  xl:h-screen w-screen ">
+          <DesktopNavbar isLogoBlack={false} />
 
-        {/* hero */}
-        <div className=" hidden xl:flex flex-col items-center justify-center h-full -mt-[100px] gap-y-12">
-          <div
-            className={`${playFair.className} leading-tight font-[500] text-[40px] text-white flex flex-col items-center`}
-          >
-            <h2 className="uppercase">Custom African Fashion</h2>
-            <h2 className="uppercase">Just for you</h2>
-          </div>
-          <div className="flex justify-center">
-            <Link href="/products">
-              <button
-                type="button"
-                className="bg-white text-[#A86746] flex items-center px-4 py-2 text-lg rounded-lg gap-2"
-              >
-                <p>Shop Now</p>
-                <FaArrowRight className="text-base" />
-              </button>
-            </Link>
+          {/* hero */}
+          <div className=" hidden  xl:flex flex-col items-center justify-center h-full -mt-[100px] gap-y-12">
+            <div
+              className={`${playFair.className} text-center leading-tight font-[500] text-[40px] text-white flex flex-col items-center`}
+            >
+              <h2 className="uppercase">
+                YOUR CULTURE. YOUR FIT. <br /> PERFECTLY TAILORED IN NIGERIA,{" "}
+                <br /> DELIVERED TO YOU
+              </h2>
+            </div>
+            <div className="flex justify-center">
+              <Link href="/shop">
+                <button
+                  type="button"
+                  className="bg-white text-[#A86746] flex items-center px-4 py-2 text-lg rounded-lg gap-2"
+                >
+                  <p>Start Custom Order</p>
+                  <FaArrowRight className="text-base" />
+                </button>
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -326,16 +371,18 @@ export default function Home() {
             <div
               className={`${playFair.className} leading-tight font-[500] text-xl md:text-3xl text-white flex flex-col items-center`}
             >
-              <h2 className="uppercase">Custom African Prints</h2>
-              <h2 className="uppercase">Just for you</h2>
+              <h2 className="uppercase">
+                YOUR CULTURE. YOUR FIT. <br /> PERFECTLY TAILORED IN NIGERIA,{" "}
+                <br /> DELIVERED TO YOU
+              </h2>
             </div>
             <div className="flex justify-center">
-              <Link href="/products">
+              <Link href="/shop">
                 <button
                   type="button"
                   className="bg-white text-[#A86746] flex items-center px-4 py-2 text-sm rounded-lg gap-2"
                 >
-                  <p>Shop Now</p>
+                  <p>Start Custom Order</p>
                   <FaArrowRight className="text-base" />
                 </button>
               </Link>
@@ -350,9 +397,10 @@ export default function Home() {
           <h3 className="text-primary text-xl md:text-2xl lg:text-3xl font-semibold">
             Shop Cuffino
           </h3>
-          <p className="text-sm md:text-base lg:text-lg pt-4 lg:pt-6 text-center">
-            At Cuffino, we offer you authentic African prints
-            <br className="md:hidden" /> sewn just for you
+          <p className="text-sm md:text-base mx-auto max-w-[960px] lg:text-lg pt-4 lg:pt-6 text-center">
+            At Cuffino, we offer you authentic African styles sewn just for you.
+            Made for anyone in the US who values authentic, custom African
+            fashion crafted by expert Nigerian tailors
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 items-center justify-center md:justify-evenly lg:space-y-8 lg:pt-6 lg:pt-12 gap-x-8">
@@ -513,22 +561,96 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Product qualities pictures */}
-      <div className="py-[40px] md:py-[80px] px-6 md:px-[100px] lg:px-[100px] 2xl:px-[100px]">
-        <div className="grid grid-cols-2 md:grid-cols-4  justify-center gap-x-5">
-          {productQualities.map((item) => (
-            <div className="" key={item.id}>
-              <Image
-                height={0}
-                width={0}
-                src={`${item?.imageUrl}`}
-                className="w-auto h-full"
-                alt=""
-              />
-            </div>
+      {/* Testimonials */}
+      <section className="bg-white py-[40px] md:py-[80px] px-6 md:px-[100px] lg:px-[100px] 2xl:px-[100px]">
+        <h2
+          className={`${playFair.className} text-left text-xl md:text-2xl lg:text-3xl font-medium text-primary`}
+        >
+          Loved by Customers Across the US
+        </h2>
+        <div className="mt-4 h-px w-full bg-[#E5E5E5]" aria-hidden />
+
+        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-stretch md:gap-12 lg:gap-16">
+          <div className="relative mx-auto aspect-square w-full max-w-[280px] shrink-0 overflow-hidden bg-[#E8D5C4] md:mx-0 md:max-w-[200px]">
+            <Image
+              src={activeTestimonial.imageUrl}
+              alt={`${activeTestimonial.name}, ${activeTestimonial.location}`}
+              fill
+              sizes="(max-width: 560px) 200px, 200px"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex min-h-0 flex-1 flex-col justify-center">
+            <blockquote className="text-base leading-relaxed max-w-[750px] text-[#333] md:text-lg lg:text-xl">
+              <span className="font-light italic">
+                &ldquo;{activeTestimonial.quote}&rdquo;
+              </span>
+            </blockquote>
+            <p className="mt-6 text-sm font-semibold text-primary md:text-base">
+              — {activeTestimonial.name}, {activeTestimonial.location}
+            </p>
+          </div>
+        </div>
+
+        <div
+          className="mt-10 flex justify-center gap-2"
+          role="tablist"
+          aria-label="Testimonial slides"
+        >
+          {testimonials.map((_, i) => (
+            <button
+              key={testimonials[i].id}
+              type="button"
+              role="tab"
+              aria-selected={i === testimonialIndex}
+              aria-label={`Show testimonial ${i + 1} of ${testimonialCount}`}
+              onClick={() => setTestimonialIndex(i)}
+              className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                i === testimonialIndex ? "bg-[#333]" : "bg-[#D1D1D1]"
+              }`}
+            />
           ))}
         </div>
-      </div>
+
+        <p className="mt-12 text-center text-sm italic text-primary md:text-base">
+          Real people. Real fits. Real heritage.
+        </p>
+
+        <div className="mt-6 flex justify-end gap-3">
+          <button
+            type="button"
+            aria-label="Previous testimonial"
+            onClick={goPrevTestimonial}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E0E0E0] bg-white text-[#333] transition hover:bg-[#FAFAFA]"
+          >
+            <FaChevronLeft className="text-sm" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next testimonial"
+            onClick={goNextTestimonial}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E0E0E0] bg-white text-[#333] transition hover:bg-[#FAFAFA]"
+          >
+            <FaChevronRight className="text-sm" />
+          </button>
+        </div>
+      </section>
+
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() =>
+            window.scrollTo({ top: 0, left: 0, behavior: "smooth" })
+          }
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-1 rounded-md bg-white/95 px-3 py-2 text-sm text-primary shadow-md ring-1 ring-black/5 backdrop-blur-sm transition hover:bg-white hover:underline md:bottom-8 md:right-8"
+          aria-label="Back to top"
+        >
+          Back to Top
+          <span aria-hidden className="text-base leading-none">
+            ↑
+          </span>
+        </button>
+      )}
 
       <Footer />
 

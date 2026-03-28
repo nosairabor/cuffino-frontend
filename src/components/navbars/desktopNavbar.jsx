@@ -41,7 +41,10 @@ const DesktopNavbar = ({
   const page = pathname.replace("/", "").toLowerCase();
 
   const isActive = (slug) =>
-    page.includes(slug.toLowerCase()) ? "text-[#A86746]" : "";
+    page.includes(slug.toLowerCase()) ? "text-primary" : "";
+
+  const navLinkClass =
+    "font-normal text-lg hover:font-semibold transition-[font-weight] duration-200 ease-out";
 
   // Fetch categories from API
   const fetchCategories = async () => {
@@ -143,69 +146,77 @@ const DesktopNavbar = ({
           </Link>
 
           <div className=" xl:ml-[85px] font-bold flex gap-x-9 text-[15px] smallLaptopNavMargin">
-          <div className={`font-normal text-lg ${isActive("home")}`}>
-              <Link href="/">Home</Link>
-            </div>
-            <div className={`font-normal text-lg ${isActive("how-it-works")}`}>
-              <Link href="/how-it-works">How It Works</Link>
-            </div>
+            <Link href="/" className={`${navLinkClass} ${isActive("home")}`}>
+              Home
+            </Link>
+            <Link
+              href="/how-it-works"
+              className={`${navLinkClass} ${isActive("how-it-works")}`}
+            >
+              How It Works
+            </Link>
             <div className={isActive("collection")}>
               <CustomDropdown items={categories} heading={"Collection"} />
             </div>
-            <div className={`font-normal text-lg ${isActive("shop")}`}>
-              <Link href="/shop">Shop</Link>
-            </div>
+            <Link href="/shop" className={`${navLinkClass} ${isActive("shop")}`}>
+              Shop
+            </Link>
             {/* <div className={`font-normal text-lg ${isActive("products")}`}>
               <Link href="/products">Products</Link>
             </div> */}
             {/* <div className={`font-normal text-lg ${isActive("pages")}`}>
               <Link href="">Pages</Link>
             </div> */}
-            <div className={`font-normal text-lg ${isActive("aboutus")}`}>
-              <Link href="/aboutus">About Us</Link>
-            </div>
-
-            <div
-              className={`pl-12 ${
-                isAuthPage ? "hidden" : "flex"
-              } items-center gap-4`}
+            <Link
+              href="/aboutus"
+              className={`${navLinkClass} ${isActive("aboutus")}`}
             >
-              {/* Search Icon */}
-              <button
-                onClick={() => {
-                  setShowSearch(!showSearch);
-                  if (!showSearch) {
-                    setTimeout(() => searchRef.current?.focus(), 100);
-                  }
-                }}
-                className="relative"
-                aria-label="Search"
-              >
-                <FiSearch size={24} />
-              </button>
+              About Us
+            </Link>
+          </div>
+          <div
+            className={`pl-12 ${
+              isAuthPage ? "hidden" : "flex"
+            } items-center gap-4`}
+          >
+            {/* Search Icon */}
+            <button
+              onClick={() => {
+                setShowSearch(!showSearch);
+                if (!showSearch) {
+                  setTimeout(() => searchRef.current?.focus(), 100);
+                }
+              }}
+              className="relative rounded-md p-0.5 transition-transform duration-200 ease-out hover:scale-110"
+              aria-label="Search"
+            >
+              <FiSearch size={24} />
+            </button>
 
-              {/* Cart Icon */}
-              <Link href="/cart" className="relative">
-                <div className="">
-                  <FiShoppingCart size={24} />
-                  {totalCartItems > 0 && (
-                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                      {totalCartItems}
-                    </span>
-                  )}
-                </div>
-              </Link>
+            {/* Cart Icon */}
+            <Link
+              href="/cart"
+              className="relative rounded-md p-0.5 transition-transform duration-200 ease-out hover:scale-110"
+            >
+              <div className="">
+                <FiShoppingCart size={24} />
+                {totalCartItems > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                    {totalCartItems}
+                  </span>
+                )}
+              </div>
+            </Link>
 
-              {/* user icon */}
-              <Link
-                href={loggedIn ? "/user-profile" : "/login"}
-                className="relative"
-              >
-                <div className="">
-                  <FaRegUser size={24} />
-                </div>
-              </Link>
-            </div>
+            {/* user icon */}
+            <Link
+              href={loggedIn ? "/user-profile" : "/login"}
+              className="relative rounded-md p-0.5 transition-transform duration-200 ease-out hover:scale-110"
+            >
+              <div className="">
+                <FaRegUser size={24} />
+              </div>
+            </Link>
           </div>
         </div>
       </div>

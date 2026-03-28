@@ -6,6 +6,7 @@ import DesktopNavbar from "@/components/navbars/desktopNavbar";
 import MobileNavbar from "@/components/navbars/mobileNavabr";
 import Footer from "@/components/footer";
 import Link from "next/link";
+import { FaArrowRight } from "react-icons/fa6";
 
 const playFair = Playfair_Display({
   subsets: ["latin"],
@@ -225,35 +226,17 @@ export default function HowItWorks() {
             </div>
           </div>
         </div>
-
-        {/* Text Banner */}
-        <div className="bg-[#F5F5DC] py-6 md:py-8 rounded-lg shadow-sm">
-          <div className="text-center flex flex-wrap items-center justify-center gap-4 md:gap-8 lg:gap-12">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <p
-                key={index}
-                className={`${playFair.className} text-[#A86746] text-sm md:text-base lg:text-lg font-medium italic`}
-              >
-                Custom Fit for Now
-              </p>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="py-[40px] md:py-[80px] px-6 md:px-[100px] lg:px-[100px] 2xl:px-[100px]">
-        <div className="grid grid-cols-2 md:grid-cols-4  justify-center gap-x-5">
-          {productQualities.map((item) => (
-            <div className="" key={item.id}>
-              <Image
-                height={0}
-                width={0}
-                src={`${item?.imageUrl}`}
-                className="w-auto h-full"
-                alt=""
-              />
-            </div>
-          ))}
+        <div className="my-12 mb-24 flex justify-center">
+          <Link
+            href="/shop"
+            className="group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-4 text-base font-medium text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#8f5539] hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <span>Start Custom Order</span>
+            <FaArrowRight
+              className="text-base transition-transform duration-200 ease-out group-hover:translate-x-1"
+              aria-hidden
+            />
+          </Link>
         </div>
       </div>
 
