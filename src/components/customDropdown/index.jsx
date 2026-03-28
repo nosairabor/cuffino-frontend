@@ -21,7 +21,7 @@ const CustomDropdown = ({ items, placement, heading, onOpenChange }) => {
           onClick={(e) => {
             e.preventDefault();
           }}
-          className=" flex cursor-pointer items-center lg:text-base xl:text-lg font-normal"
+          className="flex cursor-pointer items-center lg:text-base xl:text-lg font-normal hover:font-semibold transition-[font-weight] duration-200 ease-out"
         >
           {heading}
           <MdArrowDropDown />
